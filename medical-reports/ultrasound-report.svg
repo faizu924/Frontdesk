@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+<rect width="900" height="1100" fill="#f4f7fb"/>
+<rect x="55" y="45" width="790" height="1010" rx="28" fill="#ffffff" stroke="#dce4ee" stroke-width="3"/>
+<rect x="55" y="45" width="790" height="150" rx="28" fill="#8b5b91"/>
+<text x="100" y="115" fill="#ffffff" font-family="Arial" font-size="34" font-weight="700">BLOOM LIFE HOSPITAL</text>
+<text x="100" y="160" fill="#ffffff" font-family="Arial" font-size="20">PATIENT REPORT · DEMO PREVIEW</text>
+<text x="100" y="265" fill="#172b4d" font-family="Arial" font-size="36" font-weight="700">ULTRASOUND REPORT</text>
+<text x="100" y="310" fill="#6b778c" font-family="Arial" font-size="22">Imaging · Scan report preview</text>
+
+<rect x="110" y="370" width="680" height="410" rx="18" fill="#111827"/><ellipse cx="450" cy="570" rx="190" ry="145" fill="#374151"/><ellipse cx="450" cy="570" rx="130" ry="100" fill="#6b7280"/><ellipse cx="450" cy="570" rx="70" ry="55" fill="#9ca3af"/><path d="M280 570 Q450 390 620 570 Q450 750 280 570" fill="none" stroke="#d1d5db" stroke-width="5"/><text x="130" y="820" fill="#475569" font-family="Arial" font-size="21">Scan preview illustration</text>
+<rect x="100" y="925" width="700" height="1" fill="#dce4ee"/>
+<text x="100" y="975" fill="#6b778c" font-family="Arial" font-size="18">Illustrative UI sample only — not a real clinical result.</text>
+<text x="100" y="1010" fill="#6b778c" font-family="Arial" font-size="18">For software demonstration and layout testing.</text>
+</svg>
