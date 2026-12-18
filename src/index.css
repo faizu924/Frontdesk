@@ -1,0 +1,65 @@
+
+/* GLOBAL RESET */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  overflow-x: hidden;
+}
+
+body {
+  font-family: "Inter", "Segoe UI", sans-serif;
+  background: #f8f9fb;
+  color: #202938;
+}
+
+/* REMOVE VITE DEFAULT CONTAINER */
+
+#root {
+  max-width: none !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* MAIN APPLICATION */
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* DASHBOARD CONTENT */
+
+.dashboard-content {
+  width: 100%;
+  min-height: calc(100vh - 70px);
+  max-width: none;
+  margin: 0;
+  padding: 20px 28px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+  .dashboard-content {
+    padding: 14px;
+  }
+}

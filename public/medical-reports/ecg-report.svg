@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+<rect width="900" height="1100" fill="#f4f7fb"/>
+<rect x="55" y="45" width="790" height="1010" rx="28" fill="#ffffff" stroke="#dce4ee" stroke-width="3"/>
+<rect x="55" y="45" width="790" height="150" rx="28" fill="#287b72"/>
+<text x="100" y="115" fill="#ffffff" font-family="Arial" font-size="34" font-weight="700">BLOOM LIFE HOSPITAL</text>
+<text x="100" y="160" fill="#ffffff" font-family="Arial" font-size="20">PATIENT REPORT · DEMO PREVIEW</text>
+<text x="100" y="265" fill="#172b4d" font-family="Arial" font-size="36" font-weight="700">ECG REPORT</text>
+<text x="100" y="310" fill="#6b778c" font-family="Arial" font-size="22">Cardiology · ECG tracing preview</text>
+
+<rect x="100" y="380" width="700" height="370" rx="14" fill="#fff7f7" stroke="#f1caca" stroke-width="2"/>
+<g stroke="#f2dada" stroke-width="1"><path d="M100 430H800M100 480H800M100 530H800M100 580H800M100 630H800M100 680H800M150 380V750M200 380V750M250 380V750M300 380V750M350 380V750M400 380V750M450 380V750M500 380V750M550 380V750M600 380V750M650 380V750M700 380V750M750 380V750"/></g>
+<path d="M110 565 L190 565 L215 550 L240 580 L270 565 L320 565 L345 430 L370 690 L395 565 L470 565 L500 550 L525 580 L555 565 L620 565 L645 430 L670 690 L695 565 L790 565" fill="none" stroke="#c24141" stroke-width="5" stroke-linejoin="round"/>
+<text x="110" y="815" fill="#475569" font-family="Arial" font-size="21">ECG waveform illustration</text>
+<rect x="100" y="925" width="700" height="1" fill="#dce4ee"/>
+<text x="100" y="975" fill="#6b778c" font-family="Arial" font-size="18">Illustrative UI sample only — not a real clinical result.</text>
+<text x="100" y="1010" fill="#6b778c" font-family="Arial" font-size="18">For software demonstration and layout testing.</text>
+</svg>

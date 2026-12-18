@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="1100" viewBox="0 0 900 1100">
+<rect width="900" height="1100" fill="#f4f7fb"/>
+<rect x="55" y="45" width="790" height="1010" rx="28" fill="#ffffff" stroke="#dce4ee" stroke-width="3"/>
+<rect x="55" y="45" width="790" height="150" rx="28" fill="#246b8f"/>
+<text x="100" y="115" fill="#ffffff" font-family="Arial" font-size="34" font-weight="700">BLOOM LIFE HOSPITAL</text>
+<text x="100" y="160" fill="#ffffff" font-family="Arial" font-size="20">PATIENT REPORT · DEMO PREVIEW</text>
+<text x="100" y="265" fill="#172b4d" font-family="Arial" font-size="36" font-weight="700">BLOOD TEST REPORT</text>
+<text x="100" y="310" fill="#6b778c" font-family="Arial" font-size="22">Haematology · Sample report</text>
+
+<text x="100" y="390" fill="#334155" font-family="Arial" font-size="24" font-weight="700">TEST</text><text x="500" y="390" fill="#334155" font-family="Arial" font-size="24" font-weight="700">RESULT</text>
+<g font-family="Arial" font-size="23" fill="#475569"><text x="100" y="455">Haemoglobin</text><text x="500" y="455">Demo value</text><text x="100" y="525">White Blood Cells</text><text x="500" y="525">Demo value</text><text x="100" y="595">Platelets</text><text x="500" y="595">Demo value</text><text x="100" y="665">Blood Glucose</text><text x="500" y="665">Demo value</text></g>
+<g stroke="#e2e8f0" stroke-width="2"><path d="M100 480H800M100 550H800M100 620H800M100 690H800"/></g>
+<rect x="100" y="755" width="700" height="95" rx="14" fill="#eff6ff"/><text x="125" y="810" fill="#246b8f" font-family="Arial" font-size="22">Lab technician / physician verification area</text>
+<rect x="100" y="925" width="700" height="1" fill="#dce4ee"/>
+<text x="100" y="975" fill="#6b778c" font-family="Arial" font-size="18">Illustrative UI sample only — not a real clinical result.</text>
+<text x="100" y="1010" fill="#6b778c" font-family="Arial" font-size="18">For software demonstration and layout testing.</text>
+</svg>
