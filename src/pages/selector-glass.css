@@ -1,0 +1,242 @@
+/* =========================================================
+   BLOOMLIFE SELECTOR - TRANSPARENT GLASS + REAL MOVING CLOUDS
+   Import AFTER Dashboard.css:
+     import "./Dashboard.css";
+     import "./selector-glass.css";
+   Needs the <div className="bl-sky"> block inside the selector <main>.
+========================================================= */
+
+/* ---------- 1. Page + sky ---------- */
+.bl-selector-page {
+  position: fixed !important;
+  inset: 0 !important;
+  isolation: isolate !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  color: #14304a !important;
+  background:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 244, 214, .75), transparent 70%),
+    linear-gradient(180deg, #8fc0e6 0%, #b9d9ee 38%, #dcebf4 72%, #eef3f6 100%) !important;
+  background-image:
+    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 244, 214, .75), transparent 70%),
+    linear-gradient(180deg, #8fc0e6 0%, #b9d9ee 38%, #dcebf4 72%, #eef3f6 100%) !important;
+}
+
+/* remove all older pseudo-element clouds / smoke */
+.bl-selector-page::before,
+.bl-selector-page::after {
+  content: none !important;
+  display: none !important;
+  animation: none !important;
+}
+
+.bl-selector-page > * {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+/* ---------- 2. Cloud layers ---------- */
+.bl-selector-page > .bl-sky {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.bl-sky-svg {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.bl-cloud {
+  position: absolute;
+  left: 0;
+  width: 46vw;
+  min-width: 360px;
+  height: 120px;
+  border-radius: 50%;
+  background: #fff;
+  will-change: transform;
+  /* the box-shadow makes extra puffs, the SVG filter makes them wispy */
+  box-shadow:
+    18vw 6vh 50px -8px #fff,
+    -12vw 5vh 60px -10px #fff,
+    26vw -2vh 70px -14px rgba(255, 255, 255, .9),
+    6vw 12vh 80px -12px rgba(255, 255, 255, .85);
+}
+
+/* far - slow, soft, faint */
+.bl-cloud-far {
+  top: 6%;
+  opacity: .55;
+  filter: url(#bl-cloud-far) blur(6px);
+  animation: blCloudMove 180s linear infinite;
+  animation-delay: -60s;
+}
+.bl-cloud-far.two {
+  top: 46%;
+  opacity: .45;
+  transform: scale(.9);
+  animation-duration: 220s;
+  animation-delay: -150s;
+}
+
+/* mid */
+.bl-cloud-mid {
+  top: 22%;
+  opacity: .8;
+  filter: url(#bl-cloud-mid) blur(3px);
+  animation: blCloudMove 120s linear infinite;
+  animation-delay: -90s;
+}
+.bl-cloud-mid.two {
+  top: 62%;
+  opacity: .7;
+  animation-duration: 150s;
+  animation-delay: -25s;
+}
+
+/* near - biggest, fastest, brightest */
+.bl-cloud-near {
+  top: 36%;
+  width: 60vw;
+  height: 150px;
+  opacity: .9;
+  filter: url(#bl-cloud-near) blur(2px);
+  animation: blCloudMove 85s linear infinite;
+  animation-delay: -35s;
+}
+.bl-cloud-near.two {
+  top: 78%;
+  opacity: .8;
+  animation-duration: 100s;
+  animation-delay: -75s;
+}
+
+@keyframes blCloudMove {
+  from { transform: translate3d(-70vw, 0, 0); }
+  to   { transform: translate3d(115vw, 0, 0); }
+}
+
+/* gentle sunlight glow */
+.bl-sun-glow {
+  position: absolute;
+  top: -20%;
+  left: -10%;
+  width: 60vw;
+  height: 60vh;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 248, 220, .75), transparent 68%);
+  filter: blur(30px);
+  animation: blSunPulse 14s ease-in-out infinite alternate;
+}
+@keyframes blSunPulse {
+  from { opacity: .6; transform: scale(.96); }
+  to   { opacity: 1;  transform: scale(1.06); }
+}
+
+/* ---------- 3. Transparent glass surfaces ---------- */
+.bl-selector-page .bl-selector-header,
+.bl-selector-page .bl-selector-category-card,
+.bl-selector-page .bl-selector-header-mark,
+.bl-selector-page .bl-selector-department-count,
+.bl-selector-page .bl-department-choice-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .10)) !important;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .34), rgba(255, 255, 255, .10)) !important;
+  border: 1px solid rgba(255, 255, 255, .60) !important;
+  box-shadow:
+    0 10px 30px rgba(20, 60, 100, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .85),
+    inset 0 -1px 0 rgba(255, 255, 255, .20) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+  backdrop-filter: blur(18px) saturate(160%) !important;
+}
+
+.bl-selector-page .bl-selector-header {
+  border-radius: 28px !important;
+}
+
+.bl-selector-page .bl-selector-category-card:hover,
+.bl-selector-page .bl-selector-category-card:focus-visible,
+.bl-selector-page .bl-department-choice-card:hover,
+.bl-selector-page .bl-department-choice-card:focus-visible {
+  background: linear-gradient(135deg, rgba(255, 255, 255, .50), rgba(255, 255, 255, .20)) !important;
+  background-image: linear-gradient(135deg, rgba(255, 255, 255, .50), rgba(255, 255, 255, .20)) !important;
+  border-color: rgba(255, 255, 255, .95) !important;
+  box-shadow:
+    0 16px 36px rgba(0, 120, 120, .22),
+    0 3px 10px rgba(0, 150, 130, .14),
+    inset 0 1px 0 rgba(255, 255, 255, .95) !important;
+  transform: translateY(-4px) !important;
+  outline: none !important;
+}
+
+/* icons: soft glass chip */
+.bl-selector-page .bl-selector-category-icon,
+.bl-selector-page .bl-department-choice-icon {
+  background: rgba(255, 255, 255, .28) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255, 255, 255, .70) !important;
+  box-shadow: 0 4px 12px rgba(20, 60, 100, .08), inset 0 1px 0 rgba(255, 255, 255, .9) !important;
+  -webkit-backdrop-filter: blur(10px) !important;
+  backdrop-filter: blur(10px) !important;
+}
+.bl-selector-page .bl-department-choice-icon { color: #067f78 !important; }
+.bl-selector-page .bl-department-choice-card:hover .bl-department-choice-icon { color: #009688 !important; }
+
+/* text */
+.bl-selector-page .bl-department-choice-card strong,
+.bl-selector-page .bl-selector-category-copy strong,
+.bl-selector-page .bl-selector-category-copy span {
+  color: #12304a !important;
+  text-shadow: 0 1px 1px rgba(255, 255, 255, .35);
+}
+.bl-selector-page .bl-selector-category-copy b,
+.bl-selector-page .bl-selector-category-copy .bl-animated-count {
+  color: #0b2c46 !important;
+}
+.bl-selector-page .bl-selector-welcome-copy > span { color: #05756f !important; }
+.bl-selector-page .bl-selector-welcome-copy p { color: #3e5a73 !important; }
+.bl-selector-page .bl-selector-section-title h2 {
+  color: #12304a !important;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, .5);
+}
+.bl-selector-page .bl-selector-header-mark { color: #05756f !important; }
+
+/* header decorations off (keeps the glass clean) */
+.bl-selector-page .bl-selector-header::before,
+.bl-selector-page .bl-selector-header::after,
+.bl-selector-page .bl-header-particle,
+.bl-selector-page .bl-cloud-layer,
+.bl-selector-page .bl-sunlight-wash,
+.bl-selector-page .bl-atmosphere {
+  display: none !important;
+  content: none !important;
+}
+
+/* footer */
+.bl-selector-page .bl-selector-footer {
+  background: transparent !important;
+  border-top: 1px solid rgba(255, 255, 255, .55) !important;
+  color: #3f5c74 !important;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, .5);
+}
+
+/* ---------- 4. Responsive / accessibility ---------- */
+@media (max-width: 900px) {
+  .bl-selector-page .bl-selector-header,
+  .bl-selector-page .bl-selector-category-card,
+  .bl-selector-page .bl-department-choice-card,
+  .bl-selector-page .bl-selector-header-mark {
+    -webkit-backdrop-filter: blur(12px) saturate(150%) !important;
+    backdrop-filter: blur(12px) saturate(150%) !important;
+  }
+  .bl-cloud { min-width: 260px; height: 90px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-cloud,
+  .bl-sun-glow { animation: none !important; }
+}

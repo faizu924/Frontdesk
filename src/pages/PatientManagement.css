@@ -1,0 +1,1536 @@
+/* BloomLife Hospital - Patient Management */
+.pm-page {
+  width: 100%;
+  padding: 22px 24px 34px;
+  color: #253244;
+  background: #f8fafc;
+  box-sizing: border-box;
+  animation: pm-page-in .35s ease both;
+}
+@keyframes pm-page-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pm-page * { box-sizing: border-box; }
+.pm-page-heading, .pm-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+.pm-page-heading { margin: 0 0 20px; }
+.pm-eyebrow {
+  margin: 0 0 5px;
+  color: #91a0b1;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .09em;
+}
+.pm-page-heading h1 {
+  margin: 0;
+  color: #202b3a;
+  font-size: clamp(23px, 2vw, 29px);
+  font-weight: 750;
+  letter-spacing: -.03em;
+}
+.pm-record-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 13px;
+  border: 1px solid #e3eaf2;
+  border-radius: 12px;
+  background: linear-gradient(145deg,#fff,#f1f5fa);
+  box-shadow: 4px 5px 12px rgba(147,163,184,.12), -3px -3px 9px #fff;
+  color: #65758a;
+  font-size: 12px;
+  font-weight: 650;
+}
+.pm-overview {
+  display: grid;
+  grid-template-columns: minmax(245px, .88fr) minmax(300px, 1.08fr) minmax(420px, 2.08fr);
+  gap: 14px;
+  align-items: stretch;
+  margin-bottom: 22px;
+}
+.pm-panel {
+  border: 1px solid #e1e7ef;
+  border-radius: 14px;
+  background: linear-gradient(145deg,#fff 0%,#fbfcfe 100%);
+  box-shadow: 5px 6px 15px rgba(151,165,184,.10), -4px -4px 12px rgba(255,255,255,.95);
+}
+.pm-profile-card {
+  min-height: 244px;
+  padding: 16px 15px 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.pm-profile-photo {
+  width: 112px;
+  height: 112px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #f1f4f8;
+  box-shadow: 0 4px 9px rgba(45,60,80,.18);
+}
+.pm-profile-card h2 {
+  margin: 7px 0 2px;
+  font-size: 18px;
+  line-height: 1.25;
+  color: #202b3a;
+}
+.pm-profile-card > a {
+  color: #8a98a9;
+  font-size: 12px;
+  text-decoration: none;
+}
+.pm-profile-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  width: 100%;
+  gap: 15px;
+  margin-top: auto;
+  padding-top: 16px;
+ 
+}
+.pm-profile-stats div, .pm-info-grid div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pm-profile-stats span, .pm-info-grid span {
+  color: #8996a6;
+  font-size: 11px;
+  
+}
+.pm-profile-stats strong {
+  color: #263447;
+  font-size: 13px;
+  font-weight: 750;
+}
+.pm-demographics { padding: 19px 18px; display: flex; align-items: center; }
+.pm-info-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px 18px;
+  width: 100%;
+}
+.pm-info-grid strong {
+  color: #293648;
+  font-size: 15px;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+.pm-status-text.upcoming { color: #168b68; }
+.pm-status-text.completed { color: #5276bd; }
+.pm-reports { padding: 14px 16px 11px; min-width: 0; }
+.pm-section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 11px;
+  border-bottom: 1px solid #e5eaf0;
+  color: #73849a;
+}
+.pm-section-title > div { display: flex; align-items: baseline; gap: 10px; }
+.pm-section-title h2 { margin: 0; color: #273447; font-size: 17px; }
+.pm-section-title span { color: #9aa6b4; font-size: 11px; }
+.pm-report-list { display: flex; flex-direction: column; }
+.pm-report-row {
+  display: grid;
+  grid-template-columns: minmax(125px,1.15fr) minmax(90px,.95fr) minmax(105px,1fr) minmax(75px,.75fr) 18px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 30px;
+  padding: 4px 5px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  text-align: left;
+  color: #718095;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+.pm-report-row:hover, .pm-report-row.selected { background: #f0f6fb; color: #286eaa; }
+.pm-report-row span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-report-name { color: #6e7d90; font-weight: 600; }
+.pm-report-type { color: #9aa6b4; }
+.pm-report-row svg { color: #8b9aab; }
+.pm-report-preview {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin-top: 8px;
+  padding: 9px 11px;
+  border: 1px solid #dce8f4;
+  border-radius: 9px;
+  background: #f4f8fc;
+  animation: pm-page-in .2s ease both;
+}
+.pm-report-preview span { display: flex; align-items: center; gap: 7px; color: #34465c; font-size: 12px; font-weight: 700; }
+.pm-report-preview button { border: 0; background: transparent; color: #74849a; cursor: pointer; }
+.pm-report-preview small { grid-column: 1/-1; color: #8492a3; font-size: 11px; }
+.pm-list-section { margin-top: 3px; }
+.pm-list-heading { margin-bottom: 11px; align-items: flex-end; }
+.pm-list-heading h2 { margin: 0; color: #253244; font-size: 20px; }
+.pm-list-heading p { margin: 4px 0 0; color: #8b98a8; font-size: 12px; }
+.pm-list-filters { display: flex; align-items: center; gap: 9px; }
+.pm-search, .pm-date-filter, .pm-doctor-filter {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 11px;
+  border: 1px solid #e0e7ef;
+  border-radius: 10px;
+  background: linear-gradient(145deg,#fff,#f2f5f9);
+  box-shadow: inset 1px 1px 2px rgba(255,255,255,.9), 3px 4px 9px rgba(153,168,187,.08);
+  color: #8291a3;
+}
+.pm-search { width: 245px; }
+.pm-search input, .pm-date-filter input, .pm-doctor-filter select {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #35445a;
+  font: inherit;
+  font-size: 12px;
+}
+.pm-search input::placeholder { color: #9aa6b5; }
+.pm-date-filter { width: 165px; }
+.pm-date-filter input { font-size: 11px; }
+.pm-doctor-filter { width: 150px; position: relative; }
+.pm-doctor-filter select { appearance: none; cursor: pointer; }
+.pm-doctor-filter svg { flex: 0 0 auto; pointer-events: none; }
+.pm-list-card { padding: 0 15px 15px; }
+.pm-tabs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 53px;
+  border-bottom: 1px solid #e2e8ef;
+}
+.pm-tabs button {
+  position: relative;
+  height: 53px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  background: transparent;
+  color: #8995a4;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pm-tabs button span {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 21px;
+  padding: 0 6px;
+  border-radius: 20px;
+  background: #f0f3f7;
+  color: #718096;
+  font-size: 10px;
+}
+.pm-tabs button.active { color: #26374b; }
+.pm-tabs button.active::after {
+  content: "";
+  position: absolute;
+  bottom: -1px;
+  left: 8px;
+  right: 8px;
+  height: 3px;
+  border-radius: 4px 4px 0 0;
+  background: #48a9d7;
+}
+.pm-tabs button.active span { background: #e6f5fc; color: #248bbd; }
+.pm-patient-rows { display: flex; flex-direction: column; gap: 10px; padding-top: 14px; }
+.pm-patient-row {
+  display: grid;
+  grid-template-columns: 78px minmax(110px,1.1fr) .65fr .8fr 1fr 1.25fr .7fr 100px 125px;
+  align-items: center;
+  gap: 12px;
+  min-height: 91px;
+  padding: 11px 14px;
+  border: 1px solid #e2e8ef;
+  border-radius: 12px;
+  background: linear-gradient(110deg,#fff,#fbfcfe);
+  box-shadow: 3px 4px 10px rgba(150,164,183,.07);
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  animation: pm-row-in .3s ease both;
+}
+@keyframes pm-row-in {
+  from { opacity: 0; transform: translateY(7px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.pm-patient-row:hover {
+  transform: translateY(-2px);
+  border-color: #cfe2f0;
+  box-shadow: 6px 8px 17px rgba(128,151,177,.14);
+}
+.pm-patient-row.selected { border-color: #b8dced; background: linear-gradient(110deg,#fff,#f5fbff); }
+.pm-row-photo {
+  width: 58px;
+  height: 58px;
+  border-radius: 13px;
+  object-fit: cover;
+  box-shadow: 0 3px 8px rgba(55,70,90,.14);
+}
+.pm-row-field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.pm-row-field span { color: #8996a6; font-size: 12px; }
+.pm-row-field strong { color: #2b3747; font-size: 14px; font-weight: 720; overflow-wrap: anywhere; }
+.pm-row-status {
+  justify-self: start;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.pm-row-status.upcoming { background: #e8f7f1; color: #17845f; }
+.pm-row-status.completed { background: #edf2fb; color: #5475b4; }
+.pm-view-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid #dce5ee;
+  border-radius: 8px;
+  background: linear-gradient(145deg,#f4f6f9,#e8edf3);
+  color: #344256;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .18s ease;
+}
+.pm-view-button:hover { background: #e6f4fb; border-color: #b8dceb; color: #167eae; }
+.pm-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 38px 15px;
+  color: #8b99aa;
+}
+.pm-empty strong { color: #425168; font-size: 15px; }
+.pm-empty span { font-size: 12px; }
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1/-1; }
+  .pm-patient-row { grid-template-columns: 65px repeat(3,minmax(90px,1fr)) 1.2fr 90px 110px; }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+@media (max-width: 760px) {
+  .pm-page { padding: 15px 12px 26px; }
+  .pm-page-heading { align-items: flex-start; }
+  .pm-record-count { font-size: 10px; padding: 7px 9px; }
+  .pm-overview { grid-template-columns: 1fr; gap: 11px; }
+  .pm-profile-card { min-height: 230px; }
+  .pm-demographics { padding: 17px; }
+  .pm-info-grid { gap: 15px; }
+  .pm-reports { grid-column: auto; overflow-x: auto; }
+  .pm-report-list { min-width: 540px; }
+  .pm-report-row { grid-template-columns: 1.2fr 1fr 1fr .8fr 18px; }
+  .pm-list-heading { align-items: stretch; flex-direction: column; }
+  .pm-list-filters { display: grid; grid-template-columns: 1fr 1fr; }
+  .pm-search { grid-column: 1/-1; width: 100%; }
+  .pm-date-filter, .pm-doctor-filter { width: 100%; }
+  .pm-list-card { padding: 0 9px 12px; }
+  .pm-tabs { overflow-x: auto; gap: 2px; }
+  .pm-tabs button { flex: 0 0 auto; padding: 0 10px; font-size: 12px; }
+  .pm-patient-row {
+    grid-template-columns: 58px minmax(0,1fr) minmax(0,1fr);
+    gap: 10px;
+    padding: 12px;
+  }
+  .pm-row-photo { width: 52px; height: 52px; grid-row: span 2; }
+  .pm-row-field { gap: 3px; }
+  .pm-row-field span { font-size: 10px; }
+  .pm-row-field strong { font-size: 12px; }
+  .pm-name-field { grid-column: 2/-1; }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: flex; }
+  .pm-visit-field { grid-column: 2/-1; }
+  .pm-row-status { grid-column: 2; }
+  .pm-view-button { grid-column: 3; width: 100%; min-height: 32px; font-size: 11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pm-page *, .pm-page *::before, .pm-page *::after {
+    animation-duration: .01ms !important; transition-duration: .01ms !important;
+  }
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: none; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px);
+   /* align-items: end; */
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px); align-items: end;
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+
+
+/* Show appointment status and payment status as separate badges in each row. */
+.pm-row-status-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pm-row-status-group .pm-row-status {
+  justify-self: auto;
+}
+
+@media (max-width: 760px) {
+  .pm-row-status-group {
+    grid-column: 2 / -1;
+    align-items: center;
+  }
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px); align-items: end;
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+
+
+/* Show appointment status and payment status as separate badges in each row. */
+.pm-row-status-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pm-row-status-group .pm-row-status {
+  justify-self: auto;
+}
+
+@media (max-width: 760px) {
+  .pm-row-status-group {
+    grid-column: 2 / -1;
+    align-items: center;
+  }
+}
+
+
+/* Pending amount: visible only for patients with paymentStatus === "Pending". */
+.pm-payment-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.pm-pending-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pm-row-status.pending-amount {
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-weight: 750;
+  white-space: nowrap;
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px); align-items: end;
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+
+
+/* Show appointment status and payment status as separate badges in each row. */
+.pm-row-status-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pm-row-status-group .pm-row-status {
+  justify-self: auto;
+}
+
+@media (max-width: 760px) {
+  .pm-row-status-group {
+    grid-column: 2 / -1;
+    align-items: center;
+  }
+}
+
+
+/* Pending amount: visible only for patients with paymentStatus === "Pending". */
+.pm-payment-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.pm-pending-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pm-row-status.pending-amount {
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+
+/* Profile summary alignment fix */
+.pm-profile-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 18px 16px;
+  min-height: 0;
+}
+
+.pm-profile-card .pm-profile-photo {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 8vw, 112px);
+  height: clamp(88px, 8vw, 112px);
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.pm-profile-card h2 {
+  margin: 8px 0 2px;
+  line-height: 1.25;
+}
+
+.pm-profile-card > a {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.pm-profile-card .pm-profile-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 0;
+  gap: 8px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div > span {
+  display: block;
+  min-height: 16px;
+  color: #8996a6;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.pm-profile-card .pm-profile-stats > div > strong {
+  display: block;
+  max-width: 100%;
+  color: #263447;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.pm-profile-card .pm-payment-summary {
+  align-items: center;
+  gap: 4px;
+}
+
+.pm-profile-card .pm-pending-amount {
+  margin-top: 1px;
+  min-height: 20px;
+  padding: 2px 8px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@media (max-width: 480px) {
+  .pm-profile-card {
+    padding: 18px 12px 15px;
+  }
+
+  .pm-profile-card .pm-profile-stats {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    margin-top: 16px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > span {
+    font-size: 10px;
+    letter-spacing: -.1px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > strong {
+    font-size: 12px;
+  }
+
+  .pm-profile-card .pm-pending-amount {
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px); align-items: end;
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+
+
+/* Show appointment status and payment status as separate badges in each row. */
+.pm-row-status-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pm-row-status-group .pm-row-status {
+  justify-self: auto;
+}
+
+@media (max-width: 760px) {
+  .pm-row-status-group {
+    grid-column: 2 / -1;
+    align-items: center;
+  }
+}
+
+
+/* Pending amount: visible only for patients with paymentStatus === "Pending". */
+.pm-payment-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.pm-pending-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pm-row-status.pending-amount {
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+
+/* Profile summary alignment fix */
+.pm-profile-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 18px 16px;
+  min-height: 0;
+}
+
+.pm-profile-card .pm-profile-photo {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 8vw, 112px);
+  height: clamp(88px, 8vw, 112px);
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.pm-profile-card h2 {
+  margin: 8px 0 2px;
+  line-height: 1.25;
+}
+
+.pm-profile-card > a {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.pm-profile-card .pm-profile-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 0;
+  gap: 8px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div > span {
+  display: block;
+  min-height: 16px;
+  color: #8996a6;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.pm-profile-card .pm-profile-stats > div > strong {
+  display: block;
+  max-width: 100%;
+  color: #263447;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.pm-profile-card .pm-payment-summary {
+  align-items: center;
+  gap: 4px;
+}
+
+.pm-profile-card .pm-pending-amount {
+  margin-top: 1px;
+  min-height: 20px;
+  padding: 2px 8px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@media (max-width: 480px) {
+  .pm-profile-card {
+    padding: 18px 12px 15px;
+  }
+
+  .pm-profile-card .pm-profile-stats {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    margin-top: 16px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > span {
+    font-size: 10px;
+    letter-spacing: -.1px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > strong {
+    font-size: 12px;
+  }
+
+  .pm-profile-card .pm-pending-amount {
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+}
+
+
+/* Hide the duplicate red Pending badge on the profile card.
+   Keep the yellow pending amount beside Payment and in the patient list. */
+.pm-profile-pending {
+  display: none !important;
+}
+/* BloomLife Patient Management - responsive refinements */
+.pm-profile-card { position: relative; min-width: 0; }
+
+.pm-profile-pending {
+  position: absolute; top: 13px; right: 13px; z-index: 2;
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 25px; padding: 0 11px;
+  border: 1px solid #ffd1d1; border-radius: 999px;
+  background: #fff0f0; color: #d92d35;
+  font-size: 11px; font-weight: 800;
+  box-shadow: 0 3px 8px rgba(217,45,53,.10);
+}
+.pm-status-text.pending { color: #d92d35 !important; font-weight: 800; }
+.pm-row-status.pending {
+  background: #fff0f0; color: #d92d35; border: 1px solid #ffd8d8;
+}
+
+/* Equal, responsive summary columns for Appointment no / Doctor / Payment. */
+.pm-profile-stats {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(7px, 1vw, 16px); align-items: end;
+}
+.pm-profile-stats > div { min-width: 0; }
+.pm-profile-stats span {
+  font-size: clamp(10px, .78vw, 12px);
+  line-height: 1.35; white-space: normal;
+}
+.pm-profile-stats strong {
+  font-size: clamp(12px, .9vw, 14px);
+  line-height: 1.35; overflow-wrap: anywhere;
+}
+
+/* Reports title without the document icon. */
+.pm-section-title { min-height: 27px; }
+
+/* Stable patient row columns across desktop resolutions. */
+.pm-patient-row {
+  grid-template-columns: 64px minmax(130px,1.15fr) minmax(55px,.55fr)
+    minmax(75px,.7fr) minmax(100px,.95fr) minmax(135px,1.15fr)
+    minmax(75px,.65fr) minmax(88px,.7fr) minmax(112px,.85fr);
+  gap: clamp(8px, .9vw, 14px);
+}
+
+@media (max-width: 1180px) {
+  .pm-overview { grid-template-columns: minmax(220px,.8fr) minmax(280px,1fr); }
+  .pm-reports { grid-column: 1 / -1; }
+  .pm-patient-row {
+    grid-template-columns: 58px repeat(3,minmax(75px,1fr))
+      minmax(105px,1.2fr) minmax(75px,.8fr) 95px;
+  }
+  .pm-patient-row .pm-row-field:nth-of-type(5) { display: none; }
+}
+
+@media (max-width: 760px) {
+  .pm-profile-pending { top: 12px; right: 12px; }
+  .pm-profile-stats {
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 7px; padding-top: 14px;
+  }
+  .pm-profile-stats span { font-size: 10px; }
+  .pm-profile-stats strong { font-size: 12px; }
+  .pm-patient-row { grid-template-columns: 54px minmax(0,1fr) minmax(0,1fr); }
+}
+@media (max-width: 420px) {
+  .pm-profile-stats { gap: 5px; }
+  .pm-profile-stats span { font-size: 9px; }
+  .pm-profile-stats strong { font-size: 11px; }
+}
+
+
+/* Show appointment status and payment status as separate badges in each row. */
+.pm-row-status-group {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 5px;
+  min-width: 0;
+}
+
+.pm-row-status-group .pm-row-status {
+  justify-self: auto;
+}
+
+@media (max-width: 760px) {
+  .pm-row-status-group {
+    grid-column: 2 / -1;
+    align-items: center;
+  }
+}
+
+
+/* Pending amount: visible only for patients with paymentStatus === "Pending". */
+.pm-payment-summary {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.pm-pending-amount {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-size: 10px;
+  font-weight: 750;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.pm-row-status.pending-amount {
+  background: #fff5cc;
+  border: 1px solid #f4d56c;
+  color: #946200;
+  font-weight: 750;
+  white-space: nowrap;
+}
+
+
+/* Profile summary alignment fix */
+.pm-profile-card {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px 18px 16px;
+  min-height: 0;
+}
+
+.pm-profile-card .pm-profile-photo {
+  display: block;
+  flex: 0 0 auto;
+  width: clamp(88px, 8vw, 112px);
+  height: clamp(88px, 8vw, 112px);
+  margin: 0 auto;
+  object-fit: cover;
+}
+
+.pm-profile-card h2 {
+  margin: 8px 0 2px;
+  line-height: 1.25;
+}
+
+.pm-profile-card > a {
+  display: block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  line-height: 1.4;
+}
+
+.pm-profile-card .pm-profile-stats {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  justify-items: stretch;
+  width: 100%;
+  margin-top: 18px;
+  padding-top: 0;
+  gap: 8px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 4px;
+  text-align: center;
+}
+
+.pm-profile-card .pm-profile-stats > div > span {
+  display: block;
+  min-height: 16px;
+  color: #8996a6;
+  font-size: 11px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.pm-profile-card .pm-profile-stats > div > strong {
+  display: block;
+  max-width: 100%;
+  color: #263447;
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 750;
+  overflow-wrap: anywhere;
+}
+
+.pm-profile-card .pm-payment-summary {
+  align-items: center;
+  gap: 4px;
+}
+
+.pm-profile-card .pm-pending-amount {
+  margin-top: 1px;
+  min-height: 20px;
+  padding: 2px 8px;
+  font-size: 10px;
+  line-height: 15px;
+}
+
+@media (max-width: 480px) {
+  .pm-profile-card {
+    padding: 18px 12px 15px;
+  }
+
+  .pm-profile-card .pm-profile-stats {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 5px;
+    margin-top: 16px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > span {
+    font-size: 10px;
+    letter-spacing: -.1px;
+  }
+
+  .pm-profile-card .pm-profile-stats > div > strong {
+    font-size: 12px;
+  }
+
+  .pm-profile-card .pm-pending-amount {
+    padding-inline: 5px;
+    font-size: 9px;
+  }
+}
+
+
+/* Hide the duplicate red Pending badge on the profile card.
+   Keep the yellow pending amount beside Payment and in the patient list. */
+.pm-profile-pending {
+  display: none !important;
+}
+
+
+/* ===== Initial avatar, rearranged info card and Bill Reports ===== */
+.pm-profile-card .pm-profile-avatar {
+  width: 112px;
+  height: 112px;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #f1f4f8;
+  background: linear-gradient(145deg, #e6f5f4 0%, #d3ecea 100%);
+  box-shadow: 0 4px 9px rgba(45, 60, 80, .14), inset 0 2px 4px rgba(255, 255, 255, .85);
+  color: #0f8f8a;
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+}
+
+.pm-info-grid.pm-info-layout {
+  grid-template-columns: 1fr 1fr;
+  gap: 16px 18px;
+  align-items: start;
+}
+.pm-info-layout .pm-info-col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+.pm-info-layout .pm-info-col > div,
+.pm-info-layout .pm-info-address {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pm-info-layout .pm-info-address { grid-column: 1 / -1; }
+.pm-info-layout .pm-info-address span { color: #8996a6; font-size: 11px; }
+.pm-info-layout .pm-info-address strong {
+  color: #293648;
+  font-size: 15px;
+  font-weight: 730;
+  overflow-wrap: anywhere;
+}
+
+.pm-bill-list { display: flex; flex-direction: column; gap: 3px; padding-top: 6px; }
+.pm-bill-head,
+.pm-bill-row {
+  display: grid;
+  grid-template-columns: minmax(115px, 1.2fr) minmax(80px, .9fr) minmax(88px, .9fr) minmax(88px, .85fr) 42px;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+.pm-bill-head { padding: 0 8px; color: #8a98a9; font-size: 10px; font-weight: 700; letter-spacing: .2px; }
+.pm-bill-head span:last-child { text-align: center; }
+.pm-bill-row {
+  min-height: 28px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 8px;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+  transition: filter .18s ease;
+}
+.pm-bill-row:hover, .pm-bill-row.selected { filter: brightness(.97); }
+.pm-bill-row span { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pm-bill-row .pm-bill-name { font-weight: 650; }
+.pm-bill-row .pm-bill-status { font-weight: 700; }
+.pm-bill-row svg { justify-self: center; color: inherit; opacity: .75; }
+.pm-bill-row.paid    { background: #e8f6ee; color: #1b7d4f; }
+.pm-bill-row.pending { background: #fdeaea; color: #b73a3a; }
+
+@media (max-width: 760px) {
+  .pm-bill-list { min-width: 540px; }
+}
+
+
+/* ===== Round 2: department, two-line address, payment pill, list initials ===== */
+/* Compact spacing so the card keeps exactly the same size with the extra Department field. */
+.pm-overview .pm-demographics { padding: 16px 18px; }
+.pm-info-grid.pm-info-layout { gap: 10px 18px; }
+.pm-info-layout .pm-info-col { gap: 10px; }
+.pm-info-layout .pm-info-col > div,
+.pm-info-layout .pm-info-address { gap: 2px; }
+.pm-info-layout .pm-info-col > div strong { font-size: 14px; line-height: 18px; }
+.pm-info-layout .pm-info-address { margin-top: 2px; }
+.pm-info-layout .pm-info-address strong {
+  font-size: 13px;
+  line-height: 17px;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.pm-profile-card .pm-pay-pill {
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 9px;
+  border-radius: 999px;
+  font-size: 12px;
+  line-height: 18px;
+  font-weight: 750;
+  white-space: nowrap;
+}
+.pm-profile-card .pm-pay-pill.pending { background: #fdeaea; color: #b73a3a; box-shadow: inset 0 0 0 1px #f6cccc; }
+.pm-profile-card .pm-pay-pill.paid    { background: #e8f6ee; color: #1b7d4f; box-shadow: inset 0 0 0 1px #c7e8d5; }
+
+.pm-row-avatar {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  flex: 0 0 auto;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1;
+  user-select: none;
+  box-shadow: inset 0 2px 4px rgba(255, 255, 255, .8), 0 3px 8px rgba(55, 70, 90, .10);
+}
+@media (max-width: 760px) {
+  .pm-row-avatar { font-size: 20px; }
+}
+
+
+/* Keep the Bill Reports card the same size: more than six bills scroll inside the list. */
+.pm-bill-list { max-height: 208px; overflow-y: auto; overflow-x: hidden; scrollbar-width: thin; }
+.pm-bill-list .pm-bill-head { position: sticky; top: 0; z-index: 1; background: #fff; }
+
+/* Back button at the top of Patient Management */
+.pm-back-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 8px 16px 8px 12px;
+  border: 1px solid #dbe5ee;
+  border-radius: 999px;
+  background: #ffffff;
+  color: #2f6f9f;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(31, 64, 104, .07);
+  transition: background .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+.pm-back-btn:hover {
+  background: #eef6fc;
+  transform: translateX(-2px);
+  box-shadow: 0 6px 16px rgba(31, 64, 104, .12);
+}
+.pm-back-btn:focus-visible {
+  outline: 2px solid #3b8ed0;
+  outline-offset: 2px;
+}

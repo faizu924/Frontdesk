@@ -1,0 +1,6797 @@
+/* BLOOM LIFE DASHBOARD - CLEAN CLAYMORPHISM */
+
+.bl-dashboard,
+
+.bl-dashboard * {
+
+  box-sizing: border-box;
+
+}
+
+.bl-dashboard {
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-width: 0;
+
+  padding: 16px 18px 30px;
+
+  color: #263449;
+
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+
+  overflow-x: clip;
+
+}
+
+.bl-toolbar {
+
+  display: grid;
+
+  grid-template-columns: minmax(220px, 2.1fr) minmax(135px, .85fr) minmax(150px, 1fr) auto;
+
+  align-items: end;
+
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 0 0 18px;
+
+}
+
+.bl-search,
+
+.bl-select {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  height: 43px;
+
+  padding: 0 13px;
+
+  border: 1px solid #e0e7ef;
+
+  border-radius: 12px;
+
+  background: #edf2f8;
+
+  box-shadow: inset 3px 3px 7px rgba(180, 192, 207, .14), inset -3px -3px 7px rgba(255,255,255,.9);
+
+  color: #7d8da2;
+
+}
+
+.bl-search svg { flex: 0 0 auto; }
+
+.bl-search input,
+
+.bl-select select {
+
+  width: 100%;
+
+  min-width: 0;
+
+  height: 100%;
+
+  border: 0;
+
+  outline: 0;
+
+  background: transparent;
+
+  color: #34445a;
+
+  font: inherit;
+
+  font-size: 12px;
+
+}
+
+.bl-search input::placeholder { color: #8b98a9; }
+
+.bl-filter {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+
+  min-width: 0;
+
+}
+
+.bl-filter label {
+
+  padding-left: 2px;
+
+  color: #34445a;
+
+  font-size: 11px;
+
+  font-weight: 650;
+
+}
+
+.bl-select { position: relative; }
+
+.bl-select select {
+
+  appearance: none;
+
+  padding-right: 28px;
+
+  cursor: pointer;
+
+}
+
+.bl-select > svg {
+
+  position: absolute;
+
+  right: 11px;
+
+  pointer-events: none;
+
+}
+
+.bl-toolbar-actions {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 9px;
+
+  white-space: nowrap;
+
+}
+
+.bl-action {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 7px;
+
+  height: 43px;
+
+  min-width: 108px;
+
+  padding: 0 13px;
+
+  border: 0;
+
+  border-radius: 11px;
+
+  color: #fff;
+
+  font-size: 11px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  box-shadow: 4px 4px 9px rgba(150,165,184,.22), -3px -3px 8px rgba(255,255,255,.9);
+
+  transition: transform .2s ease, box-shadow .2s ease;
+
+}
+
+.bl-action:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow: 6px 8px 15px rgba(130,148,170,.25), -3px -3px 8px #fff;
+
+}
+
+.bl-register { background: linear-gradient(135deg,#91c5f0,#6fa9df); }
+
+.bl-create-bill { background: linear-gradient(135deg,#f1aa98,#e58d7b); }
+
+.bl-admission-form {
+  margin-left: auto !important;
+  margin-right: 0 !important;
+  width: auto !important;
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  text-align: center;
+  white-space: nowrap;
+  height: 43px;
+  min-width: 108px;
+  padding: 0 13px;
+  border-radius: 11px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #0f5132;
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.72), rgba(110, 231, 183, 0.52));
+  border: 1px solid rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  box-shadow:
+    0 8px 20px rgba(16, 185, 129, 0.16),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85),
+    inset 0 -1px 0 rgba(16, 185, 129, 0.14);
+}
+
+.bl-admission-form svg {
+  flex-shrink: 0;
+  display: block;
+}
+
+.bl-admission-form:hover {
+  background: linear-gradient(135deg, rgba(167, 243, 208, 0.88), rgba(74, 222, 128, 0.62));
+  box-shadow:
+    0 10px 24px rgba(16, 185, 129, 0.24),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+.bl-category-tabs {
+
+  display: grid;
+
+  grid-template-columns: repeat(5,minmax(0,1fr));
+
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 0 0 18px;
+
+}
+
+.bl-category-tab {
+
+  --tab-color: #9a78ed;
+
+  --tab-soft: #e9ddff;
+
+  position: relative;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-width: 0;
+
+  min-height: 48px;
+
+  padding: 0 10px;
+
+  border: 1px solid #e0e7ef;
+
+  border-radius: 15px;
+
+  background: linear-gradient(145deg,#fff,#f1f4f8);
+
+  color: #29384c;
+
+  box-shadow: 5px 5px 11px rgba(166,179,196,.15), -5px -5px 11px #fff;
+
+  cursor: pointer;
+
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease;
+
+}
+
+.bl-category-tab:hover {
+
+  transform: translateY(-2px);
+
+  box-shadow: 7px 8px 15px rgba(153,169,190,.2), -4px -4px 10px #fff;
+
+}
+
+.bl-category-tab svg { flex: 0 0 auto; color: var(--tab-color); }
+
+.bl-category-tab span,
+
+.bl-category-tab strong,
+
+.bl-category-tab em {
+
+  font-size: 11px;
+
+  white-space: nowrap;
+
+}
+
+.bl-category-tab span { font-weight: 700; }
+
+.bl-category-tab strong,
+
+.bl-category-tab em { font-weight: 750; }
+
+.bl-category-tab em { font-style: normal; }
+
+.bl-category-tab.is-active {
+
+  border-color: color-mix(in srgb,var(--tab-color) 55%,white);
+
+  background: linear-gradient(145deg,var(--tab-soft),color-mix(in srgb,var(--tab-color) 28%,white));
+
+  box-shadow: inset 2px 2px 5px rgba(255,255,255,.7), 5px 6px 13px color-mix(in srgb,var(--tab-color) 22%,transparent);
+
+}
+
+.tone-appointments { --tab-color:#9671e8; --tab-soft:#eee5ff; }
+
+.tone-opd { --tab-color:#269bcf; --tab-soft:#e0f5ff; }
+
+.tone-ip { --tab-color:#22a879; --tab-soft:#ddf8ed; }
+
+.tone-referral { --tab-color:#d9912d; --tab-soft:#fff0d8; }
+
+.tone-pending { --tab-color:#dc7185; --tab-soft:#ffe7ec; }
+
+.bl-patient-board {
+
+  --board-accent:#9671e8;
+
+  position: relative;
+
+  width: 100%;
+
+  min-height: 370px;
+
+  padding: 22px 16px 25px;
+
+  border: 1px solid #e1e7ef;
+
+  border-radius: 16px;
+
+  background: linear-gradient(145deg,#fdfefe,#f3f6fa);
+
+  box-shadow: 6px 7px 17px rgba(158,173,193,.12), -5px -5px 13px rgba(255,255,255,.9);
+
+}
+
+.bl-patient-board.tone-appointments { --board-accent:#9671e8; }
+
+.bl-patient-board.tone-opd { --board-accent:#269bcf; }
+
+.bl-patient-board.tone-ip { --board-accent:#22a879; }
+
+.bl-patient-board.tone-referral { --board-accent:#d9912d; }
+
+.bl-patient-board.tone-pending { --board-accent:#dc7185; }
+
+/* Pointer attached to patient board */
+
+.bl-patient-board::before {
+
+  content:"";
+
+  position:absolute;
+
+  top:-9px;
+
+  left:calc((100% / 5) * var(--active-tab-index) + (100% / 10));
+
+  width:17px;
+
+  height:17px;
+
+  transform:translateX(-50%) rotate(45deg);
+
+  background:#fff;
+
+  border-left:1px solid #e1e7ef;
+
+  border-top:1px solid #e1e7ef;
+
+  z-index:0;
+
+}
+
+.bl-patient-grid {
+
+  position: relative;
+
+  z-index:1;
+
+  display:grid;
+
+  grid-template-columns:repeat(8,minmax(0,1fr));
+
+  align-items:start;
+
+  gap:22px 15px;
+
+  width:100%;
+
+  min-width:0;
+
+}
+
+.bl-patient-item {
+
+  position:relative;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-self:start;
+
+  min-width:0;
+
+  z-index:1;
+
+}
+
+.bl-patient-item.is-expanded {
+
+  z-index:3;
+
+  grid-column:span 2;
+
+  display:grid;
+
+  grid-template-columns:minmax(0, .82fr) minmax(0, 1.18fr);
+
+  align-items:start;
+
+  gap:10px;
+
+}
+
+.bl-patient-card {
+
+  position:relative;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:flex-start;
+
+  width:100%;
+
+  height:270px;
+
+  min-width:0;
+
+  padding:15px 12px 17px;
+
+  overflow:visible;
+
+  border:1px solid #e1e7ef;
+
+  border-radius:21px;
+
+  background:linear-gradient(145deg,#fff 0%,#f7f9fc 100%);
+
+  color:#1c2a3e;
+
+  box-shadow:5px 5px 12px rgba(170,181,197,.15), -5px -5px 12px rgba(255,255,255,.95), inset 1px 1px 3px rgba(255,255,255,.9);
+
+  cursor:pointer;
+
+  text-align:center;
+
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+
+}
+
+.bl-patient-card:hover,
+
+.bl-patient-card:focus-visible {
+
+  transform:translateY(-4px);
+
+  border-color:#c6d4e5;
+
+  outline:none;
+
+  box-shadow:10px 13px 22px rgba(116,137,165,.23), -5px -5px 12px rgba(255,255,255,.95), inset 1px 1px 3px rgba(255,255,255,.9);
+
+}
+
+.bl-patient-card.is-selected {
+
+  border-color:color-mix(in srgb,var(--board-accent) 40%,#dfe7ef);
+
+}
+
+.bl-patient-photo {
+
+  display:block;
+
+  width:88px;
+
+  height:88px;
+
+  flex:0 0 88px;
+
+  margin:5px auto 13px;
+
+  overflow:hidden;
+
+  border-radius:50%;
+
+  background:#e8edf3;
+
+  box-shadow:3px 3px 8px rgba(145,160,180,.2), -3px -3px 7px rgba(255,255,255,.95);
+
+  transition:width .25s ease,height .25s ease,flex-basis .25s ease,border-radius .25s ease,margin .25s ease;
+
+}
+
+.bl-patient-photo img {
+
+  display:block;
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+
+  object-position:center;
+
+}
+
+.bl-patient-card:hover .bl-patient-photo,
+
+.bl-patient-card:focus-visible .bl-patient-photo {
+
+  width:100%;
+
+  height:160px;
+
+  min-height:160px;
+
+  flex:0 0 160px;
+
+  margin:0 auto 10px;
+
+  border-radius:14px;
+
+  box-shadow:3px 5px 8px rgba(50,60,75,.22), -2px -2px 5px rgba(255,255,255,.9);
+
+}
+
+.bl-patient-copy {
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  width:100%;
+
+  min-width:0;
+
+  text-align:center;
+
+}
+
+.bl-patient-name {
+
+  display:block;
+
+  max-width:100%;
+
+  margin:0 0 9px;
+
+  overflow:hidden;
+
+  color:#172235;
+
+  font-size:15px;
+
+  font-weight:750;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+
+}
+
+.bl-patient-condition {
+
+  display:block;
+
+  max-width:100%;
+
+  margin:0 0 8px;
+
+  overflow:hidden;
+
+  color:#8591a1;
+
+  font-size:11px;
+
+  text-overflow:ellipsis;
+
+  white-space:nowrap;
+
+}
+
+.bl-patient-meta,
+
+.bl-patient-uhid {
+
+  display:block;
+
+  margin:0 0 7px;
+
+  color:#98a3b1;
+
+  font-size:10px;
+
+  line-height:1.25;
+
+}
+
+.bl-patient-time {
+
+  display:block;
+
+  margin-top:2px;
+
+  color:#5c6675;
+
+  font-size:13px;
+
+  font-weight:650;
+
+}
+
+.bl-patient-card:hover .bl-patient-condition,
+
+.bl-patient-card:hover .bl-patient-meta,
+
+.bl-patient-card:hover .bl-patient-uhid,
+
+.bl-patient-card:focus-visible .bl-patient-condition,
+
+.bl-patient-card:focus-visible .bl-patient-meta,
+
+.bl-patient-card:focus-visible .bl-patient-uhid {
+
+  display:none;
+
+}
+
+.bl-patient-card:hover .bl-patient-name,
+
+.bl-patient-card:focus-visible .bl-patient-name {
+
+  margin:0 0 8px;
+
+  font-size:16px;
+
+}
+
+.bl-patient-card:hover .bl-patient-time,
+
+.bl-patient-card:focus-visible .bl-patient-time {
+
+  margin:0;
+
+  font-size:14px;
+
+  font-weight:500;
+
+}
+
+.bl-priority-badge {
+
+  position:absolute;
+
+  top:-9px;
+
+  left:50%;
+
+  z-index:4;
+
+  transform:translateX(-50%);
+
+  min-width:57px;
+
+  padding:4px 12px;
+
+  border-radius:20px;
+
+  background:linear-gradient(135deg,#ff4551,#e9001c);
+
+  color:#fff;
+
+  font-size:9px;
+
+  font-weight:750;
+
+  text-align:center;
+
+  box-shadow:0 3px 7px rgba(220,0,25,.2);
+
+}
+
+.bl-ongoing-label {
+
+  display:block;
+
+  padding-top:6px;
+
+  color:#7c899a;
+
+  font-size:10px;
+
+  text-align:center;
+
+}
+
+.bl-patient-details {
+
+  width:100%;
+
+  min-width:0;
+
+  padding:12px 13px 10px;
+
+  border:1px solid #d8e2ed;
+
+  border-radius:17px;
+
+  background:linear-gradient(145deg,#fff,#f0f4f9);
+
+  box-shadow:7px 8px 17px rgba(143,159,180,.22), -4px -4px 10px rgba(255,255,255,.95), inset 1px 1px 2px rgba(255,255,255,.95);
+
+  animation:bl-details-in .2s ease both;
+
+}
+
+@keyframes bl-details-in {
+
+  from { opacity:0; transform:translateY(6px); }
+
+  to { opacity:1; transform:translateY(0); }
+
+}
+
+.bl-details-header {
+
+  display:flex;
+
+  align-items:flex-start;
+
+  justify-content:space-between;
+
+  gap:7px;
+
+  min-width:0;
+
+  padding-bottom:9px;
+
+  border-bottom:1px solid #e2e8f0;
+
+}
+
+.bl-details-heading {
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:5px;
+
+  min-width:0;
+
+}
+
+.bl-details-heading strong {
+
+  color:#1d2a3d;
+
+  font-size:12px;
+
+  font-weight:750;
+
+}
+
+.bl-details-heading span {
+
+  color:#8794a5;
+
+  font-size:9px;
+
+}
+
+.bl-details-controls {
+
+  display:flex;
+
+  align-items:center;
+
+  flex:0 0 auto;
+
+  gap:5px;
+
+}
+
+.bl-details-controls button {
+
+  display:grid;
+
+  place-items:center;
+
+  width:20px;
+
+  height:20px;
+
+  padding:0;
+
+  border:0;
+
+  background:transparent;
+
+  cursor:pointer;
+
+}
+
+.bl-status-approve { color:#20b75a; }
+
+.bl-status-reject { color:#e3444b; }
+
+.bl-details-controls .bl-details-close {
+
+  margin-left:3px;
+
+  border-radius:50%;
+
+  background:#202733;
+
+  color:#fff;
+
+}
+
+.bl-details-table { min-width:0; }
+
+.bl-details-row {
+
+  display:grid;
+
+  grid-template-columns:minmax(0,1fr) 9px minmax(0,1.15fr);
+
+  align-items:center;
+
+  gap:5px;
+
+  min-height:29px;
+
+  border-bottom:1px solid #e8edf3;
+
+  color:#8491a2;
+
+  font-size:9px;
+
+}
+
+.bl-details-row:last-child { border-bottom:0; }
+
+.bl-details-row span { min-width:0; overflow-wrap:anywhere; }
+
+.bl-details-row i {
+
+  color:#a5afbb;
+
+  font-style:normal;
+
+  text-align:center;
+
+}
+
+.bl-details-row b {
+
+  display:flex;
+
+  align-items:center;
+
+  min-width:0;
+
+  gap:2px;
+
+  overflow-wrap:anywhere;
+
+  color:#2a374b;
+
+  font-size:9px;
+
+  font-weight:700;
+
+}
+
+.bl-details-row b.is-pending { color:#c47b23; }
+
+.bl-details-footer {
+
+  display:flex;
+
+  flex-wrap:wrap;
+
+  justify-content:space-between;
+
+  gap:6px;
+
+  padding-top:8px;
+
+  color:#8794a5;
+
+  font-size:9px;
+
+}
+
+.bl-details-footer b { color:#52647b; }
+
+.bl-no-results {
+
+  grid-column:1/-1;
+
+  display:flex;
+
+  flex-direction:column;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:9px;
+
+  min-height:220px;
+
+  color:#8996a7;
+
+  font-size:12px;
+
+}
+
+.bl-no-results strong {
+
+  color:#43536a;
+
+  font-size:14px;
+
+}
+
+@media (max-width: 1450px) {
+
+  .bl-patient-grid {
+
+    grid-template-columns:repeat(7,minmax(0,1fr));
+
+  }
+
+}
+
+@media (max-width: 1150px) {
+
+  .bl-toolbar {
+
+    grid-template-columns:minmax(180px,1fr) minmax(120px,.7fr) minmax(135px,.8fr);
+
+  }
+
+  .bl-toolbar-actions {
+
+    grid-column:1/-1;
+
+    justify-content:flex-end;
+
+  }
+
+  .bl-patient-grid {
+
+    grid-template-columns:repeat(5,minmax(0,1fr));
+
+  }
+
+}
+
+@media (max-width: 850px) {
+
+  .bl-category-tabs {
+
+    grid-template-columns:repeat(3,minmax(0,1fr));
+
+  }
+
+  .bl-patient-grid {
+
+    grid-template-columns:repeat(4,minmax(0,1fr));
+
+  }
+
+  .bl-patient-item.is-expanded {
+
+    grid-column:span 2;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-dashboard { padding:10px; }
+
+  .bl-toolbar {
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:10px;
+
+  }
+
+  .bl-search { grid-column:1/-1; }
+
+  .bl-toolbar-actions { grid-column:1/-1; }
+
+  .bl-action { flex:1; min-width:0; }
+
+  .bl-category-tabs {
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:9px;
+
+  }
+
+  .bl-category-tab {
+
+    min-height:45px;
+
+    gap:6px;
+
+    padding:0 6px;
+
+  }
+
+  .bl-category-tab span,
+
+  .bl-category-tab strong,
+
+  .bl-category-tab em {
+
+    font-size:9px;
+
+  }
+
+  .bl-category-tab:last-child { grid-column:1/-1; }
+
+  .bl-patient-board { padding:18px 10px; }
+
+  .bl-patient-grid {
+
+    grid-template-columns:repeat(2,minmax(0,1fr));
+
+    gap:17px 10px;
+
+    padding:0;
+
+  }
+
+  .bl-patient-card { height:250px; }
+
+  .bl-patient-item.is-expanded {
+
+    grid-column:1/-1;
+
+    display:flex;
+
+    flex-direction:column;
+
+    align-items:stretch;
+
+    width:100%;
+
+    min-width:0;
+
+    gap:12px;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-card {
+
+    width:100%;
+
+    height:250px;
+
+    min-height:250px;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-details {
+
+    display:block;
+
+    width:100%;
+
+    max-width:100%;
+
+    min-width:0;
+
+    margin:0;
+
+    padding:13px;
+
+  }
+
+  .bl-details-header { flex-wrap:nowrap; }
+
+  .bl-details-heading { flex:1; }
+
+  .bl-details-row {
+
+    grid-template-columns:minmax(0,1fr) 10px minmax(0,1.1fr);
+
+  }
+
+  .bl-details-row span,
+
+  .bl-details-row b {
+
+    min-width:0;
+
+    overflow-wrap:anywhere;
+
+  }
+
+  .bl-patient-board { overflow:visible; }
+
+  .bl-patient-board::before {
+
+    left:calc((100% / 5) * var(--active-tab-index) + (100% / 10));
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bl-dashboard *,
+
+  .bl-dashboard *::before,
+
+  .bl-dashboard *::after {
+
+    animation-duration:.01ms !important;
+
+    transition-duration:.01ms !important;
+
+  }
+
+}
+
+/* =========================================
+
+   PATIENT CARD DIMENSIONS - MATCH REFERENCE
+
+   ========================================= */
+
+.bl-patient-grid {
+
+  grid-template-columns: repeat(auto-fill, minmax(150px, 150px)) !important;
+
+  justify-content: space-between !important;
+
+  align-items: start !important;
+
+  column-gap: 14px !important;
+
+  row-gap: 20px !important;
+
+}
+
+.bl-patient-card,
+
+.bl-patient-item.is-expanded .bl-patient-card {
+
+  width: 150px !important;
+
+  height: 230px !important;
+
+  min-height: 230px !important;
+
+  padding: 13px 10px 14px !important;
+
+  border-radius: 19px !important;
+
+}
+
+.bl-patient-photo {
+
+  width: 82px !important;
+
+  height: 82px !important;
+
+  flex: 0 0 82px !important;
+
+  margin: 2px auto 11px !important;
+
+  border-radius: 50% !important;
+
+}
+
+.bl-patient-name {
+
+  font-size: 15px !important;
+
+  margin-bottom: 7px !important;
+
+}
+
+.bl-patient-condition {
+
+  font-size: 11px !important;
+
+  margin-bottom: 6px !important;
+
+}
+
+.bl-patient-meta,
+
+.bl-patient-uhid {
+
+  font-size: 9px !important;
+
+  margin-bottom: 5px !important;
+
+}
+
+.bl-patient-time { font-size: 13px !important; }
+
+/* Keep card dimensions unchanged on hover */
+
+.bl-patient-card:hover,
+
+.bl-patient-card:focus-visible {
+
+  width: 150px !important;
+
+  height: 230px !important;
+
+  min-height: 230px !important;
+
+  padding: 13px 10px 14px !important;
+
+}
+
+.bl-patient-card:hover .bl-patient-photo,
+
+.bl-patient-card:focus-visible .bl-patient-photo {
+
+  width: 100% !important;
+
+  height: 125px !important;
+
+  min-height: 125px !important;
+
+  flex: 0 0 125px !important;
+
+  margin: 0 auto 9px !important;
+
+  border-radius: 12px !important;
+
+}
+
+/* Expanded desktop item */
+
+.bl-patient-item.is-expanded {
+
+  grid-column: span 2 !important;
+
+  grid-template-columns: 150px minmax(220px, 1fr) !important;
+
+  gap: 10px !important;
+
+}
+
+.bl-patient-item.is-expanded .bl-patient-card {
+
+  width: 150px !important;
+
+}
+
+@media (max-width: 850px) {
+
+  .bl-patient-grid {
+
+    grid-template-columns: repeat(auto-fill, minmax(150px, 150px)) !important;
+
+    justify-content: space-around !important;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-patient-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 150px)) !important;
+
+    justify-content: space-between !important;
+
+    gap: 16px 10px !important;
+
+  }
+
+  .bl-patient-card,
+
+  .bl-patient-item.is-expanded .bl-patient-card,
+
+  .bl-patient-card:hover,
+
+  .bl-patient-card:focus-visible {
+
+    width: 100% !important;
+
+    height: 230px !important;
+
+    min-height: 230px !important;
+
+  }
+
+  .bl-patient-item.is-expanded {
+
+    grid-column: 1 / -1 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    width: 100% !important;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-card {
+
+    width: 100% !important;
+
+    max-width: 150px !important;
+
+    align-self: center !important;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-details {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+  }
+
+}
+
+/* FINAL DASHBOARD CARD + EXPANDED DETAILS FIX */
+
+.bl-patient-board { overflow: visible !important; }
+
+.bl-patient-grid {
+
+  display: grid !important;
+
+  grid-template-columns: repeat(auto-fill, 150px) !important;
+
+  justify-content: space-between !important;
+
+  align-items: start !important;
+
+  gap: 22px 12px !important;
+
+  overflow: visible !important;
+
+}
+
+.bl-patient-item {
+
+  width: 150px !important;
+
+  min-width: 0 !important;
+
+  position: relative !important;
+
+  z-index: 1;
+
+}
+
+.bl-patient-item.is-expanded {
+
+  grid-column: span 3 !important;
+
+  width: 100% !important;
+
+  display: grid !important;
+
+  grid-template-columns: 150px minmax(230px, 1fr) !important;
+
+  align-items: start !important;
+
+  gap: 12px !important;
+
+  z-index: 5 !important;
+
+}
+
+.bl-patient-card,
+
+.bl-patient-item.is-expanded .bl-patient-card,
+
+.bl-patient-card:hover,
+
+.bl-patient-card:focus-visible {
+
+  width: 150px !important;
+
+  height: 230px !important;
+
+  min-height: 230px !important;
+
+  box-sizing: border-box !important;
+
+  padding: 13px 10px 14px !important;
+
+}
+
+.bl-patient-photo {
+
+  width: 82px !important;
+
+  height: 82px !important;
+
+  min-height: 82px !important;
+
+  flex: 0 0 82px !important;
+
+  margin: 2px auto 11px !important;
+
+  border-radius: 50% !important;
+
+  overflow: hidden !important;
+
+}
+
+.bl-patient-photo img {
+
+  width: 100% !important;
+
+  height: 100% !important;
+
+  object-fit: cover !important;
+
+}
+
+.bl-patient-photo.avatar-illustrated img {
+
+  object-fit: contain !important;
+
+  padding: 2px;
+
+  background: linear-gradient(145deg,#f8edf5,#e9f1fa);
+
+  animation: bl-avatar-float 3.6s ease-in-out infinite;
+
+}
+
+@keyframes bl-avatar-float {
+
+  0%,100% { transform: translateY(0) rotate(0deg); }
+
+  50% { transform: translateY(-3px) rotate(1deg); }
+
+}
+
+.bl-patient-initial {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: inherit;
+
+  color: #53647c;
+
+  background: linear-gradient(145deg,#e8edf5,#d8e1ee);
+
+  box-shadow: inset 4px 4px 9px rgba(160,174,194,.35), inset -4px -4px 9px rgba(255,255,255,.9);
+
+  font-size: 34px;
+
+  font-weight: 700;
+
+}
+
+.bl-patient-details {
+
+  width: 100% !important;
+
+  min-width: 0 !important;
+
+  max-width: none !important;
+
+  position: relative !important;
+
+  inset: auto !important;
+
+  align-self: start !important;
+
+  box-sizing: border-box !important;
+
+  overflow: hidden !important;
+
+}
+
+.bl-patient-item.is-expanded .bl-patient-details {
+
+  grid-column: 2 !important;
+
+  grid-row: 1 !important;
+
+}
+
+.bl-patient-item.is-expanded .bl-patient-card {
+
+  grid-column: 1 !important;
+
+  grid-row: 1 !important;
+
+}
+
+/* Medium screens */
+
+@media (max-width: 1100px) and (min-width: 601px) {
+
+  .bl-patient-grid {
+
+    grid-template-columns: repeat(auto-fill, 150px) !important;
+
+    justify-content: space-around !important;
+
+  }
+
+  .bl-patient-item.is-expanded {
+
+    grid-column: span 3 !important;
+
+    grid-template-columns: 150px minmax(220px, 1fr) !important;
+
+  }
+
+}
+
+/* Phones */
+
+@media (max-width: 600px) {
+
+  .bl-patient-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+
+    justify-content: space-between !important;
+
+    gap: 16px 10px !important;
+
+  }
+
+  .bl-patient-item { width: 100% !important; }
+
+  .bl-patient-card,
+
+  .bl-patient-item.is-expanded .bl-patient-card,
+
+  .bl-patient-card:hover,
+
+  .bl-patient-card:focus-visible {
+
+    width: 100% !important;
+
+    max-width: 150px !important;
+
+    height: 230px !important;
+
+    min-height: 230px !important;
+
+    justify-self: center !important;
+
+  }
+
+  .bl-patient-item.is-expanded {
+
+    grid-column: 1 / -1 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-card {
+
+    align-self: center !important;
+
+  }
+
+  .bl-patient-item.is-expanded .bl-patient-details {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bl-patient-photo.avatar-illustrated img {
+
+    animation: none !important;
+
+  }
+
+}
+
+/* Professional illustrated female avatars and initials */
+
+.bl-patient-photo.avatar-illustrated {
+
+  background: linear-gradient(145deg, #f7eaf1, #e8eef8);
+
+  border: 1px solid rgba(255,255,255,.95);
+
+}
+
+.bl-patient-photo.avatar-illustrated img {
+
+  object-fit: contain;
+
+  padding: 2px;
+
+}
+
+.bl-patient-photo.avatar-initial {
+
+  display: grid;
+
+  place-items: center;
+
+  background: linear-gradient(145deg, #f7eaf1, #e6edf7);
+
+  border: 1px solid #e4dce8;
+
+}
+
+.bl-patient-initial {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 100%;
+
+  height: 100%;
+
+  border-radius: 50%;
+
+  color: #76506b;
+
+  font-size: 32px;
+
+  font-weight: 700;
+
+  background: linear-gradient(145deg, #f8edf3, #e9edf7);
+
+  text-shadow: 1px 1px 1px rgba(255,255,255,.8);
+
+}
+
+/* Department / doctor filters and live clock */
+
+.bl-live-clock {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: flex-end;
+
+  gap: 8px;
+
+  min-height: 24px;
+
+  margin: 0 2px 7px 0;
+
+  color: #718096;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+}
+
+.bl-live-clock svg { color: #7d8da2; }
+
+.bl-live-clock strong {
+
+  color: #263449;
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  font-variant-numeric: tabular-nums;
+
+}
+
+/* Toolbar: smaller search + Department + Doctor */
+
+.bl-toolbar {
+
+  grid-template-columns: minmax(155px, 1.35fr) minmax(115px, .72fr) minmax(190px, 1.15fr) minmax(145px, .9fr) auto;
+
+}
+
+.bl-toolbar .bl-search { min-width: 0; }
+
+.bl-toolbar .bl-filter { min-width: 0; }
+
+.bl-toolbar .bl-select select { font-size: 11px; }
+
+@media (max-width: 1250px) {
+
+  .bl-toolbar {
+
+    grid-template-columns: minmax(170px, 1.2fr) minmax(115px, .75fr) minmax(175px, 1fr) minmax(140px, .85fr);
+
+  }
+
+  .bl-toolbar-actions { grid-column: 1 / -1; }
+
+}
+
+@media (max-width: 850px) {
+
+  .bl-toolbar {
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  }
+
+  .bl-toolbar .bl-search { grid-column: 1 / -1; }
+
+  .bl-toolbar-actions { grid-column: 1 / -1; }
+
+  .bl-live-clock { flex-wrap: wrap; }
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-toolbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .bl-toolbar .bl-search { grid-column: 1 / -1; }
+
+}
+
+/* =====================================================
+
+   BLOOMLIFE - PROFESSIONAL COMPACT FILTER DROPDOWNS
+
+   UHID / DEPARTMENT / DOCTOR
+
+\\\\\\\\===================================================== */
+
+.bl-toolbar {
+
+  position: relative;
+
+  z-index: 20;
+
+  overflow: visible;
+
+}
+
+.bl-toolbar .bl-filter {
+
+  position: relative;
+
+  min-width: 0;
+
+  z-index: 2;
+
+}
+
+.bl-toolbar .bl-filter:has(.bl-custom-dropdown.is-open) {
+
+  z-index: 100;
+
+}
+
+.bl-custom-dropdown {
+
+  position: relative;
+
+  width: 100%;
+
+  min-width: 0;
+
+}
+
+.bl-dropdown-trigger {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 10px;
+
+  width: 100%;
+
+  height: 43px;
+
+  padding: 0 13px;
+
+  border: 1px solid #dce5ef;
+
+  border-radius: 11px;
+
+  background: linear-gradient(145deg, #ffffff, #f0f4f9);
+
+  color: #34445a;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 550;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow: inset 2px 2px 5px rgba(180, 192, 207, 0.10),
+
+              3px 4px 9px rgba(150, 165, 184, 0.10);
+
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+}
+
+.bl-dropdown-trigger:hover {
+
+  border-color: #b8cde4;
+
+  background: #ffffff;
+
+}
+
+.bl-dropdown-trigger:focus-visible {
+
+  outline: none;
+
+  border-color: #76a9df;
+
+  box-shadow: 0 0 0 3px rgba(75, 143, 211, 0.13);
+
+}
+
+.bl-dropdown-value,
+
+.bl-dropdown-placeholder {
+
+  display: block;
+
+  min-width: 0;
+
+  overflow: hidden;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+}
+
+.bl-dropdown-placeholder { color: #7f8da1; }
+
+.bl-dropdown-value { color: #34445a; font-weight: 600; }
+
+.bl-dropdown-arrow {
+
+  flex: 0 0 auto;
+
+  color: #8292a7;
+
+  transition: transform 0.2s ease;
+
+}
+
+.bl-custom-dropdown.is-open .bl-dropdown-arrow { transform: rotate(180deg); }
+
+.bl-dropdown-menu {
+
+  position: absolute;
+
+  top: calc(100% + 7px);
+
+  left: 0;
+
+  width: 100%;
+
+  max-height: 180px;
+
+  overflow-x: hidden;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+
+  padding: 5px;
+
+  border: 1px solid #dce6f1;
+
+  border-radius: 11px;
+
+  background: #ffffff;
+
+  box-shadow: 0 12px 28px rgba(38, 58, 84, 0.16),
+
+              0 3px 8px rgba(38, 58, 84, 0.06);
+
+  z-index: 9999;
+
+  scrollbar-width: thin;
+
+  scrollbar-color: #a9bdd4 #f0f4f8;
+
+  animation: bl-dropdown-open 0.16s ease-out;
+
+}
+
+@keyframes bl-dropdown-open {
+
+  from { opacity: 0; transform: translateY(-5px); }
+
+  to { opacity: 1; transform: translateY(0); }
+
+}
+
+.bl-dropdown-menu::-webkit-scrollbar { width: 6px; }
+
+.bl-dropdown-menu::-webkit-scrollbar-track {
+
+  margin: 6px 0;
+
+  border-radius: 10px;
+
+  background: #f0f4f8;
+
+}
+
+.bl-dropdown-menu::-webkit-scrollbar-thumb {
+
+  border-radius: 10px;
+
+  background: #b5c5d8;
+
+}
+
+.bl-dropdown-menu::-webkit-scrollbar-thumb:hover { background: #829bb8; }
+
+.bl-dropdown-option {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 8px;
+
+  width: 100%;
+
+  min-height: 30px;
+
+  padding: 7px 9px;
+
+  border: 0;
+
+  border-radius: 7px;
+
+  background: transparent;
+
+  color: #46566d;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 500;
+
+  line-height: 1.35;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: background 0.15s ease, color 0.15s ease;
+
+}
+
+.bl-dropdown-option span {
+
+  min-width: 0;
+
+  overflow-wrap: anywhere;
+
+}
+
+.bl-dropdown-option:hover,
+
+.bl-dropdown-option:focus-visible {
+
+  outline: none;
+
+  background: #edf4fc;
+
+  color: #2569ad;
+
+}
+
+.bl-dropdown-option.selected {
+
+  background: #e8f1fc;
+
+  color: #2167ac;
+
+  font-weight: 700;
+
+}
+
+.bl-dropdown-option.selected svg {
+
+  flex: 0 0 auto;
+
+  color: #3985ca;
+
+}
+
+@media (max-width: 850px) {
+
+  .bl-dropdown-menu { max-height: 170px; }
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-dropdown-trigger { height: 42px; font-size: 10px; }
+
+  .bl-dropdown-menu { max-height: 160px; }
+
+  .bl-dropdown-option { min-height: 32px; font-size: 10px; }
+
+}
+
+/* =========================================================
+
+   APPOINTMENT PATIENTS - ONE HOUR TIME-WISE GROUPING
+
+   ========================================================= */
+
+.bl-patient-board {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 22px;
+
+  overflow: visible !important;
+
+}
+
+.bl-time-group {
+
+  width: 100%;
+
+  min-width: 0;
+
+  position: relative;
+
+}
+
+.bl-time-group + .bl-time-group {
+
+  padding-top: 18px;
+
+  border-top: 1px solid #e3eaf2;
+
+}
+
+.bl-time-group-heading {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: 100%;
+
+  margin: 0 0 16px;
+
+}
+
+.bl-time-group-heading h2 {
+
+  flex: 0 0 auto;
+
+  margin: 0;
+
+  padding: 8px 15px;
+
+  border: 1px solid color-mix(in srgb, var(--board-accent) 24%, #ffffff);
+
+  border-radius: 999px;
+
+  background: color-mix(in srgb, var(--board-accent) 9%, #ffffff);
+
+  color: #33445b;
+
+  font-size: 12px;
+
+  line-height: 1.2;
+
+  font-weight: 750;
+
+  letter-spacing: .15px;
+
+}
+
+.bl-time-group-count {
+
+  flex: 0 0 auto;
+
+  color: #8b98a9;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+  white-space: nowrap;
+
+}
+
+.bl-time-heading-line {
+
+  flex: 1 1 auto;
+
+  height: 1px;
+
+  min-width: 10px;
+
+  background: linear-gradient(90deg, #dce5ef, transparent);
+
+}
+
+.bl-time-heading-line:first-child {
+
+  background: linear-gradient(90deg, transparent, #dce5ef);
+
+}
+
+.bl-time-group .bl-patient-grid {
+
+  display: grid !important;
+
+  grid-template-columns: repeat(auto-fill, 150px) !important;
+
+  justify-content: flex-start !important;
+
+  align-items: start !important;
+
+  gap: 22px 16px !important;
+
+  width: 100%;
+
+  min-width: 0;
+
+  overflow: visible !important;
+
+}
+
+.bl-time-group .bl-patient-item {
+
+  width: 150px !important;
+
+  min-width: 0;
+
+}
+
+.bl-time-group .bl-patient-item.is-expanded {
+
+  grid-column: span 3 !important;
+
+  width: 100% !important;
+
+  display: grid !important;
+
+  grid-template-columns: 150px minmax(230px, 1fr) !important;
+
+  align-items: start !important;
+
+  gap: 12px !important;
+
+  z-index: 5 !important;
+
+}
+
+.bl-time-group .bl-patient-item.is-expanded .bl-patient-card {
+
+  width: 150px !important;
+
+}
+
+.bl-time-group .bl-patient-item.is-expanded .bl-patient-details {
+
+  grid-column: 2 !important;
+
+  grid-row: 1 !important;
+
+}
+
+@media (max-width: 850px) {
+
+  .bl-time-group .bl-patient-grid {
+
+    grid-template-columns: repeat(auto-fill, 150px) !important;
+
+    justify-content: space-around !important;
+
+  }
+
+  .bl-time-group .bl-patient-item.is-expanded {
+
+    grid-column: span 2 !important;
+
+    grid-template-columns: 150px minmax(200px, 1fr) !important;
+
+  }
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-time-group-heading {
+
+    gap: 7px;
+
+    margin-bottom: 12px;
+
+  }
+
+  .bl-time-group-heading h2 {
+
+    padding: 7px 10px;
+
+    font-size: 10px;
+
+  }
+
+  .bl-time-group-count {
+
+    font-size: 9px;
+
+  }
+
+  .bl-time-group .bl-patient-grid {
+
+    grid-template-columns: repeat(2, minmax(0, 150px)) !important;
+
+    justify-content: space-between !important;
+
+    gap: 16px 10px !important;
+
+  }
+
+  .bl-time-group .bl-patient-item {
+
+    width: 100% !important;
+
+  }
+
+  .bl-time-group .bl-patient-item.is-expanded {
+
+    grid-column: 1 / -1 !important;
+
+    display: flex !important;
+
+    flex-direction: column !important;
+
+    align-items: stretch !important;
+
+    gap: 12px !important;
+
+    width: 100% !important;
+
+  }
+
+  .bl-time-group .bl-patient-item.is-expanded .bl-patient-card {
+
+    align-self: center !important;
+
+    width: 100% !important;
+
+    max-width: 150px !important;
+
+  }
+
+  .bl-time-group .bl-patient-item.is-expanded .bl-patient-details {
+
+    width: 100% !important;
+
+    max-width: 100% !important;
+
+  }
+
+}
+
+/* Horizontal appointment time navigation */
+
+.bl-time-group-active {
+
+  width: 100%;
+
+  min-width: 0;
+
+  animation: bl-time-slot-enter 300ms cubic-bezier(.2,.75,.25,1) both;
+
+}
+
+@keyframes bl-time-slot-enter {
+
+  from { opacity: 0; transform: translateX(12px); }
+
+  to { opacity: 1; transform: translateX(0); }
+
+}
+
+.bl-time-navigation {
+
+  display: grid;
+
+  grid-template-columns: 40px minmax(0, 1fr) 40px;
+
+  align-items: center;
+
+  gap: 12px;
+
+  width: min(100%, 760px);
+
+  margin: 0 auto 8px;
+
+}
+
+.bl-time-navigation .bl-time-group-heading {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 12px;
+
+  min-width: 0;
+
+  margin: 0;
+
+}
+
+.bl-time-navigation .bl-time-group-heading h2 {
+
+  flex: 0 0 auto;
+
+  margin: 0;
+
+  padding: 8px 15px;
+
+  border: 1px solid #e8ddff;
+
+  border-radius: 999px;
+
+  background: linear-gradient(135deg, #fbf8ff, #f1eaff);
+
+  color: #38445b;
+
+  font-size: 12px;
+
+  font-weight: 750;
+
+  white-space: nowrap;
+
+  box-shadow: 0 4px 12px rgba(130, 105, 190, .08);
+
+}
+
+.bl-time-navigation .bl-time-heading-line {
+
+  display: block;
+
+  flex: 1 1 35px;
+
+  height: 1px;
+
+  min-width: 10px;
+
+  background: #dce4ef;
+
+}
+
+.bl-time-navigation .bl-time-group-count {
+
+  flex: 0 0 auto;
+
+  color: #8491a4;
+
+  font-size: 10px;
+
+  white-space: nowrap;
+
+}
+
+.bl-time-arrow {
+
+  display: grid;
+
+  place-items: center;
+
+  width: 38px;
+
+  height: 38px;
+
+  border: 1px solid #dce5f0;
+
+  border-radius: 12px;
+
+  background: linear-gradient(145deg, #fff, #edf3fa);
+
+  color: #49627f;
+
+  cursor: pointer;
+
+  box-shadow: 4px 4px 10px rgba(145, 161, 183, .14), -3px -3px 8px #fff;
+
+  transition: transform .2s ease, border-color .2s ease, color .2s ease, box-shadow .2s ease;
+
+}
+
+.bl-time-arrow:hover:not(:disabled) {
+
+  transform: translateY(-2px);
+
+  border-color: #b9c9df;
+
+  color: #1976bd;
+
+  box-shadow: 5px 7px 13px rgba(125, 148, 180, .2);
+
+}
+
+.bl-time-arrow:active:not(:disabled) { transform: scale(.95); }
+
+.bl-time-arrow:disabled { opacity: .35; cursor: not-allowed; box-shadow: none; }
+
+.bl-time-position {
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 9px;
+
+  min-height: 18px;
+
+  margin: 0 0 16px;
+
+  color: #9aa6b6;
+
+  font-size: 10px;
+
+  font-weight: 600;
+
+}
+
+.bl-live-slot-indicator {
+
+  padding: 3px 8px;
+
+  border: 1px solid #b9e8d0;
+
+  border-radius: 999px;
+
+  background: #edfff5;
+
+  color: #16834f;
+
+  font-size: 9px;
+
+  font-weight: 750;
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-time-navigation { grid-template-columns: 34px minmax(0, 1fr) 34px; gap: 6px; }
+
+  .bl-time-arrow { width: 32px; height: 32px; border-radius: 9px; }
+
+  .bl-time-navigation .bl-time-group-heading { gap: 6px; }
+
+  .bl-time-navigation .bl-time-group-heading h2 { padding: 7px 8px; font-size: 10px; }
+
+  .bl-time-navigation .bl-time-group-count { font-size: 9px; }
+
+  .bl-time-position { margin-bottom: 12px; }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  .bl-time-group-active { animation: none; }
+
+}
+
+/* =========================================================
+
+   PER-DOCTOR LIVE APPOINTMENT STATUS
+
+   30-minute slots: one Ongoing + one Next per doctor
+
+   ========================================================= */
+
+.bl-time-group .bl-patient-card.is-ongoing {
+
+  border: 2px solid #19ad70 !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #effff6 100%) !important;
+
+  box-shadow:
+
+    0 0 0 2px rgba(25, 173, 112, .10),
+
+    0 7px 17px rgba(25, 173, 112, .14) !important;
+
+}
+
+.bl-time-group .bl-patient-card.is-ongoing:hover,
+
+.bl-time-group .bl-patient-card.is-ongoing:focus-visible {
+
+  border-color: #0b965d !important;
+
+  box-shadow:
+
+    0 0 0 3px rgba(25, 173, 112, .16),
+
+    0 11px 22px rgba(25, 173, 112, .20) !important;
+
+}
+
+.bl-time-group .bl-patient-card.is-next {
+
+  border: 2px solid #e8b323 !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #fff9e9 100%) !important;
+
+  box-shadow:
+
+    0 0 0 2px rgba(232, 179, 35, .10),
+
+    0 7px 17px rgba(232, 179, 35, .14) !important;
+
+}
+
+.bl-time-group .bl-patient-card.is-next:hover,
+
+.bl-time-group .bl-patient-card.is-next:focus-visible {
+
+  border-color: #d49c08 !important;
+
+  box-shadow:
+
+    0 0 0 3px rgba(232, 179, 35, .16),
+
+    0 11px 22px rgba(232, 179, 35, .20) !important;
+
+}
+
+.bl-ongoing-label,
+
+.bl-next-label,
+
+.bl-completed-label,
+
+.bl-absent-label {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: fit-content;
+
+  margin: 5px auto 0;
+
+  padding: 3px 9px;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  line-height: 1.25;
+
+  letter-spacing: .1px;
+
+}
+
+.bl-ongoing-label {
+
+  color: #087b4b;
+
+  background: #dff8eb;
+
+}
+
+.bl-next-label {
+
+  color: #966800;
+
+  background: #fff0c2;
+
+}
+
+.bl-completed-label {
+
+  color: #1c2a3e;
+
+  background: #e8ecf2;
+
+}
+
+.bl-absent-label {
+
+  color: #c83240;
+
+  background: #ffe4e6;
+
+}
+
+.bl-time-group .bl-patient-card.is-completed {
+
+  border: 1px solid #e1e7ef !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #f7f9fc 100%) !important;
+
+}
+
+.bl-time-group .bl-patient-card.is-absent {
+
+  border: 2px solid #e0525d !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #fff2f3 100%) !important;
+
+}
+
+.bl-status-complete {
+
+  color: #2879c9;
+
+}
+
+/* Every doctor has a dedicated 10-patient dataset.
+
+   Keep cards aligned as the generated list grows. */
+
+.bl-time-group .bl-patient-grid {
+
+  align-items: start;
+
+}
+
+.bl-time-group .bl-patient-item {
+
+  min-width: 0;
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-ongoing-label,
+
+  .bl-next-label,
+
+  .bl-completed-label,
+
+  .bl-absent-label {
+
+    font-size: 8px;
+
+    padding: 3px 7px;
+
+  }
+
+}
+
+/* Dashboard live appointment status accents.
+
+   Existing card hover effects are intentionally left unchanged. */
+
+.bl-patient-card.is-ongoing {
+
+  border: 2px solid #19ad70 !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #effff6 100%);
+
+  box-shadow: 0 0 0 2px rgba(25, 173, 112, .10),
+
+              0 7px 17px rgba(25, 173, 112, .14);
+
+}
+
+.bl-patient-card.is-next {
+
+  border: 2px solid #e8b323 !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #fff9e9 100%);
+
+  box-shadow: 0 0 0 2px rgba(232, 179, 35, .10),
+
+              0 7px 17px rgba(232, 179, 35, .14);
+
+}
+
+.bl-ongoing-label,
+
+.bl-next-label {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  width: fit-content;
+
+  margin: 5px auto 0;
+
+  padding: 3px 9px;
+
+  border-radius: 999px;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+  line-height: 1.25;
+
+}
+
+/* Live doctor appointment status borders */
+
+.bl-patient-card.is-ongoing {
+
+  border: 2px solid #18a96b !important;
+
+  box-shadow: 0 0 0 2px rgba(24, 169, 107, .12),
+
+              0 6px 16px rgba(24, 169, 107, .13) !important;
+
+}
+
+.bl-patient-card.is-next {
+
+  border: 2px solid #e5ad20 !important;
+
+  box-shadow: 0 0 0 2px rgba(229, 173, 32, .12),
+
+              0 6px 16px rgba(229, 173, 32, .13) !important;
+
+}
+
+.bl-ongoing-label {
+
+  background: #def7e9;
+
+  color: #087b4b;
+
+}
+
+.bl-next-label {
+
+  background: #fff0c2;
+
+  color: #956800;
+
+}
+
+/* Current live 30-minute batch: every matching patient card is Ongoing */
+
+.bl-patient-card.is-ongoing {
+
+  border: 2px solid #16a36a !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #effff6 100%) !important;
+
+  box-shadow: 0 0 0 2px rgba(22, 163, 106, .12),
+
+              0 6px 16px rgba(22, 163, 106, .14) !important;
+
+}
+
+.bl-patient-card.is-ongoing .bl-ongoing-label {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 3px 9px;
+
+  border-radius: 999px;
+
+  background: #dff8eb;
+
+  color: #087b4b;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+}
+
+/* Following 30-minute batch: every matching patient card is Next */
+
+.bl-patient-card.is-next {
+
+  border: 2px solid #e6ad1c !important;
+
+  background: linear-gradient(145deg, #ffffff 0%, #fff9e9 100%) !important;
+
+  box-shadow: 0 0 0 2px rgba(230, 173, 28, .12),
+
+              0 6px 16px rgba(230, 173, 28, .14) !important;
+
+}
+
+.bl-patient-card.is-next .bl-next-label {
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  padding: 3px 9px;
+
+  border-radius: 999px;
+
+  background: #fff0c2;
+
+  color: #956800;
+
+  font-size: 9px;
+
+  font-weight: 800;
+
+}
+
+/* Doctor name shown on the patient card */
+
+.bl-patient-doctor {
+
+  display: block;
+
+  max-width: 100%;
+
+  margin: 0 0 7px;
+
+  overflow: hidden;
+
+  color: #929eae;
+
+  font-size: 10px;
+
+  line-height: 1.25;
+
+  text-overflow: ellipsis;
+
+  white-space: nowrap;
+
+}
+
+/* Patient card name: show the complete Mrs./Ms. name instead of truncating it.
+
+   This changes text wrapping only; card hover and expanded-detail behavior stay intact. */
+
+.bl-time-group .bl-patient-card .bl-patient-name,
+
+.bl-time-group .bl-patient-card:hover .bl-patient-name,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-name {
+
+  display: block !important;
+
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  min-height: 0 !important;
+
+  overflow: visible !important;
+
+  white-space: normal !important;
+
+  text-overflow: clip !important;
+
+  overflow-wrap: anywhere !important;
+
+  word-break: normal !important;
+
+  line-height: 1.2 !important;
+
+  text-align: center !important;
+
+}
+
+/* Keep doctor name, UHID and appointment time readable within the same card. */
+
+.bl-time-group .bl-patient-card .bl-patient-doctor,
+
+.bl-time-group .bl-patient-card .bl-patient-uhid,
+
+.bl-time-group .bl-patient-card .bl-patient-time {
+
+  width: 100% !important;
+
+  max-width: 100% !important;
+
+  overflow: visible !important;
+
+  white-space: normal !important;
+
+  text-overflow: clip !important;
+
+  overflow-wrap: anywhere !important;
+
+  text-align: center !important;
+
+}
+
+/* =========================================================
+
+   ALIGN APPOINTMENT TIME AT ONE FIXED BASELINE IN EVERY CARD
+
+   Keeps card size, hover animation and click/details behavior.
+
+   ========================================================= */
+
+.bl-time-group .bl-patient-card {
+
+  position: relative !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-copy {
+
+  display: flex !important;
+
+  flex: 1 1 auto !important;
+
+  flex-direction: column !important;
+
+  justify-content: flex-start !important;
+
+  min-height: 0 !important;
+
+  width: 100% !important;
+
+  margin-bottom: 0 !important;
+
+  padding-bottom: 22px !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-time,
+
+.bl-time-group .bl-patient-card:hover .bl-patient-time,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-time {
+
+  display: block !important;
+
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+
+  margin-top: auto !important;
+
+  margin-bottom: 0 !important;
+
+  padding-top: 4px !important;
+
+  line-height: 1.2 !important;
+
+  text-align: center !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-ongoing-label,
+
+.bl-time-group .bl-patient-card .bl-next-label,
+
+.bl-time-group .bl-patient-card .bl-completed-label,
+
+.bl-time-group .bl-patient-card .bl-absent-label {
+
+  position: absolute !important;
+
+  left: 50% !important;
+
+  bottom: 6px !important;
+
+  margin: 0 !important;
+
+  transform: translateX(-50%) !important;
+
+  white-space: nowrap !important;
+
+}
+
+/* Compact card alignment while preserving the original hover animation */
+
+.bl-patient-card {
+
+  box-sizing: border-box;
+
+}
+
+.bl-patient-copy {
+
+  min-height: 0;
+
+}
+
+.bl-patient-name {
+
+  min-height: 18px;
+
+  line-height: 18px;
+
+}
+
+.bl-patient-condition,
+
+.bl-patient-doctor,
+
+.bl-patient-uhid {
+
+  line-height: 13px;
+
+}
+
+.bl-patient-time {
+
+  margin-top: auto;
+
+  min-height: 18px;
+
+  line-height: 18px;
+
+}
+
+/* Keep the original hover zoom/photo expansion and text transition */
+
+.bl-patient-card:hover .bl-patient-photo,
+
+.bl-patient-card:focus-visible .bl-patient-photo {
+
+  width: 100%;
+
+  height: 160px;
+
+  min-height: 160px;
+
+  flex: 0 0 160px;
+
+  margin: 0 auto 10px;
+
+}
+
+.bl-patient-card:hover .bl-patient-condition,
+
+.bl-patient-card:hover .bl-patient-meta,
+
+.bl-patient-card:hover .bl-patient-uhid,
+
+.bl-patient-card:focus-visible .bl-patient-condition,
+
+.bl-patient-card:focus-visible .bl-patient-meta,
+
+.bl-patient-card:focus-visible .bl-patient-uhid {
+
+  display: none;
+
+}
+
+.bl-patient-card:hover .bl-patient-name,
+
+.bl-patient-card:focus-visible .bl-patient-name {
+
+  margin: 0 0 8px;
+
+  font-size: 16px;
+
+}
+
+.bl-patient-card:hover .bl-patient-time,
+
+.bl-patient-card:focus-visible .bl-patient-time {
+
+  margin: 0;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+}
+
+/* ---------------------------------------------------------
+
+   PATIENT CARD TEXT LAYOUT FIX
+
+   Patient name and visit reason stay on separate lines.
+
+   Original hover animation and expanded details are preserved.
+
+\--------------------------------------------------------- */
+
+.bl-time-group .bl-patient-card {
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  box-sizing: border-box;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-copy {
+
+  display: flex;
+
+  flex: 1 1 auto;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: flex-start;
+
+  gap: 4px;
+
+  width: 100%;
+
+  min-width: 0;
+
+  min-height: 0;
+
+  padding: 0 1px 22px;
+
+  margin: 0;
+
+  text-align: center;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-name {
+
+  display: -webkit-box;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-height: 0;
+
+  margin: 0 0 1px;
+
+  overflow: hidden;
+
+  color: #172235;
+
+  font-size: 13px;
+
+  font-weight: 750;
+
+  line-height: 1.22;
+
+  text-align: center;
+
+  white-space: normal;
+
+  overflow-wrap: break-word;
+
+  word-break: normal;
+
+  text-overflow: ellipsis;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-condition {
+
+  display: -webkit-box;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  color: #8591a1;
+
+  font-size: 10px;
+
+  line-height: 1.25;
+
+  text-align: center;
+
+  white-space: normal;
+
+  overflow-wrap: break-word;
+
+  word-break: normal;
+
+  text-overflow: ellipsis;
+
+  -webkit-box-orient: vertical;
+
+  -webkit-line-clamp: 2;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-doctor,
+
+.bl-time-group .bl-patient-card .bl-patient-uhid {
+
+  display: block;
+
+  width: 100%;
+
+  max-width: 100%;
+
+  min-height: 0;
+
+  margin: 0;
+
+  overflow: hidden;
+
+  font-size: 9px;
+
+  line-height: 1.25;
+
+  text-align: center;
+
+  white-space: nowrap;
+
+  text-overflow: ellipsis;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-time {
+
+  display: block;
+
+  flex: 0 0 auto;
+
+  width: 100%;
+
+  min-height: 18px;
+
+  margin: auto 0 0;
+
+  padding-top: 3px;
+
+  font-size: 13px;
+
+  line-height: 18px;
+
+  text-align: center;
+
+}
+
+/* Keep the existing hover presentation and transitions. */
+
+.bl-time-group .bl-patient-card:hover .bl-patient-name,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-name {
+
+  display: block;
+
+  margin: 0 0 8px;
+
+  overflow: hidden;
+
+  font-size: 16px;
+
+  line-height: 1.2;
+
+  white-space: normal;
+
+  text-overflow: ellipsis;
+
+}
+
+.bl-time-group .bl-patient-card:hover .bl-patient-time,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-time {
+
+  margin: 0;
+
+  padding-top: 0;
+
+  font-size: 14px;
+
+  font-weight: 500;
+
+}
+
+/* =========================================================
+
+   FINAL PATIENT CARD SPACING FIX
+
+   Prevent patient name and condition from touching/clipping.
+
+   Keeps the existing hover photo expansion and click details.
+
+   ========================================================= */
+
+.bl-time-group .bl-patient-card {
+
+  height: 250px !important;
+
+  min-height: 250px !important;
+
+  padding: 10px 9px 12px !important;
+
+  overflow: visible !important;
+
+  box-sizing: border-box !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-photo {
+
+  width: 76px !important;
+
+  height: 76px !important;
+
+  min-height: 76px !important;
+
+  flex: 0 0 76px !important;
+
+  margin: 3px auto 9px !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-copy {
+
+  flex: 1 1 auto !important;
+
+  display: flex !important;
+
+  flex-direction: column !important;
+
+  align-items: center !important;
+
+  justify-content: flex-start !important;
+
+  gap: 3px !important;
+
+  width: 100% !important;
+
+  min-height: 0 !important;
+
+  padding: 0 1px 23px !important;
+
+  margin: 0 !important;
+
+  box-sizing: border-box !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-name {
+
+  display: -webkit-box !important;
+
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+
+  min-height: 31px !important;
+
+  max-height: 31px !important;
+
+  margin: 0 !important;
+
+  overflow: hidden !important;
+
+  font-size: 12px !important;
+
+  line-height: 15px !important;
+
+  font-weight: 750 !important;
+
+  text-align: center !important;
+
+  white-space: normal !important;
+
+  overflow-wrap: break-word !important;
+
+  -webkit-box-orient: vertical !important;
+
+  -webkit-line-clamp: 2 !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-condition {
+
+  display: -webkit-box !important;
+
+  flex: 0 0 auto !important;
+
+  width: 100% !important;
+
+  min-height: 25px !important;
+
+  max-height: 25px !important;
+
+  margin: 0 !important;
+
+  overflow: hidden !important;
+
+  font-size: 9px !important;
+
+  line-height: 12px !important;
+
+  text-align: center !important;
+
+  white-space: normal !important;
+
+  overflow-wrap: break-word !important;
+
+  -webkit-box-orient: vertical !important;
+
+  -webkit-line-clamp: 2 !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-doctor,
+
+.bl-time-group .bl-patient-card .bl-patient-uhid {
+
+  display: block !important;
+
+  flex: 0 0 12px !important;
+
+  width: 100% !important;
+
+  height: 12px !important;
+
+  min-height: 12px !important;
+
+  margin: 0 !important;
+
+  overflow: hidden !important;
+
+  font-size: 8px !important;
+
+  line-height: 12px !important;
+
+  text-align: center !important;
+
+  white-space: nowrap !important;
+
+  text-overflow: ellipsis !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-patient-time,
+
+.bl-time-group .bl-patient-card:hover .bl-patient-time,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-time {
+
+  display: block !important;
+
+  flex: 0 0 18px !important;
+
+  width: 100% !important;
+
+  height: 18px !important;
+
+  min-height: 18px !important;
+
+  margin: auto 0 0 !important;
+
+  padding: 2px 0 0 !important;
+
+  font-size: 12px !important;
+
+  line-height: 16px !important;
+
+  text-align: center !important;
+
+}
+
+.bl-time-group .bl-patient-card .bl-ongoing-label,
+
+.bl-time-group .bl-patient-card .bl-next-label,
+
+.bl-time-group .bl-patient-card .bl-completed-label,
+
+.bl-time-group .bl-patient-card .bl-absent-label {
+
+  position: absolute !important;
+
+  left: 50% !important;
+
+  bottom: 5px !important;
+
+  margin: 0 !important;
+
+  transform: translateX(-50%) !important;
+
+  z-index: 2 !important;
+
+  white-space: nowrap !important;
+
+}
+
+/* Retain the previous hover presentation: larger photo, compact details. */
+
+.bl-time-group .bl-patient-card:hover .bl-patient-photo,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-photo {
+
+  width: 100% !important;
+
+  height: 125px !important;
+
+  min-height: 125px !important;
+
+  flex: 0 0 125px !important;
+
+  margin: 0 auto 9px !important;
+
+  border-radius: 12px !important;
+
+}
+
+.bl-time-group .bl-patient-card:hover .bl-patient-condition,
+
+.bl-time-group .bl-patient-card:hover .bl-patient-uhid,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-condition,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-uhid {
+
+  display: none !important;
+
+}
+
+.bl-time-group .bl-patient-card:hover .bl-patient-name,
+
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-name {
+
+  display: block !important;
+
+  min-height: 0 !important;
+
+  max-height: 38px !important;
+
+  margin: 0 0 5px !important;
+
+  font-size: 14px !important;
+
+  line-height: 17px !important;
+
+  -webkit-line-clamp: unset !important;
+
+}
+
+@media (max-width: 600px) {
+
+  .bl-time-group .bl-patient-card,
+
+  .bl-time-group .bl-patient-item.is-expanded .bl-patient-card {
+
+    height: 250px !important;
+
+    min-height: 250px !important;
+
+  }
+
+}
+
+/* =========================================================
+
+   DEPARTMENT-WISE TIME SLOT LAYOUT
+
+   Each department is displayed as its own row beneath the
+
+   shared time navigation, matching the supplied wireframe.
+
+\========================================================= */
+
+.bl-department-section {
+
+  width: 100%;
+
+  min-width: 0;
+
+  padding: 18px 0 22px;
+
+  border-bottom: 1px solid #e4eaf2;
+
+}
+
+.bl-department-section:last-child {
+
+  border-bottom: 0;
+
+  padding-bottom: 4px;
+
+}
+
+.bl-department-heading {
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 14px;
+
+  width: 100%;
+
+  margin: 0 0 16px;
+
+  min-height: 30px;
+
+}
+
+.bl-department-heading h3 {
+
+  flex: 0 0 auto;
+
+  margin: 0;
+
+  color: #24364d;
+
+  font-size: 15px;
+
+  line-height: 1.25;
+
+  font-weight: 800;
+
+  text-transform: none;
+
+}
+
+.bl-department-count {
+
+  flex: 0 0 auto;
+
+  color: #8795a8;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  white-space: nowrap;
+
+}
+
+.bl-department-heading-line {
+
+  flex: 1 1 auto;
+
+  min-width: 20px;
+
+  height: 2px;
+
+  border-radius: 99px;
+
+  background: #dce5ef;
+
+}
+
+.bl-department-section .bl-patient-grid {
+
+  margin-top: 0;
+
+}
+
+@media (max-width: 700px) {
+
+  .bl-department-section {
+
+    padding: 14px 0 17px;
+
+  }
+
+  .bl-department-heading {
+
+    gap: 9px;
+
+    margin-bottom: 12px;
+
+  }
+
+  .bl-department-heading h3 {
+
+    font-size: 13px;
+
+  }
+
+  .bl-department-count {
+
+    font-size: 9px;
+
+  }
+
+}
+
+/* BLOOM LIFE APPOINTMENT CARD CONTENT */
+.bl-time-group .bl-patient-card .bl-patient-doctor {
+  color: #5b9bd5 !important;
+  font-size: 10px !important;
+  font-weight: 650 !important;
+  margin: 2px 0 5px !important;
+}
+.bl-time-group .bl-patient-card .bl-patient-name {
+  color: #172235 !important;
+  font-size: 15px !important;
+  font-weight: 750 !important;
+}
+.bl-time-group .bl-patient-card .bl-patient-time {
+  color: #526176 !important;
+  font-size: 14px !important;
+  font-weight: 750 !important;
+}
+.bl-time-group .bl-patient-card .bl-patient-condition,
+.bl-time-group .bl-patient-card .bl-patient-uhid,
+.bl-time-group .bl-patient-card .bl-patient-meta {
+  display: none !important;
+}
+.bl-time-group .bl-patient-card .bl-patient-copy { gap: 4px; }
+.bl-time-group .bl-patient-card .bl-patient-name,
+.bl-time-group .bl-patient-card .bl-patient-doctor,
+.bl-time-group .bl-patient-card .bl-patient-time {
+  display: block !important;
+  width: 100%;
+  max-width: 100%;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Doctor-wise grouping inside each department and time slot */
+.bl-doctor-group {
+  margin-top: 12px;
+}
+.bl-doctor-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 8px 2px;
+  color: #4b82bd;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .01em;
+}
+.bl-doctor-heading::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #e7edf5;
+}
+.bl-doctor-group .bl-patient-grid {
+  margin-top: 0;
+}
+
+/* =========================================================
+   BLOOMLIFE ENTRY SPLASH + CATEGORY / DEPARTMENT SELECTOR
+========================================================= */
+.bl-entry-splash {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(13, 155, 148, .15), transparent 34%),
+    radial-gradient(circle at 82% 78%, rgba(230, 28, 133, .12), transparent 34%),
+    linear-gradient(135deg, #f8fcfd 0%, #edf5f7 48%, #fff8fc 100%);
+  color: #263449;
+}
+.bl-splash-glow {
+  position: absolute;
+  width: min(70vw, 620px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgba(18, 157, 151, .08);
+  filter: blur(60px);
+  animation: blSplashPulse 2s ease-in-out infinite alternate;
+}
+.bl-splash-logo {
+  position: relative;
+  z-index: 1;
+  width: min(78vw, 560px);
+  max-height: 220px;
+  object-fit: contain;
+  animation: blSplashLogoIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.bl-entry-splash p {
+  position: relative;
+  margin: 20px 0 4px;
+  color: #087f80;
+  font-size: clamp(22px, 3vw, 32px);
+  font-weight: 800;
+  letter-spacing: .3px;
+}
+.bl-entry-splash small {
+  position: relative;
+  color: #78889a;
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.bl-splash-loader {
+  position: relative;
+  width: 150px;
+  height: 4px;
+  margin-top: 24px;
+  overflow: hidden;
+  border-radius: 99px;
+  background: #dce9eb;
+}
+.bl-splash-loader span {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, #078d8d, #e51b8c);
+  animation: blSplashLoad 1.25s ease-in-out infinite;
+}
+@keyframes blSplashLogoIn {
+  from { opacity: 0; transform: translateY(18px) scale(.96); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes blSplashPulse {
+  from { transform: scale(.88); opacity: .55; }
+  to { transform: scale(1.08); opacity: 1; }
+}
+@keyframes blSplashLoad {
+  from { transform: translateX(-110%); }
+  to { transform: translateX(260%); }
+}
+
+.bl-selector-page {
+  min-height: 100vh;
+  padding: 26px clamp(16px, 3vw, 48px) 28px;
+  color: #263449;
+  /* background:
+    radial-gradient(circle at 95% 0%, rgba(17, 147, 148, .07), transparent 26%),
+    linear-gradient(180deg, #f8fbfd 0%, #f1f5f9 100%); */
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.bl-selector-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto 24px;
+  padding: 18px 22px;
+  border: 1px solid #e2eaf0;
+  border-radius: 20px;
+  background: rgba(255,255,255,.88);
+  box-shadow: 0 10px 30px rgba(38, 62, 87, .06);
+}
+.bl-selector-header > img {
+  width: 190px;
+  height: 82px;
+  object-fit: contain;
+}
+.bl-selector-header > div:nth-child(2) { flex: 1; }
+.bl-selector-header > div:nth-child(2) > span,
+.bl-selector-section-title > div > span {
+  color: #0b9290;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+.bl-selector-header h1 {
+  margin: 4px 0;
+  color: #173b4b;
+  font-size: clamp(24px, 3vw, 34px);
+  font-weight: 800;
+}
+.bl-selector-header p {
+  margin: 0;
+  color: #8190a2;
+  font-size: 13px;
+}
+.bl-selector-header-mark {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 11px 15px;
+  border-radius: 12px;
+  background: #eaf7f6;
+  color: #078b88;
+  font-size: 12px;
+  font-weight: 750;
+}
+.bl-selector-category-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1600px;
+  margin: 0 auto 34px;
+}
+.bl-selector-category-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 112px;
+  padding: 18px 20px;
+  border: 1px solid #e0e8f0;
+  border-radius: 18px;
+  background: #fff;
+  color: #25364a;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(45, 67, 90, .055);
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.bl-selector-category-card:hover {
+  transform: translateY(-4px);
+  border-color: #b7d9dc;
+  box-shadow: 0 15px 30px rgba(39, 75, 93, .12);
+}
+.bl-selector-category-icon {
+  display: grid;
+  flex: 0 0 62px;
+  width: 62px;
+  height: 62px;
+  place-items: center;
+  border-radius: 17px;
+  background: #e9f7f6;
+  color: #0b9290;
+}
+.bl-selector-category-card.tone-ip .bl-selector-category-icon { background: #e8f8f0; color: #1aa775; }
+.bl-selector-category-card.tone-opd .bl-selector-category-icon { background: #eaf3ff; color: #468bd2; }
+.bl-selector-category-copy {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 6px;
+}
+.bl-selector-category-copy strong { font-size: 16px; font-weight: 800; }
+.bl-selector-category-copy small { color: #8795a6; font-size: 11px; }
+.bl-selector-category-card > b {
+  display: grid;
+  min-width: 42px;
+  height: 42px;
+  padding: 0 8px;
+  place-items: center;
+  border-radius: 13px;
+  background: #f2f6fa;
+  color: #42566e;
+  font-size: 14px;
+}
+.bl-selector-section-title {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  max-width: 1600px;
+  margin: 0 auto 16px;
+}
+.bl-selector-section-title h2 {
+  margin: 5px 0 4px;
+  color: #1e3449;
+  font-size: clamp(22px, 2.5vw, 28px);
+  font-weight: 800;
+}
+.bl-selector-section-title p {
+  margin: 0;
+  color: #8290a0;
+  font-size: 12px;
+}
+.bl-selector-department-count {
+  padding: 8px 13px;
+  border: 1px solid #dce9eb;
+  border-radius: 99px;
+  background: #f0f9f8;
+  color: #138d8a;
+  font-size: 9px;
+  font-weight: 750;
+}
+.bl-department-card-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+.bl-department-choice-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #e1e8ef;
+  border-radius: 17px;
+  background: #fff;
+  color: #263449;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 7px 20px rgba(39, 60, 81, .055);
+  transition: transform .23s ease, box-shadow .23s ease, border-color .23s ease;
+}
+.bl-department-choice-card:hover {
+  transform: translateY(-5px);
+  border-color: #9accca;
+  box-shadow: 0 16px 30px rgba(35, 74, 91, .14);
+}
+.bl-department-choice-image {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  height: 145px;
+  padding: 12px;
+  background-image: linear-gradient(180deg, rgba(8,26,40,.02) 20%, rgba(8,26,40,.66) 100%), var(--department-image);
+  background-position: center;
+  background-size: cover;
+}
+.bl-department-choice-number {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 10px;
+  background: rgba(255,255,255,.2);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 800;
+  backdrop-filter: blur(8px);
+}
+.bl-department-choice-icon {
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.4);
+  border-radius: 13px;
+  background: rgba(255,255,255,.88);
+  font-size: 22px;
+}
+.bl-department-choice-info {
+  display: flex;
+  min-height: 78px;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  padding: 12px 14px 7px;
+}
+.bl-department-choice-info strong {
+  color: #273a50;
+  font-size: 13px;
+  line-height: 1.35;
+  font-weight: 800;
+}
+.bl-department-choice-info small { color: #8795a6; font-size: 10px; }
+.bl-department-choice-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 14px 13px;
+  color: #0b8e8b;
+  font-size: 10px;
+  font-weight: 750;
+}
+.bl-department-choice-arrow span { font-size: 17px; transition: transform .2s ease; }
+.bl-department-choice-card:hover .bl-department-choice-arrow span { transform: translateX(4px); }
+.bl-selector-footer {
+  max-width: 1600px;
+  margin: 24px auto 0;
+  padding-top: 15px;
+  border-top: 1px solid #e2e9ef;
+  color: #9aa6b4;
+  font-size: 10px;
+  text-align: center;
+}
+.bl-dashboard-back-row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 0 0 12px;
+}
+.bl-back-to-departments {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 12px;
+  border: 1px solid #dce7ed;
+  border-radius: 10px;
+  background: #fff;
+  color: #277f84;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: .2s ease;
+}
+.bl-back-to-departments:hover {
+  transform: translateX(-2px);
+  border-color: #9dcacb;
+  background: #f2fbfa;
+}
+.bl-current-department-label {
+  color: #50657a;
+  font-size: 12px;
+  font-weight: 750;
+}
+@media (max-width: 1100px) {
+  .bl-department-card-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 800px) {
+  .bl-selector-header { flex-wrap: wrap; gap: 12px; }
+  .bl-selector-header > img { width: 130px; height: 62px; }
+  .bl-selector-header-mark { margin-left: auto; }
+  .bl-selector-category-grid { grid-template-columns: 1fr; }
+  .bl-department-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 11px; }
+  .bl-department-choice-image { height: 120px; }
+}
+@media (max-width: 480px) {
+  .bl-selector-page { padding: 14px 11px 22px; }
+  .bl-selector-header { padding: 13px; }
+  .bl-selector-header > img { width: 105px; height: 52px; }
+  .bl-selector-header-mark { display: none; }
+  .bl-selector-header h1 { font-size: 21px; }
+  .bl-selector-header p { font-size: 11px; }
+  .bl-selector-section-title { align-items: start; gap: 8px; }
+  .bl-selector-department-count { white-space: nowrap; }
+  .bl-department-card-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bl-department-choice-image { height: 105px; }
+  .bl-department-choice-info { min-height: 82px; padding-inline: 10px; }
+  .bl-department-choice-info strong { font-size: 11px; }
+}
+
+/* =========================================================
+   PATIENT REGISTRATION + APPOINTMENT SCHEDULING FORM
+========================================================= */
+.bl-registration-page {
+  min-height: 100vh;
+  padding: 18px clamp(12px, 2vw, 28px) 28px;
+  background: #f6f8fb;
+  color: #24364a;
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+}
+.bl-registration-form {
+  max-width: 1580px;
+  margin: 0 auto;
+}
+.bl-registration-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-bottom: 16px;
+}
+.bl-registration-topbar h1 {
+  margin: 3px 0 4px;
+  color: #263449;
+  font-size: clamp(21px, 2vw, 28px);
+  font-weight: 800;
+}
+.bl-registration-topbar p {
+  margin: 0;
+  color: #8290a1;
+  font-size: 12px;
+}
+.bl-reg-eyebrow {
+  color: #178c91;
+  font-size: 9px;
+  font-weight: 850;
+  letter-spacing: 1.7px;
+}
+.bl-registration-top-actions {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.bl-reg-back,
+.bl-reg-save {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 39px;
+  padding: 0 14px;
+  border-radius: 9px;
+  font-size: 11px;
+  font-weight: 750;
+  cursor: pointer;
+  transition: transform .18s ease, box-shadow .18s ease;
+}
+.bl-reg-back {
+  border: 1px solid #dfe7ef;
+  background: #fff;
+  color: #51647a;
+}
+.bl-reg-save {
+  border: 1px solid #1478e8;
+  background: linear-gradient(135deg, #2388f4, #0866d5);
+  color: #fff;
+  box-shadow: 0 5px 12px rgba(25, 111, 218, .18);
+}
+.bl-reg-back:hover,
+.bl-reg-save:hover { transform: translateY(-1px); }
+.bl-reg-alert {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 12px;
+  padding: 11px 13px;
+  border-radius: 10px;
+  font-size: 11px;
+  font-weight: 650;
+}
+.bl-reg-alert.is-error { border: 1px solid #ffd3ce; background: #fff2f0; color: #b84336; }
+.bl-reg-alert.is-success { border: 1px solid #bdebd6; background: #effcf5; color: #168454; }
+.bl-reg-section {
+  margin-bottom: 12px;
+  padding: 15px 16px 16px;
+  border: 1px solid #e4eaf1;
+  border-radius: 13px;
+  background: #fff;
+  box-shadow: 0 3px 12px rgba(36, 55, 78, .035);
+}
+.bl-reg-section h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 13px;
+  color: #293d55;
+  font-size: 13px;
+  font-weight: 800;
+}
+.bl-reg-section h2 svg { color: #438bd4; }
+.bl-reg-grid {
+  display: grid;
+  gap: 12px 15px;
+}
+.bl-reg-grid-seven { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.bl-reg-grid-two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.bl-reg-grid-four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.bl-reg-grid-five { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.bl-reg-field {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 5px;
+}
+.bl-reg-field > span {
+  color: #3a4b61;
+  font-size: 10px;
+  font-weight: 700;
+}
+.bl-reg-field > span b { color: #e34e58; }
+.bl-reg-field input,
+.bl-reg-field select {
+  width: 100%;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border: 1px solid #dfe6ef;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  color: #34475d;
+  font: inherit;
+  font-size: 10px;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.bl-reg-field input:focus,
+.bl-reg-field select:focus {
+  border-color: #79afe7;
+  box-shadow: 0 0 0 3px rgba(68, 145, 218, .11);
+}
+.bl-reg-field input::placeholder { color: #a1adbb; }
+.bl-reg-two-sections {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.bl-reg-section-help {
+  margin: -5px 0 13px;
+  color: #8997a7;
+  font-size: 10px;
+}
+.bl-reg-schedule {
+  border-color: #cfe5e8;
+  background: linear-gradient(135deg, #fff, #f8fcfd);
+}
+.bl-reg-schedule h2 svg { color: #0d9290; }
+.bl-reg-emergency-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 13px;
+  padding: 10px 12px;
+  border: 1px solid #f8d68d;
+  border-radius: 9px;
+  background: #fff9e9;
+  color: #8b641b;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.bl-reg-emergency-note svg { flex: 0 0 auto; }
+.bl-reg-optional { color: #91a0af; font-size: 10px; font-weight: 500; }
+.bl-reg-consent {
+  margin-bottom: 12px;
+  padding: 12px 14px;
+  border-radius: 9px;
+  background: #eef4ff;
+  color: #61738c;
+  font-size: 10px;
+}
+.bl-reg-consent label { display: flex; align-items: flex-start; gap: 8px; }
+.bl-reg-consent input { margin: 1px 0 0; accent-color: #287edb; }
+.bl-reg-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  padding-top: 2px;
+}
+.bl-reg-span-two { grid-column: span 2; }
+@media (max-width: 1200px) {
+  .bl-reg-grid-seven { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .bl-reg-grid-five { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .bl-registration-topbar { align-items: flex-start; flex-direction: column; }
+  .bl-reg-grid-seven,
+  .bl-reg-grid-four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .bl-reg-two-sections { grid-template-columns: 1fr; gap: 0; }
+}
+@media (max-width: 520px) {
+  .bl-registration-page { padding: 12px 9px 20px; }
+  .bl-registration-top-actions { width: 100%; }
+  .bl-registration-top-actions button { flex: 1; padding-inline: 8px; }
+  .bl-reg-section { padding: 12px; }
+  .bl-reg-grid-seven,
+  .bl-reg-grid-two,
+  .bl-reg-grid-four,
+  .bl-reg-grid-five { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .bl-reg-span-two { grid-column: span 2; }
+  .bl-reg-footer { justify-content: stretch; }
+  .bl-reg-footer button { flex: 1; }
+}
+
+/* UHID shown directly under the assigned doctor on compact patient cards */
+.bl-time-group .bl-patient-card .bl-patient-uhid {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: -2px 0 7px;
+  overflow: hidden;
+  color: #91a0b4;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: .12px;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* The UHID toolbar field is a normal text input */
+.bl-uhid-search {
+  height: 43px;
+}
+.bl-uhid-search input {
+  cursor: text;
+}
+.bl-uhid-search:focus-within {
+  border-color: #8ab7e8;
+  box-shadow: 0 0 0 3px rgba(75, 143, 211, .10);
+}
+
+/* FINAL FIX: Always show each patient's UHID directly below the doctor name.
+   A previous compact-card rule was hiding .bl-patient-uhid; this overrides it. */
+.bl-time-group .bl-patient-card .bl-patient-uhid,
+.bl-time-group .bl-patient-card:hover .bl-patient-uhid,
+.bl-time-group .bl-patient-card:focus-visible .bl-patient-uhid {
+  display: block !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+  position: static !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 12px !important;
+  max-height: none !important;
+  margin: 0 0 4px !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  color: #8292a8 !important;
+  font-size: 11px !important;
+  font-weight: 550 !important;
+  line-height: 12px !important;
+  letter-spacing: .15px !important;
+  text-align: center !important;
+  white-space: nowrap !important;
+  text-overflow: clip !important;
+}
+
+/* =========================================
+   DEPARTMENT SELECTOR - LOCAL IMAGES + SOFT NEUMORPHISM
+   Add department photos in public/images/departments/
+========================================= */
+.bl-department-card-grid {
+  gap: 18px;
+}
+
+.bl-department-choice-card {
+  border: 1px solid rgba(220, 230, 239, .95);
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #edf2f7 100%);
+  box-shadow:
+    9px 9px 20px rgba(151, 166, 185, .19),
+    -8px -8px 19px rgba(255, 255, 255, .96),
+    inset 1px 1px 2px rgba(255, 255, 255, .9);
+  transition:
+    transform .24s ease,
+    box-shadow .24s ease,
+    border-color .24s ease;
+}
+
+.bl-department-choice-card:hover,
+.bl-department-choice-card:focus-visible {
+  transform: translateY(-5px);
+  border-color: #a8d7d5;
+  outline: none;
+  box-shadow:
+    12px 14px 25px rgba(133, 155, 178, .24),
+    -7px -7px 17px rgba(255, 255, 255, .98),
+    inset 1px 1px 2px rgba(255, 255, 255, .95);
+}
+
+.bl-department-choice-image {
+  height: 150px;
+  padding: 11px;
+  background-image:
+    linear-gradient(180deg, rgba(12, 32, 45, .02) 25%, rgba(12, 32, 45, .48) 100%),
+    var(--department-image);
+  background-position: center;
+  background-size: cover;
+}
+
+/* Keep the small image sequence number; remove the emoji/icon tile entirely. */
+.bl-department-choice-icon {
+  display: none !important;
+}
+
+.bl-department-choice-info {
+  min-height: 91px;
+  gap: 9px;
+  padding: 15px 15px 10px;
+}
+
+.bl-department-choice-info strong {
+  color: #24394e;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.bl-department-choice-info small {
+  color: #168d8c;
+  font-size: 13px;
+  font-weight: 750;
+  letter-spacing: .1px;
+}
+
+.bl-department-choice-arrow {
+  padding: 9px 15px 14px;
+  border-top: 1px solid rgba(218, 228, 237, .75);
+  color: #078b88;
+  font-size: 11px;
+}
+
+@media (max-width: 800px) {
+  .bl-department-choice-image { height: 125px; }
+  .bl-department-choice-info { min-height: 88px; }
+  .bl-department-choice-info strong { font-size: 12px; }
+  .bl-department-choice-info small { font-size: 12px; }
+}
+
+/* =========================================
+   DEPARTMENT CARDS - FULL IMAGE + COMPACT ACTION
+   Latest layout refinement
+========================================= */
+
+/* Give the photo more vertical space so department images are easier to see. */
+.bl-department-choice-image {
+  height: 190px !important;
+  min-height: 190px;
+  padding: 0 !important;
+  background-image: var(--department-image) !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-color: #eaf0f3;
+}
+
+/* Move department name and appointment count lower, beneath the larger image. */
+.bl-department-choice-info {
+  min-height: 96px !important;
+  padding: 17px 14px 10px !important;
+  gap: 10px !important;
+}
+
+/* Remove the horizontal divider above View Department. */
+.bl-department-choice-arrow {
+  min-height: 32px;
+  padding: 3px 14px 11px !important;
+  margin-top: 0 !important;
+  border-top: 0 !important;
+  font-size: 9px !important;
+  line-height: 1.2;
+}
+
+.bl-department-choice-arrow span {
+  font-size: 13px !important;
+}
+
+/* Keep the full image visible on smaller screens too. */
+@media (max-width: 800px) {
+  .bl-department-choice-image {
+    height: 155px !important;
+    min-height: 155px;
+    background-size: cover !important;
+  }
+
+  .bl-department-choice-info {
+    min-height: 88px !important;
+    padding: 13px 11px 8px !important;
+  }
+
+  .bl-department-choice-arrow {
+    padding: 2px 11px 10px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .bl-department-choice-image {
+    height: 132px !important;
+    min-height: 132px;
+  }
+}
+
+/* =========================================================
+   PATIENT CARD: show patient + father/husband name clearly
+   ========================================================= */
+.bl-patient-family {
+  display: block;
+  max-width: 100%;
+  margin: -2px 0 6px;
+  overflow: hidden;
+  color: #718198;
+  font-size: 9px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bl-patient-card:hover .bl-patient-family,
+.bl-patient-card:focus-visible .bl-patient-family {
+  display: none;
+}
+.bl-patient-name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* =========================================================
+   Patient card spacing + stable expanded-card layout
+   Keep the existing hover animation and visual effects intact.
+   ========================================================= */
+
+.bl-patient-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.bl-patient-copy .bl-patient-name {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  margin: 0;
+  overflow: visible;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-overflow: clip;
+  line-height: 1.22;
+  min-height: 0;
+}
+
+.bl-patient-copy .bl-patient-uhid {
+  margin: 0;
+  line-height: 1.25;
+}
+
+.bl-patient-copy .bl-patient-time {
+  margin: 0;
+  line-height: 1.25;
+}
+
+/* Expanded panel spans three grid columns: one for the card, two for details. */
+.bl-patient-item.is-expanded {
+  grid-column: span 3 !important;
+  display: grid !important;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) !important;
+  align-items: start;
+  gap: 12px !important;
+  min-width: 0;
+}
+
+.bl-patient-item.is-expanded > .bl-patient-card {
+  width: 100% !important;
+  height: 270px !important;
+  min-height: 270px !important;
+  align-self: start;
+}
+
+.bl-patient-item.is-expanded > .bl-patient-details {
+  width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 850px) {
+  .bl-patient-item.is-expanded {
+    grid-column: span 2 !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr) !important;
+    gap: 9px !important;
+  }
+
+  .bl-patient-item.is-expanded > .bl-patient-card {
+    height: 250px !important;
+    min-height: 250px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .bl-patient-item.is-expanded {
+    grid-column: 1 / -1 !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .bl-patient-item.is-expanded > .bl-patient-card {
+    width: 100% !important;
+    max-width: 180px;
+    height: 250px !important;
+    min-height: 250px !important;
+  }
+}
+
+/* =========================================================
+   BLOOMLIFE FRONT DESK SELECTOR — SOFT NEUMORPHIC REFERENCE
+   This section is isolated from the patient dashboard styles.
+========================================================= */
+.bl-selector-page {
+  min-height:100vh;
+  padding:22px clamp(18px,3.2vw,54px) 28px;
+  color:#23334c;
+  background:radial-gradient(ellipse at 14% 5%,rgba(255,255,255,.95),transparent 38%),
+    linear-gradient(135deg,#edf3fc 0%,#e8eff9 48%,#f0f5fc 100%);
+  font-family:Inter,"Segoe UI",Arial,sans-serif;
+}
+.bl-selector-header,.bl-selector-category-card,.bl-department-choice-card {
+  border:1px solid rgba(255,255,255,.9);
+  background:linear-gradient(145deg,#f8fbff,#e7eef8);
+  box-shadow:9px 9px 20px rgba(156,174,199,.28),-8px -8px 20px rgba(255,255,255,.96);
+}
+.bl-selector-header {
+  position:relative;display:flex;align-items:center;gap:24px;
+  max-width:1600px;min-height:188px;margin:0 auto 28px;padding:24px 34px;
+  overflow:hidden;border-radius:30px;
+}
+.bl-selector-header>img {z-index:1;width:205px;height:92px;object-fit:contain;}
+.bl-selector-welcome-copy {position:relative;z-index:2;flex:1;}
+.bl-selector-welcome-copy>span {color:#627087;font-size:14px;font-weight:700;letter-spacing:.3px;text-transform:capitalize;}
+.bl-selector-header h1 {margin:7px 0 6px;color:#087f7e;font-size:clamp(30px,3vw,43px);line-height:1.08;font-weight:850;letter-spacing:-.8px;}
+.bl-selector-header p {margin:0;color:#6e7b91;font-size:17px;font-weight:600;}
+.bl-selector-hospital-art {position:absolute;right:31%;bottom:13px;display:grid;width:190px;height:140px;place-items:center;color:#a9b8cc;opacity:.42;filter:drop-shadow(8px 8px 10px rgba(125,145,170,.25));}
+.bl-selector-header-mark {z-index:2;display:inline-flex;align-items:center;gap:12px;padding:17px 24px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:linear-gradient(145deg,#f9fcff,#e6eef8);color:#087f7e;font-size:17px;font-weight:800;box-shadow:6px 6px 13px rgba(156,174,199,.26),-5px -5px 12px #fff;}
+.bl-selector-category-grid {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1600px;margin:0 auto 42px;}
+.bl-selector-category-card {display:flex;align-items:center;gap:20px;min-width:0;min-height:142px;padding:22px 24px;border-radius:27px;color:#23334c;text-align:left;text-decoration:none;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;}
+.bl-selector-category-card:hover,.bl-department-choice-card:hover {transform:translateY(-4px);box-shadow:12px 12px 22px rgba(151,171,198,.34),-9px -9px 20px #fff;}
+.bl-selector-category-icon {display:grid;flex:0 0 82px;width:82px;height:82px;place-items:center;border:1px solid rgba(255,255,255,.9);border-radius:50%;background:linear-gradient(145deg,#e1f9f5,#d2eeea);color:#078d7f;box-shadow:5px 5px 12px rgba(154,177,195,.28),-5px -5px 12px #fff;}
+.bl-selector-category-card.tone-ip .bl-selector-category-icon {background:linear-gradient(145deg,#f0eaff,#e4dcfb);color:#8a69c5;}
+.bl-selector-category-card.tone-opd .bl-selector-category-icon {background:linear-gradient(145deg,#e5f2ff,#d7e9fc);color:#3287d5;}
+.bl-selector-category-card.tone-total .bl-selector-category-icon {background:linear-gradient(145deg,#ffe8f0,#f8dce8);color:#c55b87;}
+.bl-selector-category-copy {display:flex;min-width:0;flex-direction:column;gap:7px;}
+.bl-selector-category-copy strong {color:#23334c;font-size:18px;font-weight:750;white-space:nowrap;}
+.bl-selector-category-copy b {color:#172b49;font-size:36px;line-height:1;font-weight:850;letter-spacing:-.8px;}
+.bl-selector-section-title {display:flex;align-items:center;justify-content:space-between;max-width:1600px;margin:0 auto 24px;}
+.bl-selector-section-title>div {display:flex;align-items:center;gap:20px;}
+.bl-selector-section-accent {display:block;width:10px;height:58px;border-radius:99px;background:linear-gradient(180deg,#13b7a8,#07877e);box-shadow:2px 3px 8px rgba(6,139,129,.25);}
+.bl-selector-section-title h2 {margin:0;color:#21334e;font-size:clamp(27px,2.5vw,36px);font-weight:850;letter-spacing:-.7px;}
+.bl-selector-department-count {display:inline-flex;align-items:center;gap:15px;padding:15px 22px;border:1px solid rgba(255,255,255,.95);border-radius:22px;background:linear-gradient(145deg,#f8fbff,#e6eef8);color:#078e80;font-size:14px;font-weight:800;box-shadow:6px 6px 13px rgba(156,174,199,.24),-5px -5px 12px #fff;}
+.bl-selector-view-arrow {transform:rotate(180deg);}
+.bl-department-card-grid {display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;max-width:1600px;margin:0 auto;}
+.bl-department-choice-card {display:flex;min-width:0;min-height:194px;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:20px 13px;border-radius:26px;color:#1e304a;text-align:center;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease;}
+.bl-department-choice-icon {display:grid;width:76px;height:76px;place-items:center;border-radius:23px;color:#078f80;background:linear-gradient(145deg,#f4fffd,#dcefeb);filter:drop-shadow(3px 4px 4px rgba(83,132,133,.16));}
+.bl-department-choice-card:nth-child(3n/**/+2) .bl-department-choice-icon {color:#159c91;background:linear-gradient(145deg,#f3fffc,#dcefeb);}
+.bl-department-choice-card:nth-child(3n/**/+3) .bl-department-choice-icon {color:#168e9b;background:linear-gradient(145deg,#f2fcff,#dcecf4);}
+.bl-department-choice-card strong {max-width:100%;color:#1f3049;font-size:17px;line-height:1.28;font-weight:800;overflow-wrap:anywhere;}
+.bl-selector-footer {max-width:1600px;margin:28px auto 0;padding-top:15px;border-top:1px solid rgba(151,170,195,.22);color:#8795a9;font-size:11px;text-align:center;}
+@media(max-width:1250px) {
+ .bl-department-card-grid{grid-template-columns:repeat(4,minmax(0,1fr));}
+ .bl-selector-category-grid{gap:15px;}
+ .bl-selector-category-card{padding:18px;gap:14px;}
+ .bl-selector-category-icon{flex-basis:68px;width:68px;height:68px;}
+}
+@media(max-width:900px) {
+ .bl-selector-header{min-height:150px;padding:20px;}
+ .bl-selector-header>img{width:150px;}
+ .bl-selector-hospital-art{right:25%;opacity:.2;}
+ .bl-selector-category-grid{grid-template-columns:repeat(2,minmax(0,1fr));}
+ .bl-department-card-grid{grid-template-columns:repeat(3,minmax(0,1fr));}
+}
+@media(max-width:620px) {
+ .bl-selector-page{padding:14px 12px 22px;}
+ .bl-selector-header{flex-wrap:wrap;gap:10px;padding:16px;border-radius:22px;}
+ .bl-selector-header>img{width:115px;height:58px;}
+ .bl-selector-welcome-copy{flex:1 1 55%;}
+ .bl-selector-header h1{font-size:25px;}
+ .bl-selector-header p{font-size:12px;}
+ .bl-selector-hospital-art{display:none;}
+ .bl-selector-header-mark{margin-left:auto;padding:10px 13px;font-size:12px;}
+ .bl-selector-category-grid{gap:12px;margin-bottom:30px;}
+ .bl-selector-category-card{min-height:108px;padding:13px;gap:12px;border-radius:19px;}
+ .bl-selector-category-icon{flex-basis:52px;width:52px;height:52px;}
+ .bl-selector-category-icon svg{width:23px;height:23px;}
+ .bl-selector-category-copy strong{font-size:12px;white-space:normal;}
+ .bl-selector-category-copy b{font-size:25px;}
+ .bl-selector-section-title{align-items:center;gap:8px;margin-bottom:16px;}
+ .bl-selector-section-title>div{gap:10px;}
+ .bl-selector-section-accent{width:6px;height:38px;}
+ .bl-selector-section-title h2{font-size:21px;}
+ .bl-selector-department-count{padding:10px 12px;gap:6px;font-size:11px;}
+ .bl-selector-view-arrow{width:13px;}
+ .bl-department-card-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;}
+ .bl-department-choice-card{min-height:142px;gap:9px;padding:14px 8px;border-radius:19px;}
+ .bl-department-choice-icon{width:57px;height:57px;border-radius:17px;}
+ .bl-department-choice-icon svg{width:36px;height:36px;}
+ .bl-department-choice-card strong{font-size:12px;}
+}
+
+/* =========================================================
+   FINAL WHITE SOFT-UI PASS — DEPARTMENT ROW CARDS
+========================================================= */
+.bl-selector-page {
+  background:#ffffff !important;
+  color:#172b45;
+}
+.bl-selector-header,
+.bl-selector-category-card,
+.bl-selector-department-count,
+.bl-department-choice-card {
+  background:#ffffff !important;
+  border:1px solid #e8edf3 !important;
+  box-shadow:0 5px 16px rgba(26,52,82,.075), 0 1px 3px rgba(26,52,82,.035) !important;
+}
+.bl-selector-header {
+  border-radius:24px !important;
+  box-shadow:0 7px 22px rgba(26,52,82,.075), inset 0 1px 0 #fff !important;
+}
+.bl-selector-category-card {
+  min-height:124px !important;
+  border-radius:21px !important;
+}
+.bl-selector-category-card:hover,
+.bl-department-choice-card:hover {
+  transform:translateY(-3px);
+  box-shadow:0 11px 24px rgba(26,52,82,.13),0 2px 5px rgba(26,52,82,.045) !important;
+}
+.bl-selector-section-title h2 { color:#172b45 !important; }
+.bl-department-card-grid {
+  grid-template-columns:repeat(5,minmax(0,1fr)) !important;
+  gap:17px !important;
+}
+.bl-department-choice-card {
+  position:relative;
+  display:grid !important;
+  grid-template-columns:62px minmax(0,1fr) 18px;
+  grid-template-rows:minmax(72px,auto);
+  align-items:center !important;
+  justify-content:stretch !important;
+  gap:13px !important;
+  min-height:110px !important;
+  padding:15px 17px !important;
+  border-radius:17px !important;
+  text-align:left !important;
+  background:#fff !important;
+  color:#172b45 !important;
+}
+.bl-department-choice-icon {
+  display:grid !important;
+  grid-column:1;
+  grid-row:1;
+  width:58px !important;
+  height:58px !important;
+  place-items:center !important;
+  border-radius:16px !important;
+  background:#f2fbfa !important;
+  color:#087f79 !important;
+  filter:none !important;
+  box-shadow:inset 0 0 0 1px rgba(8,127,121,.07),0 3px 8px rgba(8,127,121,.06);
+}
+.bl-department-choice-icon svg {
+  display:block !important;
+  width:42px !important;
+  height:42px !important;
+  stroke:currentColor !important;
+  opacity:1 !important;
+}
+.bl-department-choice-card strong {
+  grid-column:2;
+  grid-row:1;
+  display:block;
+  width:100%;
+  max-width:none !important;
+  color:#1d2c42 !important;
+  font-size:15px !important;
+  line-height:1.32 !important;
+  font-weight:700 !important;
+  text-align:left !important;
+  overflow-wrap:normal;
+}
+.bl-department-choice-card::after {
+  content:"";
+  grid-column:3;
+  grid-row:1;
+  width:9px;
+  height:9px;
+  justify-self:center;
+  border-top:2px solid #526174;
+  border-right:2px solid #526174;
+  transform:rotate(45deg);
+}
+.bl-department-choice-card:nth-child(3n/**/+2) .bl-department-choice-icon,
+.bl-department-choice-card:nth-child(3n/**/+3) .bl-department-choice-icon {
+  background:#f2fbfa !important;
+  color:#087f79 !important;
+}
+.bl-selector-footer { color:#8793a3 !important; }
+@media(max-width:1250px) {
+  .bl-department-card-grid {grid-template-columns:repeat(3,minmax(0,1fr)) !important;}
+}
+@media(max-width:900px) {
+  .bl-department-card-grid {grid-template-columns:repeat(2,minmax(0,1fr)) !important;}
+}
+@media(max-width:620px) {
+  .bl-selector-page {background:#fff !important;}
+  .bl-department-card-grid {grid-template-columns:repeat(1,minmax(0,1fr)) !important;gap:12px !important;}
+  .bl-department-choice-card {min-height:88px !important;padding:12px 14px !important;grid-template-columns:54px minmax(0,1fr) 16px;}
+  .bl-department-choice-icon {width:50px !important;height:50px !important;}
+  .bl-department-choice-icon svg {width:36px !important;height:36px !important;}
+  .bl-department-choice-card strong {font-size:14px !important;}
+}
+
+/* =========================================================
+   BLOOMLIFE WELCOME HEADER — CINEMATIC MOTION LAYER
+   Scoped only to the marked welcome banner.
+========================================================= */
+.bl-selector-header {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(115deg, #ffffff 0%, #f8fcff 42%, #eef8f8 100%) !important;
+  box-shadow:
+    0 14px 34px rgba(35, 74, 100, .09),
+    0 3px 9px rgba(35, 74, 100, .035),
+    inset 0 1px 0 rgba(255,255,255,.98) !important;
+}
+
+/* Slow moving ambient glow */
+.bl-selector-header::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: -45% -18%;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 18% 55%, rgba(17, 183, 166, .13), transparent 27%),
+    radial-gradient(ellipse at 62% 42%, rgba(80, 170, 220, .13), transparent 30%),
+    radial-gradient(ellipse at 88% 65%, rgba(31, 191, 171, .10), transparent 25%);
+  filter: blur(14px);
+  animation: bl-header-glow-drift 12s ease-in-out infinite alternate;
+}
+
+/* Soft light sweep travelling across the banner */
+.bl-selector-header::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: -65%;
+  bottom: -65%;
+  left: -38%;
+  width: 24%;
+  pointer-events: none;
+  transform: rotate(19deg);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255,255,255,0) 20%,
+    rgba(255,255,255,.58) 50%,
+    rgba(255,255,255,0) 80%,
+    transparent 100%
+  );
+  filter: blur(3px);
+  animation: bl-header-light-sweep 8.5s ease-in-out infinite;
+}
+
+.bl-selector-header > img,
+.bl-selector-welcome-copy,
+.bl-selector-hospital-art,
+.bl-selector-header-mark {
+  position: relative;
+  z-index: 2;
+}
+
+/* Logo gets a gentle entrance and breathing highlight */
+.bl-selector-header > img {
+  animation: bl-header-logo-enter .9s cubic-bezier(.2,.75,.25,1) both,
+             bl-header-logo-float 6s ease-in-out 1s infinite;
+  filter: drop-shadow(0 5px 8px rgba(11, 127, 126, .08));
+}
+
+/* Welcome copy slides in cleanly */
+.bl-selector-welcome-copy {
+  animation: bl-header-copy-enter .85s cubic-bezier(.2,.75,.25,1) .12s both;
+}
+.bl-selector-welcome-copy > span {
+  display: inline-block;
+  animation: bl-header-eyebrow-glow 4s ease-in-out 1.2s infinite;
+}
+.bl-selector-welcome-copy h1 {
+  background: linear-gradient(100deg, #087f7e 0%, #079c91 45%, #126b83 75%, #087f7e 100%);
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: bl-header-title-shimmer 7s ease-in-out infinite;
+}
+
+/* Hospital illustration floats and softly pulses */
+.bl-selector-hospital-art {
+  transform-origin: center;
+  animation: bl-hospital-float 5.5s ease-in-out infinite;
+}
+.bl-selector-hospital-art svg {
+  filter: drop-shadow(0 9px 12px rgba(71, 123, 151, .16));
+  animation: bl-hospital-icon-pulse 4.5s ease-in-out infinite;
+}
+
+/* Front Desk pill gets a subtle floating motion */
+.bl-selector-header-mark {
+  animation: bl-frontdesk-float 5s ease-in-out 0.4s infinite;
+  transition: box-shadow .25s ease, transform .25s ease;
+}
+.bl-selector-header-mark:hover {
+  transform: translateY(-3px);
+  box-shadow: 9px 12px 22px rgba(122, 157, 184, .25), -5px -5px 13px #fff;
+}
+
+/* Tiny decorative lights — clipped inside this header only */
+.bl-selector-header .bl-header-particle {
+  position: absolute;
+  z-index: 1;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  pointer-events: none;
+  background: rgba(15, 166, 155, .22);
+  box-shadow: 0 0 13px rgba(15, 166, 155, .18);
+  animation: bl-particle-rise 7s ease-in-out infinite;
+}
+.bl-selector-header .bl-header-particle:nth-of-type(1) { left: 54%; bottom: 15%; animation-delay: -1s; }
+.bl-selector-header .bl-header-particle:nth-of-type(2) { left: 68%; bottom: 24%; width: 5px; height: 5px; animation-delay: -3.2s; }
+.bl-selector-header .bl-header-particle:nth-of-type(3) { left: 79%; bottom: 12%; width: 6px; height: 6px; animation-delay: -5s; }
+
+@keyframes bl-header-glow-drift {
+  0% { transform: translate3d(-2%, 1%, 0) scale(.96); }
+  50% { transform: translate3d(2%, -2%, 0) scale(1.04); }
+  100% { transform: translate3d(-1%, 2%, 0) scale(1); }
+}
+@keyframes bl-header-light-sweep {
+  0%, 15% { left: -38%; opacity: 0; }
+  25% { opacity: .75; }
+  55% { left: 115%; opacity: .42; }
+  70%, 100% { left: 115%; opacity: 0; }
+}
+@keyframes bl-header-logo-enter {
+  from { opacity: 0; transform: translateX(-18px) scale(.97); }
+  to { opacity: 1; transform: translateX(0) scale(1); }
+}
+@keyframes bl-header-logo-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -3px; }
+}
+@keyframes bl-header-copy-enter {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bl-header-eyebrow-glow {
+  0%, 100% { text-shadow: 0 0 0 rgba(9,151,143,0); }
+  50% { text-shadow: 0 0 10px rgba(9,151,143,.28); }
+}
+@keyframes bl-header-title-shimmer {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+@keyframes bl-hospital-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -9px; }
+}
+@keyframes bl-hospital-icon-pulse {
+  0%, 100% { opacity: .52; }
+  50% { opacity: .82; }
+}
+@keyframes bl-frontdesk-float {
+  0%, 100% { translate: 0 0; }
+  50% { translate: 0 -4px; }
+}
+@keyframes bl-particle-rise {
+  0% { opacity: 0; transform: translateY(12px) scale(.7); }
+  20% { opacity: .75; }
+  75% { opacity: .5; }
+  100% { opacity: 0; transform: translateY(-48px) scale(1.2); }
+}
+
+@media (max-width: 700px) {
+  .bl-selector-header::after { width: 34%; animation-duration: 10s; }
+  .bl-selector-hospital-art { opacity: .2 !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-header::before,
+  .bl-selector-header::after,
+  .bl-selector-header > img,
+  .bl-selector-welcome-copy,
+  .bl-selector-welcome-copy > span,
+  .bl-selector-welcome-copy h1,
+  .bl-selector-hospital-art,
+  .bl-selector-hospital-art svg,
+  .bl-selector-header-mark,
+  .bl-selector-header .bl-header-particle {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Count-up animation for the four front-desk summary cards */
+.bl-selector-category-copy .bl-animated-count {
+  display: inline-block;
+  color: #172b49;
+  font-size: 26px;
+  line-height: 1;
+  font-weight: 850;
+  letter-spacing: -.8px;
+  font-variant-numeric: tabular-nums;
+  transform-origin: left center;
+  animation: bl-count-pop .42s ease-out both;
+}
+@keyframes bl-count-pop {
+  0% { opacity: .35; transform: translateY(5px) scale(.96); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@media (max-width: 620px) {
+  .bl-selector-category-copy .bl-animated-count { font-size: 25px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-category-copy .bl-animated-count { animation: none !important; }
+}
+
+/* FINAL FULL-PAGE CLAYMORPHISM SELECTOR */
+.bl-selector-page{position:fixed!important;inset:0!important;z-index:99999!important;width:100%!important;height:100dvh!important;min-height:100dvh!important;overflow:auto!important;padding:clamp(24px,4.5vh,58px) clamp(24px,4.2vw,72px) 34px!important;color:#1e3150!important;}
+.bl-selector-header{display:grid!important;grid-template-columns:minmax(190px,1.15fr) minmax(180px,.9fr) repeat(3,minmax(145px,.82fr)) minmax(150px,.82fr)!important;align-items:center!important;gap:clamp(12px,1.35vw,24px)!important;width:100%!important;max-width:1600px!important;min-height:176px!important;margin:0 auto clamp(34px,5vh,54px)!important;padding:24px clamp(22px,2.6vw,42px)!important;border:1px solid rgba(255,255,255,.96)!important;border-radius:32px!important;background:linear-gradient(145deg,#f8fbff,#e8f0fc)!important;box-shadow:14px 14px 30px rgba(145,166,197,.30),-12px -12px 28px #fff,inset 1px 1px 2px rgba(255,255,255,.98)!important;}
+.bl-selector-header>img{width:100%!important;max-width:220px!important;height:88px!important;object-fit:contain!important;}
+.bl-selector-welcome-copy{min-width:0!important;padding-left:clamp(12px,1.5vw,24px)!important;border-left:2px solid rgba(140,160,190,.42)!important;}
+.bl-selector-welcome-copy>span{color:#078d82!important;font-size:clamp(13px,1.05vw,17px)!important;font-weight:800!important;letter-spacing:.3px!important;text-transform:none!important;}
+.bl-selector-welcome-copy p{margin:7px 0 0!important;color:#526782!important;font-size:clamp(12px,1vw,16px)!important;font-weight:600!important;}
+.bl-selector-category-grid{display:grid!important;grid-column:span 3!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:clamp(10px,1.1vw,18px)!important;width:100%!important;min-width:0!important;margin:0!important;}
+.bl-selector-category-card{display:flex!important;align-items:center!important;gap:12px!important;min-width:0!important;min-height:92px!important;padding:12px 14px!important;border:1px solid rgba(255,255,255,.98)!important;border-radius:23px!important;background:linear-gradient(145deg,#f9fcff,#e6eef9)!important;color:#1f3150!important;box-shadow:7px 7px 15px rgba(147,168,197,.28),-7px -7px 15px #fff,inset 1px 1px 2px #fff!important;cursor:pointer!important;transition:transform .22s ease,box-shadow .22s ease!important;}
+.bl-selector-category-card:hover{transform:translateY(-3px)!important;box-shadow:9px 10px 18px rgba(140,163,194,.32),-8px -8px 17px #fff!important;}
+.bl-selector-category-icon{flex:0 0 58px!important;width:58px!important;height:58px!important;border:1px solid #fff!important;border-radius:50%!important;box-shadow:4px 4px 9px rgba(146,168,195,.28),-4px -4px 9px #fff!important;}
+.bl-selector-category-icon svg{width:27px!important;height:27px!important;}
+.bl-selector-category-copy{display:flex!important;min-width:0!important;flex-direction:column!important;gap:5px!important;}
+.bl-selector-category-copy strong{color:#293a57!important;font-size:clamp(10px,.85vw,14px)!important;line-height:1.25!important;font-weight:700!important;white-space:normal!important;}
+.bl-selector-category-copy b{color:#172b4c!important;font-size:clamp(22px,1.8vw,31px)!important;line-height:1!important;font-weight:800!important;}
+.bl-selector-header-mark{justify-self:end!important;white-space:nowrap!important;padding:16px 20px!important;border:1px solid #fff!important;border-radius:22px!important;background:linear-gradient(145deg,#f9fcff,#e5eef9)!important;color:#078b7f!important;box-shadow:7px 7px 15px rgba(147,168,197,.27),-7px -7px 15px #fff!important;font-size:14px!important;font-weight:800!important;}
+.bl-selector-section-title{max-width:1600px!important;margin:0 auto 25px!important;align-items:center!important;}
+.bl-selector-section-title>div{gap:20px!important;}
+.bl-selector-section-accent{width:10px!important;height:28px!important;border-radius:99px!important;background:linear-gradient(180deg,#18c5ad,#078b80)!important;box-shadow:4px 5px 9px rgba(4,139,126,.22)!important;}
+.bl-selector-section-title h2{color:#1c3151!important;font-size:clamp(10px,2.3vw,25px)!important;font-weight:500!important;letter-spacing:-.7px!important;}
+.bl-selector-department-count{padding:14px 22px!important;border:1px solid #fff!important;border-radius:22px!important;background:linear-gradient(145deg,#f9fcff,#e6eef9)!important;color:#078b80!important;box-shadow:7px 7px 14px rgba(147,168,197,.25),-7px -7px 14px #fff!important;font-size:13px!important;}
+.bl-department-card-grid{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:22px!important;max-width:1600px!important;margin:0 auto!important;}
+.bl-department-choice-card{display:grid!important;grid-template-columns:66px minmax(0,1fr) 14px!important;grid-template-rows:minmax(84px,auto)!important;align-items:center!important;gap:15px!important;min-width:0!important;min-height:112px!important;padding:14px 17px!important;border:1px solid #fff!important;border-radius:25px!important;background:linear-gradient(145deg,#f9fcff,#e6eef9)!important;color:#1d3150!important;text-align:left!important;box-shadow:9px 9px 18px rgba(145,166,197,.29),-9px -9px 18px #fff,inset 1px 1px 2px #fff!important;transition:transform .22s ease,box-shadow .22s ease!important;}
+.bl-department-choice-card:hover{transform:translateY(-4px)!important;box-shadow:12px 13px 22px rgba(139,161,192,.34),-10px -10px 20px #fff!important;}
+.bl-department-choice-icon{grid-column:1!important;grid-row:1!important;display:grid!important;width:62px!important;height:62px!important;place-items:center!important;border:1px solid #fff!important;border-radius:21px!important;background:linear-gradient(145deg,#f7fffe,#dcefeb)!important;color:#078d82!important;box-shadow:5px 5px 10px rgba(145,171,186,.25),-5px -5px 10px #fff!important;filter:none!important;}
+.bl-department-choice-icon svg{width:39px!important;height:39px!important;stroke:currentColor!important;}
+.bl-department-choice-card strong{grid-column:2!important;grid-row:1!important;display:block!important;width:100%!important;color:#1d3150!important;font-size:clamp(18px,.95vw,15px)!important;line-height:1.35!important;font-weight:600!important;text-align:left!important;overflow-wrap:anywhere!important;}
+.bl-department-choice-card::after{content:""!important;grid-column:3!important;grid-row:1!important;width:9px!important;height:9px!important;justify-self:center!important;border-top:2px solid #607795!important;border-right:2px solid #607795!important;transform:rotate(45deg)!important;}
+.bl-selector-footer{max-width:1600px!important;margin:28px auto 0!important;padding-top:16px!important;border-top:1px solid rgba(145,166,197,.25)!important;color:#73839d!important;font-size:11px!important;}
+@media(max-width:1250px){.bl-selector-header{grid-template-columns:minmax(160px,1fr) minmax(145px,.8fr) repeat(3,minmax(115px,.8fr))!important;}.bl-selector-header-mark{grid-column:5;justify-self:end;}.bl-selector-category-grid{grid-column:3/6!important;grid-row:2!important;}.bl-department-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;}}
+@media(max-width:900px){.bl-selector-page{padding:18px!important;}.bl-selector-header{grid-template-columns:minmax(130px,.8fr) minmax(140px,1fr)!important;min-height:auto!important;padding:22px!important;}.bl-selector-header>img{max-width:170px!important;}.bl-selector-welcome-copy{border-left:0!important;padding-left:0!important;}.bl-selector-category-grid{grid-column:1/-1!important;grid-row:auto!important;}.bl-selector-header-mark{grid-column:2;grid-row:1;}.bl-department-card-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;}}
+@media(max-width:620px){.bl-selector-page{padding:12px!important;}.bl-selector-header{grid-template-columns:1fr auto!important;gap:14px!important;margin-bottom:28px!important;padding:17px!important;border-radius:23px!important;}.bl-selector-header>img{width:132px!important;height:58px!important;}.bl-selector-welcome-copy{grid-column:1/-1;grid-row:2;}.bl-selector-header-mark{grid-column:2;grid-row:1;padding:10px 12px!important;font-size:11px!important;}.bl-selector-category-grid{grid-column:1/-1!important;grid-row:3!important;gap:8px!important;}.bl-selector-category-card{min-height:80px!important;gap:7px!important;padding:9px!important;border-radius:16px!important;}.bl-selector-category-icon{flex-basis:39px!important;width:39px!important;height:39px!important;}.bl-selector-category-icon svg{width:20px!important;height:20px!important;}.bl-selector-category-copy strong{font-size:9px!important;}.bl-selector-category-copy b{font-size:20px!important;}.bl-selector-section-title{align-items:center!important;margin-bottom:15px!important;}.bl-selector-section-title>div{gap:10px!important;}.bl-selector-section-accent{width:6px!important;height:28px!important;}.bl-selector-section-title h2{font-size:21px!important;}.bl-selector-department-count{padding:9px 11px!important;font-size:10px!important;}.bl-department-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;}.bl-department-choice-card{grid-template-columns:45px minmax(0,1fr) 10px!important;min-height:82px!important;gap:8px!important;padding:10px!important;border-radius:17px!important;}.bl-department-choice-icon{width:43px!important;height:43px!important;border-radius:14px!important;}.bl-department-choice-icon svg{width:29px!important;height:29px!important;}.bl-department-choice-card strong{font-size:10px!important;}}
+@media(prefers-reduced-motion:reduce){.bl-selector-page *{transition-duration:.01ms!important;animation-duration:.01ms!important;}}
+/* =========================================
+   BLOOMLIFE — FULL WIDTH RESPONSIVE LAYOUT
+========================================= */
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  min-height: 100%;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.bl-selector-page {
+  width: 100% !important;
+  max-width: none !important;
+  min-height: 100vh !important;
+  margin: 0 !important;
+  padding: clamp(18px, 2vw, 32px) clamp(16px, 2.5vw, 40px) 28px !important;
+  box-sizing: border-box !important;
+}
+
+/* All sections use complete available width */
+.bl-selector-header,
+.bl-selector-category-grid,
+.bl-selector-section-title,
+.bl-department-card-grid,
+.bl-selector-footer {
+  width: 100% !important;
+  max-width: none !important;
+  box-sizing: border-box !important;
+}
+
+/* Overview cards */
+.bl-selector-category-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+/* Department cards */
+.bl-department-card-grid {
+  display: grid !important;
+  grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+  gap: 18px !important;
+}
+
+/* Card sizing */
+.bl-department-choice-card {
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: clamp(90px, 7vw, 115px) !important;
+}
+
+/* Dark clay shadows */
+.bl-selector-header,
+.bl-selector-category-card,
+.bl-selector-department-count,
+.bl-department-choice-card {
+  box-shadow:
+    7px 7px 16px rgba(20, 35, 55, 0.20),
+    3px 3px 7px rgba(20, 35, 55, 0.12),
+    inset 1px 1px 2px rgba(255,255,255,0.35) !important;
+}
+
+/* Laptop */
+@media (max-width: 1200px) {
+  .bl-department-card-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Tablet */
+@media (max-width: 850px) {
+  .bl-department-card-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+}
+
+/* Mobile */
+@media (max-width: 600px) {
+  .bl-selector-page {
+    padding: 14px 12px 24px !important;
+  }
+
+  .bl-selector-category-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .bl-department-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .bl-department-card-grid {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* ==========================================
+   SUMMARY CARDS — SMALLER SIZE
+========================================== */
+
+.bl-selector-category-grid {
+  gap: 12px !important;
+  justify-content: center !important;
+}
+
+.bl-selector-category-card {
+  min-height: 68px !important;
+  padding: 9px 14px !important;
+  border-radius: 16px !important;
+  gap: 10px !important;
+}
+
+.bl-selector-category-card .bl-selector-category-icon {
+  width: 40px !important;
+  height: 40px !important;
+  min-width: 40px !important;
+}
+
+/* ==========================================
+   HOSPITAL DEPARTMENTS — CENTER HEADING
+========================================== */
+
+.bl-selector-section-title {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  text-align: center !important;
+  position: relative;
+}
+
+/* Remove View All Departments */
+.bl-selector-section-title button,
+.bl-selector-section-title .bl-view-all,
+.bl-selector-section-title .bl-view-all-departments {
+  display: none !important;
+}
+
+/* ==========================================
+   DEPARTMENT ICON — REMOVE ROUND BACKGROUND
+========================================== */
+
+.bl-department-choice-icon {
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  border: none !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  padding: 0 !important;
+}
+
+.bl-department-choice-icon svg {
+  width: 34px !important;
+  height: 34px !important;
+}
+
+/* ==========================================
+   DEPARTMENT CARD — ICON + NAME ONLY
+========================================== */
+
+.bl-department-choice-card {
+  min-height: 76px !important;
+  padding: 12px 18px !important;
+  grid-template-columns: 40px minmax(0, 1fr) !important;
+  gap: 12px !important;
+}
+
+/* ==========================================
+   BLOOMLIFE GREEN HOVER SHADOW
+========================================== */
+
+.bl-department-choice-card {
+  transition:
+    transform .25s ease,
+    box-shadow .25s ease,
+    border-color .25s ease !important;
+}
+
+.bl-department-choice-card:hover {
+  transform: translateY(-3px) !important;
+  border-color: rgba(0, 151, 133, .35) !important;
+
+  box-shadow:
+    0 8px 20px rgba(0, 150, 130, .24),
+    0 3px 8px rgba(0, 150, 130, .16),
+    inset 0 1px 2px rgba(255,255,255,.65) !important;
+}
+
+/* Icon green glow on hover */
+.bl-department-choice-card:hover .bl-department-choice-icon {
+  color: #009688 !important;
+}
+
+/* Responsive */
+@media (max-width: 850px) {
+  .bl-department-choice-card {
+    min-height: 70px !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .bl-selector-category-card {
+    min-height: 62px !important;
+  }
+
+  .bl-department-choice-card {
+    padding: 10px !important;
+    gap: 8px !important;
+  }
+}
+
+/* =========================================
+   1. SUMMARY ICON — REMOVE ROUND CONTAINER
+========================================= */
+
+.bl-selector-category-icon {
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  width: 38px !important;
+  height: 38px !important;
+  min-width: 38px !important;
+  padding: 0 !important;
+}
+
+.bl-selector-category-icon svg {
+  width: 30px !important;
+  height: 30px !important;
+  filter: none !important;
+}
+
+/* =========================================
+   2. HOSPITAL DEPARTMENTS — SIDE LINES
+========================================= */
+
+.bl-selector-section-title {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 22px !important;
+  width: 100% !important;
+  text-align: center !important;
+}
+
+.bl-selector-section-title::before,
+.bl-selector-section-title::after {
+  content: "";
+  display: block;
+  flex: 1;
+  max-width: 280px;
+  height: 2px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    #009688,
+    #38b9a8
+  );
+}
+
+.bl-selector-section-title::after {
+  background: linear-gradient(
+    90deg,
+    #38b9a8,
+    #009688,
+    transparent
+  );
+}
+
+/* =========================================
+   3. DEPARTMENT CARDS — REMOVE ARROWS
+========================================= */
+
+.bl-department-choice-card::after {
+  display: none !important;
+  content: none !important;
+}
+
+.bl-department-choice-card > svg:last-child {
+  display: none !important;
+}
+
+/* Icon left, name centered */
+.bl-department-choice-card {
+  display: grid !important;
+  grid-template-columns: 42px minmax(0, 1fr) !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  text-align: center !important;
+  padding: 12px 18px !important;
+}
+
+.bl-department-choice-icon {
+  grid-column: 1 !important;
+  justify-self: start !important;
+  background: transparent !important;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+.bl-department-choice-card .bl-department-choice-text {
+  grid-column: 2 !important;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  width: 100% !important;
+  min-width: 0;
+  text-align: left !important;
+}
+
+.bl-department-choice-card strong {
+  width: 100% !important;
+  text-align: left !important;
+  line-height: 1.25;
+}
+
+.bl-department-choice-sub {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: #3e5a73;
+  line-height: 1.25;
+  opacity: 0.9;
+}
+
+/* =========================================
+   4. FOOTER — PUSH TO BOTTOM
+========================================= */
+
+.bl-selector-page {
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  box-sizing: border-box !important;
+}
+
+.bl-selector-footer {
+  width: 100% !important;
+  margin-top: auto !important;
+  padding: 18px 0 12px !important;
+  flex-shrink: 0 !important;
+  text-align: center !important;
+}
+
+/* Keep footer below content on short screens */
+@media (max-height: 650px) {
+  .bl-selector-page {
+    min-height: 100vh !important;
+  }
+}
+
+/* Mobile heading lines */
+@media (max-width: 600px) {
+  .bl-selector-section-title {
+    gap: 10px !important;
+  }
+
+  .bl-selector-section-title::before,
+  .bl-selector-section-title::after {
+    max-width: 70px;
+  }
+}
+/* Summary card numbers */
+.bl-selector-category-copy b {
+  font-family:'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif, sans-serif !important;
+  font-size: clamp(18px, 2vw, 22px) !important;
+  font-weight: 750 !important;
+  line-height: 1.1 !important;
+  letter-spacing: -1.2px !important;
+  font-variant-numeric: tabular-nums !important;
+  color: #173451 !important;
+}
+.bl-selector-category-copy strong,
+.bl-selector-category-copy span {
+  font-size: 14px !important;
+  font-weight: 650 !important;
+  letter-spacing: -0.2px !important;
+  color: #344b63 !important;
+}
+
+
+
+/* =========================================================
+   BLOOMLIFE SELECTOR — FROSTED GLASS + MOVING CLOUD LIGHT
+   Scoped only to the department selector screen.
+========================================================= */
+.bl-selector-page {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255, 250, 225, .82) 0%, rgba(255, 250, 225, .25) 28%, transparent 49%),
+    radial-gradient(ellipse at 100% 8%, rgba(170, 218, 211, .55) 0%, transparent 43%),
+    linear-gradient(135deg, #e9eceb 0%, #e1e7e6 46%, #dce8e5 100%) !important;
+}
+.bl-selector-page::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse at 7% 7%, rgba(255,255,238,.92) 0%, rgba(255,250,220,.52) 15%, transparent 38%),
+    conic-gradient(from 218deg at 8% 8%, transparent 0deg, rgba(255,255,226,.20) 7deg, transparent 15deg, rgba(255,255,235,.14) 24deg, transparent 34deg, rgba(255,255,230,.12) 43deg, transparent 54deg);
+  filter: blur(18px);
+  animation: blSunlightDrift 18s ease-in-out infinite alternate;
+}
+.bl-selector-page::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset: -18% -35%;
+  opacity: .72;
+  background:
+    radial-gradient(ellipse 19% 11% at 10% 22%, rgba(255,255,255,.72) 0 38%, transparent 72%),
+    radial-gradient(ellipse 24% 13% at 20% 25%, rgba(255,255,255,.58) 0 35%, transparent 72%),
+    radial-gradient(ellipse 18% 10% at 37% 17%, rgba(255,255,255,.52) 0 36%, transparent 74%),
+    radial-gradient(ellipse 25% 14% at 60% 30%, rgba(255,255,255,.48) 0 35%, transparent 72%),
+    radial-gradient(ellipse 20% 12% at 79% 18%, rgba(255,255,255,.56) 0 36%, transparent 74%),
+    radial-gradient(ellipse 25% 14% at 94% 32%, rgba(255,255,255,.48) 0 35%, transparent 74%),
+    radial-gradient(ellipse 24% 13% at 13% 76%, rgba(255,255,255,.34) 0 35%, transparent 75%),
+    radial-gradient(ellipse 30% 16% at 83% 78%, rgba(255,255,255,.32) 0 35%, transparent 75%);
+  filter: blur(24px);
+  animation: blCloudsFloat 58s linear infinite alternate;
+}
+@keyframes blCloudsFloat {
+  0% { transform: translate3d(-3%,-1%,0) scale(1); }
+  50% { transform: translate3d(2%,1.2%,0) scale(1.035); }
+  100% { transform: translate3d(5%,-1.5%,0) scale(1.015); }
+}
+@keyframes blSunlightDrift {
+  0% { transform: translate3d(-1%,-1%,0); opacity:.72; }
+  100% { transform: translate3d(2%,1%,0); opacity:.95; }
+}
+.bl-selector-page > * { position: relative; z-index: 1; }
+
+/* Frosted glass on the top header, summary cards and department cards */
+.bl-selector-header,
+.bl-selector-category-card,
+.bl-department-choice-card,
+.bl-selector-header-mark {
+  background: linear-gradient(135deg,rgba(255,255,255,.62),rgba(232,239,240,.42)) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow: 0 12px 28px rgba(70,91,104,.12), 0 3px 8px rgba(75,94,105,.06),
+    inset 0 1px 0 rgba(255,255,255,.88), inset 0 -1px 0 rgba(255,255,255,.28) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(135%);
+  backdrop-filter: blur(22px) saturate(135%);
+}
+.bl-selector-header {
+  background: linear-gradient(120deg,rgba(250,252,251,.70),rgba(225,234,235,.50)) !important;
+}
+.bl-selector-category-card {
+  background: linear-gradient(135deg,rgba(255,255,255,.70),rgba(229,237,239,.48)) !important;
+}
+.bl-selector-category-card:hover {
+  border-color: rgba(255,255,255,.98) !important;
+  box-shadow: 0 16px 32px rgba(66,91,104,.16), inset 0 1px 0 rgba(255,255,255,.95) !important;
+}
+
+/* Department tiles are horizontal, aligned glass cards */
+.bl-department-choice-card {
+  min-height: 116px;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 22px !important;
+  padding: 18px 22px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(135deg,rgba(255,255,255,.72),rgba(225,234,237,.46)) !important;
+  text-align: left !important;
+}
+.bl-department-choice-card:hover,
+.bl-department-choice-card:focus-visible {
+  transform: translateY(-4px);
+  background: linear-gradient(135deg,rgba(255,255,255,.84),rgba(232,242,242,.60)) !important;
+  border-color: rgba(255,255,255,.98) !important;
+  box-shadow: 0 17px 32px rgba(57,87,99,.17), inset 0 1px 0 rgba(255,255,255,.98) !important;
+  outline: none;
+}
+.bl-department-choice-icon {
+  flex: 0 0 54px !important;
+  width: 54px !important;
+  height: 54px !important;
+  border: 1px solid rgba(255,255,255,.88);
+  border-radius: 17px !important;
+  background: linear-gradient(145deg,rgba(255,255,255,.88),rgba(223,238,236,.68)) !important;
+  box-shadow: 4px 6px 12px rgba(73,112,116,.10), inset 0 1px 0 rgba(255,255,255,.95);
+}
+.bl-department-choice-icon svg { width: 34px; height: 34px; }
+.bl-department-choice-card strong {
+  color: #24394c !important;
+  font-size: 17px !important;
+  line-height: 1.35;
+  font-weight: 750 !important;
+  text-align: left !important;
+}
+.bl-selector-footer {
+  border-top: 1px solid rgba(255,255,255,.72) !important;
+  color: #6f8290 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
+}
+@media (max-width: 900px) {
+  .bl-department-choice-card { min-height:104px; gap:13px !important; padding:14px !important; }
+}
+@media (max-width: 620px) {
+  .bl-department-choice-card { min-height:104px; gap:10px !important; padding:12px 10px !important; border-radius:18px !important; }
+  .bl-department-choice-icon { flex-basis:44px !important; width:44px !important; height:44px !important; border-radius:14px !important; }
+  .bl-department-choice-icon svg { width:28px; height:28px; }
+  .bl-department-choice-card strong { font-size:12px !important; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-page::before, .bl-selector-page::after { animation:none !important; }
+}
+
+
+/* =========================================================
+   BLOOMLIFE SELECTOR — SOFT GREY GLASS + REALISTIC SKY DEPTH
+   Scoped to the front-desk department selector only.
+========================================================= */
+.bl-selector-page {
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background:
+    radial-gradient(ellipse at 0% 0%, rgba(255,249,226,.50) 0%, transparent 34%),
+    radial-gradient(ellipse at 100% 4%, rgba(205,224,222,.48) 0%, transparent 40%),
+    linear-gradient(135deg, #e7e9e8 0%, #e1e5e4 48%, #dce4e2 100%) !important;
+}
+
+/* Atmospheric layers sit behind every interactive dashboard element. */
+.bl-selector-page > .bl-atmosphere {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.bl-selector-page > .bl-atmosphere ~ * {
+  position: relative;
+  z-index: 2;
+}
+
+.bl-cloud-layer {
+  position: absolute;
+  display: block;
+  width: 72vw;
+  height: 32vh;
+  min-height: 190px;
+  border-radius: 50%;
+  opacity: .36;
+  filter: blur(28px);
+  background:
+    radial-gradient(ellipse 18% 30% at 18% 55%, rgba(255,255,255,.94) 0 38%, transparent 76%),
+    radial-gradient(ellipse 24% 42% at 35% 44%, rgba(255,255,255,.88) 0 36%, transparent 74%),
+    radial-gradient(ellipse 21% 34% at 54% 55%, rgba(250,253,253,.82) 0 36%, transparent 76%),
+    radial-gradient(ellipse 20% 30% at 72% 48%, rgba(255,255,255,.78) 0 34%, transparent 76%),
+    radial-gradient(ellipse 18% 26% at 88% 58%, rgba(255,255,255,.70) 0 32%, transparent 76%);
+  will-change: transform;
+}
+
+.bl-cloud-layer-one {
+  top: 2%;
+  left: -26%;
+  animation: blCloudDriftOne 66s ease-in-out infinite alternate;
+}
+.bl-cloud-layer-two {
+  top: 34%;
+  right: -38%;
+  width: 82vw;
+  opacity: .25;
+  transform: scale(.88);
+  animation: blCloudDriftTwo 82s ease-in-out infinite alternate;
+}
+.bl-cloud-layer-three {
+  bottom: -7%;
+  left: -30%;
+  width: 76vw;
+  opacity: .20;
+  transform: scale(.78);
+  animation: blCloudDriftThree 94s ease-in-out infinite alternate;
+}
+
+.bl-sunlight-wash {
+  position: absolute;
+  top: -18%;
+  left: -13%;
+  width: min(760px, 68vw);
+  height: min(620px, 72vh);
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 28% 24%, rgba(255,250,220,.68) 0%, rgba(255,247,218,.32) 25%, rgba(255,255,255,.10) 48%, transparent 72%);
+  filter: blur(22px);
+  opacity: .74;
+  animation: blSunlightBreath 24s ease-in-out infinite alternate;
+}
+
+@keyframes blCloudDriftOne {
+  from { transform: translate3d(-3%, 0, 0) scale(1); }
+  to   { transform: translate3d(17%, 3%, 0) scale(1.08); }
+}
+@keyframes blCloudDriftTwo {
+  from { transform: translate3d(4%, -2%, 0) scale(.88); }
+  to   { transform: translate3d(-13%, 3%, 0) scale(.98); }
+}
+@keyframes blCloudDriftThree {
+  from { transform: translate3d(-2%, 2%, 0) scale(.78); }
+  to   { transform: translate3d(12%, -2%, 0) scale(.9); }
+}
+@keyframes blSunlightBreath {
+  from { opacity: .48; transform: translate3d(0,0,0) scale(.96); }
+  to   { opacity: .82; transform: translate3d(3%,2%,0) scale(1.06); }
+}
+
+/* Header, statistic tiles, department tiles and footer: one consistent glass finish. */
+.bl-selector-header,
+.bl-selector-category-card,
+.bl-department-choice-card,
+.bl-selector-header-mark {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.60),
+    rgba(239,243,243,.34)) !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow:
+    0 13px 30px rgba(70,83,91,.10),
+    0 3px 9px rgba(78,94,101,.05),
+    inset 0 1px 0 rgba(255,255,255,.92),
+    inset 0 -1px 0 rgba(255,255,255,.25) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(125%) !important;
+  backdrop-filter: blur(24px) saturate(125%) !important;
+}
+
+.bl-selector-header {
+  background: linear-gradient(115deg,
+    rgba(255,255,255,.66),
+    rgba(237,242,242,.42)) !important;
+}
+
+.bl-selector-category-card {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.70),
+    rgba(232,238,239,.43)) !important;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important;
+}
+
+.bl-department-choice-card {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.68),
+    rgba(229,235,236,.40)) !important;
+  transition: transform .25s ease, box-shadow .25s ease, background .25s ease !important;
+}
+
+.bl-selector-header-mark {
+  background: linear-gradient(135deg,
+    rgba(255,255,255,.72),
+    rgba(231,239,239,.46)) !important;
+}
+
+.bl-selector-footer {
+  border-top: 1px solid rgba(255,255,255,.70) !important;
+  color: #687b83 !important;
+  text-shadow: 0 1px 0 rgba(255,255,255,.55);
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.12), transparent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-cloud-layer,
+  .bl-sunlight-wash {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   BLOOMLIFE SELECTOR — NEUTRAL GREY SMOKE + CLEAR GLASS CARDS
+   Removes decorative sky/sun/cloud backgrounds from this page.
+========================================================= */
+.bl-selector-page {
+  isolation: isolate !important;
+  position: relative !important;
+  overflow: hidden !important;
+  background: #e7e9e9 !important;
+  background-image: none !important;
+}
+
+/* Soft grey smoke only — no clouds, sun, hospital or scenery. */
+.bl-selector-page::before,
+.bl-selector-page::after {
+  content: "";
+  position: absolute;
+  inset: -12%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 42% 30% at 12% 20%,
+      rgba(255,255,255,.58) 0%, rgba(255,255,255,.20) 42%, transparent 76%),
+    radial-gradient(ellipse 48% 34% at 88% 30%,
+      rgba(175,181,184,.20) 0%, rgba(196,201,202,.12) 48%, transparent 78%),
+    radial-gradient(ellipse 52% 36% at 50% 88%,
+      rgba(255,255,255,.34) 0%, rgba(205,209,210,.12) 48%, transparent 78%);
+  filter: blur(38px);
+  opacity: .82;
+  animation: blGreySmokeDrift 34s ease-in-out infinite alternate;
+}
+
+.bl-selector-page::after {
+  inset: -18%;
+  opacity: .48;
+  filter: blur(58px);
+  transform: scale(1.04);
+  animation-duration: 48s;
+  animation-direction: alternate-reverse;
+  background:
+    radial-gradient(ellipse 34% 26% at 78% 12%,
+      rgba(255,255,255,.42) 0%, transparent 74%),
+    radial-gradient(ellipse 42% 30% at 20% 72%,
+      rgba(164,170,173,.18) 0%, transparent 76%);
+}
+
+@keyframes blGreySmokeDrift {
+  from { transform: translate3d(-1.2%, -0.5%, 0) scale(1); }
+  to   { transform: translate3d(1.5%, 1.2%, 0) scale(1.06); }
+}
+
+/* Keep all real page content above the smoke layer. */
+.bl-selector-page > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Remove old atmosphere elements if they remain in the DOM. */
+.bl-selector-page .bl-atmosphere,
+.bl-selector-page .bl-cloud-layer,
+.bl-selector-page .bl-sunlight-wash {
+  display: none !important;
+}
+
+/* Header, counters and department cards use a light transparent glass finish. */
+.bl-selector-header,
+.bl-selector-category-card,
+.bl-department-choice-card,
+.bl-selector-header-mark {
+  background: rgba(255,255,255,.25) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  box-shadow:
+    0 8px 24px rgba(70,78,82,.075),
+    inset 0 1px 0 rgba(255,255,255,.78) !important;
+  -webkit-backdrop-filter: blur(13px) saturate(108%) !important;
+  backdrop-filter: blur(13px) saturate(108%) !important;
+}
+
+.bl-selector-header {
+  background: rgba(255,255,255,.28) !important;
+}
+
+.bl-selector-category-card,
+.bl-department-choice-card {
+  background: rgba(255,255,255,.22) !important;
+  transition:
+    transform .22s ease,
+    background .22s ease,
+    border-color .22s ease,
+    box-shadow .22s ease !important;
+}
+
+.bl-selector-category-card:hover,
+.bl-department-choice-card:hover {
+  background: rgba(255,255,255,.38) !important;
+  border-color: rgba(255,255,255,.92) !important;
+  box-shadow:
+    0 12px 28px rgba(70,78,82,.11),
+    inset 0 1px 0 rgba(255,255,255,.9) !important;
+  transform: translateY(-3px);
+}
+
+.bl-selector-header-mark {
+  background: rgba(255,255,255,.30) !important;
+}
+
+.bl-selector-footer {
+  background: transparent !important;
+  border-top-color: rgba(255,255,255,.42) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-page::before,
+  .bl-selector-page::after {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   BLOOMLIFE — COMPLETE TRANSPARENT GLASSMORPHISM OVERRIDE
+   Very transparent panels, frosted blur, grey smoke background.
+   Place at the END of Dashboard.css so it overrides older styles.
+========================================================= */
+
+.bl-selector-page {
+  isolation: isolate !important;
+  position: fixed !important;
+  inset: 0 !important;
+  overflow-x: hidden !important;
+  overflow-y: auto !important;
+  background: #e5e7e7 !important;
+  background-image: none !important;
+  color: #203047 !important;
+}
+
+/* Subtle grey smoke only */
+.bl-selector-page::before,
+.bl-selector-page::after {
+  content: "" !important;
+  position: fixed !important;
+  inset: -18% !important;
+  z-index: 0 !important;
+  display: block !important;
+  pointer-events: none !important;
+  background:
+    radial-gradient(ellipse 40% 30% at 14% 22%,
+      rgba(255,255,255,.66), transparent 72%),
+    radial-gradient(ellipse 46% 34% at 83% 28%,
+      rgba(154,161,164,.22), transparent 74%),
+    radial-gradient(ellipse 48% 34% at 52% 82%,
+      rgba(255,255,255,.40), transparent 76%) !important;
+  filter: blur(48px) !important;
+  opacity: .72 !important;
+  animation: blTransparentSmoke 38s ease-in-out infinite alternate !important;
+}
+
+.bl-selector-page::after {
+  opacity: .42 !important;
+  filter: blur(70px) !important;
+  animation-duration: 54s !important;
+  animation-direction: alternate-reverse !important;
+  background:
+    radial-gradient(ellipse 34% 26% at 76% 12%,
+      rgba(255,255,255,.48), transparent 75%),
+    radial-gradient(ellipse 40% 30% at 18% 76%,
+      rgba(143,150,153,.18), transparent 76%) !important;
+}
+
+@keyframes blTransparentSmoke {
+  0% { transform: translate3d(-1.2%, -.5%, 0) scale(1); }
+  100% { transform: translate3d(1.4%, 1.1%, 0) scale(1.06); }
+}
+
+.bl-selector-page > * {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+/* Main welcome banner */
+.bl-selector-page .bl-selector-header {
+  background: rgba(255,255,255,.13) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.72) !important;
+  box-shadow:
+    0 12px 34px rgba(58,67,72,.075),
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -1px 0 rgba(255,255,255,.12) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(125%) !important;
+  backdrop-filter: blur(24px) saturate(125%) !important;
+}
+
+/* Appointment / IP / OP statistic cards */
+.bl-selector-page .bl-selector-category-card {
+  background: rgba(255,255,255,.12) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.76) !important;
+  color: #26374b !important;
+  box-shadow:
+    0 8px 25px rgba(55,65,70,.065),
+    inset 0 1px 0 rgba(255,255,255,.76) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+}
+
+.bl-selector-page .bl-selector-category-card:hover,
+.bl-selector-page .bl-selector-category-card:focus-visible {
+  background: rgba(255,255,255,.23) !important;
+  border-color: rgba(255,255,255,.94) !important;
+  box-shadow:
+    0 13px 30px rgba(55,65,70,.10),
+    inset 0 1px 0 rgba(255,255,255,.9) !important;
+  transform: translateY(-3px) !important;
+}
+
+/* Front desk badge */
+.bl-selector-page .bl-selector-header-mark {
+  background: rgba(255,255,255,.14) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  color: #078b80 !important;
+  box-shadow:
+    0 8px 24px rgba(55,65,70,.07),
+    inset 0 1px 0 rgba(255,255,255,.8) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(125%) !important;
+  backdrop-filter: blur(20px) saturate(125%) !important;
+}
+
+/* All 12 department cards */
+.bl-selector-page .bl-department-choice-card {
+  background: rgba(255,255,255,.105) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.78) !important;
+  color: #24364b !important;
+  box-shadow:
+    0 9px 27px rgba(52,62,68,.065),
+    inset 0 1px 0 rgba(255,255,255,.78),
+    inset 0 -1px 0 rgba(255,255,255,.10) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(120%) !important;
+  backdrop-filter: blur(22px) saturate(120%) !important;
+  transition:
+    transform .24s ease,
+    background .24s ease,
+    border-color .24s ease,
+    box-shadow .24s ease !important;
+}
+
+.bl-selector-page .bl-department-choice-card:hover,
+.bl-selector-page .bl-department-choice-card:focus-visible {
+  background: rgba(255,255,255,.22) !important;
+  border-color: rgba(255,255,255,.98) !important;
+  box-shadow:
+    0 15px 34px rgba(52,62,68,.105),
+    inset 0 1px 0 rgba(255,255,255,.95) !important;
+  transform: translateY(-4px) !important;
+  outline: none !important;
+}
+
+/* Department icon holders — transparent glass, not filled tiles */
+.bl-selector-page .bl-department-choice-icon,
+.bl-selector-page .bl-selector-category-icon {
+  background: rgba(255,255,255,.16) !important;
+  background-image: none !important;
+  border: 1px solid rgba(255,255,255,.82) !important;
+  box-shadow:
+    0 5px 15px rgba(55,65,70,.045),
+    inset 0 1px 0 rgba(255,255,255,.88) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(120%) !important;
+  backdrop-filter: blur(14px) saturate(120%) !important;
+}
+
+/* Keep icon colours and text crisp */
+.bl-selector-page .bl-department-choice-icon {
+  color: #078f83 !important;
+}
+.bl-selector-page .bl-department-choice-icon svg {
+  stroke: currentColor !important;
+}
+.bl-selector-page .bl-department-choice-card strong,
+.bl-selector-page .bl-selector-category-copy strong {
+  color: #26384b !important;
+  text-shadow: 0 1px 1px rgba(255,255,255,.24);
+}
+.bl-selector-page .bl-selector-category-copy b {
+  color: #18374a !important;
+}
+.bl-selector-page .bl-selector-section-title h2 {
+  color: #26394f !important;
+  text-shadow: 0 1px 2px rgba(255,255,255,.30);
+}
+
+/* Remove any decorative header glows / particles */
+.bl-selector-page .bl-selector-header::before,
+.bl-selector-page .bl-selector-header::after,
+.bl-selector-page .bl-header-particle,
+.bl-selector-page .bl-atmosphere,
+.bl-selector-page .bl-cloud-layer,
+.bl-selector-page .bl-sunlight-wash {
+  display: none !important;
+  content: none !important;
+}
+
+/* Footer remains transparent */
+.bl-selector-page .bl-selector-footer {
+  background: transparent !important;
+  border-top-color: rgba(255,255,255,.48) !important;
+  color: #77838c !important;
+}
+
+@media (max-width: 900px) {
+  .bl-selector-page .bl-selector-header,
+  .bl-selector-page .bl-selector-category-card,
+  .bl-selector-page .bl-department-choice-card,
+  .bl-selector-page .bl-selector-header-mark {
+    -webkit-backdrop-filter: blur(16px) saturate(120%) !important;
+    backdrop-filter: blur(16px) saturate(120%) !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-page::before,
+  .bl-selector-page::after {
+    animation: none !important;
+  }
+}
+
+
+/* =========================================================
+   REALISTIC MOVING CLOUD BACKGROUND
+   CSS-only cloud layers — no image or JavaScript required.
+   Additive override for the BloomLife transparent glass page.
+========================================================= */
+
+.bl-selector-page {
+  background: linear-gradient(180deg, #dfe3e4 0%, #e9ebeb 48%, #dfe3e4 100%) !important;
+  background-attachment: fixed !important;
+}
+
+/* Broad, soft cloud banks drifting slowly across the page */
+.bl-selector-page::before {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: -28% -55% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: .76 !important;
+  filter: blur(34px) !important;
+  background:
+    radial-gradient(ellipse 10% 8% at 8% 34%, rgba(255,255,255,.82) 0 48%, transparent 78%),
+    radial-gradient(ellipse 16% 11% at 14% 32%, rgba(255,255,255,.72) 0 48%, transparent 78%),
+    radial-gradient(ellipse 12% 9% at 22% 37%, rgba(255,255,255,.68) 0 48%, transparent 78%),
+    radial-gradient(ellipse 18% 12% at 42% 20%, rgba(255,255,255,.68) 0 48%, transparent 78%),
+    radial-gradient(ellipse 12% 9% at 49% 24%, rgba(255,255,255,.72) 0 48%, transparent 78%),
+    radial-gradient(ellipse 18% 12% at 57% 22%, rgba(255,255,255,.58) 0 48%, transparent 78%),
+    radial-gradient(ellipse 14% 10% at 76% 44%, rgba(255,255,255,.72) 0 48%, transparent 78%),
+    radial-gradient(ellipse 18% 12% at 84% 40%, rgba(255,255,255,.66) 0 48%, transparent 78%),
+    radial-gradient(ellipse 12% 9% at 91% 45%, rgba(255,255,255,.70) 0 48%, transparent 78%),
+    radial-gradient(ellipse 25% 14% at 34% 72%, rgba(255,255,255,.36) 0 48%, transparent 80%),
+    radial-gradient(ellipse 22% 13% at 72% 82%, rgba(255,255,255,.34) 0 48%, transparent 80%);
+  animation: blCloudDriftFront 105s linear infinite alternate !important;
+  will-change: transform, background-position;
+}
+
+/* Distant cloud layer — slower and softer for depth */
+.bl-selector-page::after {
+  content: "" !important;
+  display: block !important;
+  position: fixed !important;
+  inset: -32% -65% !important;
+  z-index: 0 !important;
+  pointer-events: none !important;
+  opacity: .48 !important;
+  filter: blur(58px) !important;
+  background:
+    radial-gradient(ellipse 20% 13% at 18% 55%, rgba(190,198,201,.42) 0 48%, transparent 82%),
+    radial-gradient(ellipse 24% 15% at 27% 52%, rgba(255,255,255,.72) 0 48%, transparent 82%),
+    radial-gradient(ellipse 18% 12% at 37% 57%, rgba(255,255,255,.54) 0 48%, transparent 82%),
+    radial-gradient(ellipse 22% 14% at 63% 30%, rgba(190,198,201,.34) 0 48%, transparent 82%),
+    radial-gradient(ellipse 25% 16% at 72% 34%, rgba(255,255,255,.68) 0 48%, transparent 82%),
+    radial-gradient(ellipse 18% 12% at 82% 31%, rgba(255,255,255,.50) 0 48%, transparent 82%),
+    radial-gradient(ellipse 26% 16% at 48% 88%, rgba(255,255,255,.34) 0 48%, transparent 82%);
+  animation: blCloudDriftBack 160s linear infinite alternate-reverse !important;
+  will-change: transform, background-position;
+}
+
+@keyframes blCloudDriftFront {
+  0%   { transform: translate3d(-5%, -1.5%, 0) scale(1); }
+  50%  { transform: translate3d(0, 1%, 0) scale(1.035); }
+  100% { transform: translate3d(5%, -1%, 0) scale(1.015); }
+}
+
+@keyframes blCloudDriftBack {
+  0%   { transform: translate3d(5%, 1%, 0) scale(1.02); }
+  50%  { transform: translate3d(0, -1.5%, 0) scale(1); }
+  100% { transform: translate3d(-5%, .5%, 0) scale(1.04); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bl-selector-page::before,
+  .bl-selector-page::after {
+    animation: none !important;
+  }
+}
+
+/* ===== Doctor card + drag rail + patient card refinements (from old project's DoctorRail.css) ===== */
+/* =========================================================
+   DOCTOR CARD (fixed) + PATIENT RAIL (drag to slide, no buttons)
+   Loaded after Dashboard.css so it wins over the older rules.
+========================================================= */
+.bl-doctor-group { margin-top: 14px; }
+
+.bl-doctor-row {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+}
+
+/* ---- Doctor card (stays in place) ---- */
+.bl-doctor-card {
+  position: relative;
+  z-index: 3;
+  flex: 0 0 172px;
+  width: 172px;
+  height: 230px;
+  box-sizing: border-box;
+  margin: 4px 0;
+  padding: 16px 12px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: #fff;
+  border: 1px solid #e3eaf3;
+  border-radius: 16px;
+  box-shadow: 6px 0 14px -6px rgba(23, 52, 81, .14), 0 4px 14px rgba(23, 52, 81, .06);
+}
+.bl-doctor-avatar {
+  width: 62px;
+  height: 62px;
+  flex: 0 0 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 3px solid #4b82bd;
+  background: linear-gradient(145deg, #f4f8fd, #e6effa);
+  color: #2f6fae;
+  font-size: 26px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.bl-doctor-name {
+  color: #173451;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.2;
+}
+.bl-doctor-role {
+  margin-top: 3px;
+  color: #7b8da1;
+  font-size: 11px;
+  font-weight: 600;
+}
+.bl-doctor-dept {
+  margin-top: 7px;
+  color: #4b5f75;
+  font-size: 10.5px;
+  font-weight: 650;
+  line-height: 1.25;
+}
+.bl-doctor-spec {
+  margin-top: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #eaf3fb;
+  color: #2f6fae;
+  font-size: 10px;
+  font-weight: 750;
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---- Sliding rail ---- */
+.bl-patient-rail {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  /* room for card shadow / hover lift, cancelled by negative margin */
+  padding: 8px 24px 12px 12px;
+  margin: -4px 0 -8px;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+  scrollbar-width: none;           /* Firefox */
+  -ms-overflow-style: none;        /* old Edge */
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+}
+.bl-patient-rail::-webkit-scrollbar { display: none; width: 0; height: 0; }
+.bl-patient-rail.is-dragging { cursor: grabbing; }
+.bl-patient-rail.is-dragging .bl-patient-card { pointer-events: none; }
+
+/* soft fade where cards slide under the doctor card / off the right edge */
+.bl-patient-rail.can-left  { -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px); mask-image: linear-gradient(to right, transparent 0, #000 22px); }
+.bl-patient-rail.can-right { -webkit-mask-image: linear-gradient(to left, transparent 0, #000 30px); mask-image: linear-gradient(to left, transparent 0, #000 30px); }
+.bl-patient-rail.can-left.can-right {
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 30px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0, #000 22px, #000 calc(100% - 30px), transparent 100%);
+}
+
+.bl-patient-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: flex-start;
+  gap: 12px !important;
+  width: max-content;
+}
+.bl-doctor-row .bl-patient-item {
+  flex: 0 0 150px;
+  width: 150px !important;
+  grid-column: auto !important;
+}
+
+/* opened card: details sit BESIDE the card, exactly like the original */
+.bl-doctor-row .bl-patient-item.is-expanded {
+  flex: 0 0 auto;
+  width: 474px !important;
+  display: grid !important;
+  grid-template-columns: 150px minmax(230px, 1fr) !important;
+  align-items: start !important;
+  gap: 12px !important;
+}
+
+/* patient row fills the full width beside the doctor card; extra patients slide in */
+.bl-rail-wrap {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.bl-rail-wrap .bl-patient-rail { max-width: 100%; }
+
+@media (max-width: 700px) {
+  .bl-doctor-card { flex-basis: 128px; width: 128px; padding: 12px 8px; }
+  .bl-doctor-avatar { width: 48px; height: 48px; flex-basis: 48px; font-size: 20px; }
+}
+
+/* ---- Patient logo: small plus logo for every patient (hover effect = original) ---- */
+.bl-doctor-row .bl-patient-card:not(:hover):not(:focus-visible) .bl-patient-photo {
+  width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  margin: 2px auto 6px !important;    /* icon sits just below the time; name + ID move up with it */
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  /* DEFAULT = about 48px. Only the scale changes, never the box, so layout never moves */
+  transform: scale(0.86) !important;
+  transform-origin: center center !important;
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1) !important;
+  will-change: transform;
+}
+.bl-doctor-row .bl-patient-card .bl-patient-photo img {
+  width: 100% !important;
+  height: 100% !important;
+  padding: 0 !important;
+  object-fit: cover !important;
+  animation: none !important;
+}
+
+/* =====================================================================
+   PATIENT CARD REFINEMENTS  (keep this block at the END of DoctorRail.css)
+   1. No big empty gap under the patient name  -> bigger text, centred
+   2. On hover: logo gets SMALL, patient info gets BIGGER
+   3. Opened details panel: normal arrow cursor (not the grab hand)
+   ===================================================================== */
+
+/* ---- 1. Card layout: content centred, text larger, no dead space ---- */
+.bl-doctor-row .bl-patient-item .bl-patient-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;  /* logos line up on every card */
+  gap: 10px !important;
+  height: 230px !important;             /* same height as the doctor card */
+  min-height: 230px !important;
+  max-height: 230px !important;
+  box-sizing: border-box !important;
+  padding: 22px 8px 28px !important;    /* bottom room for Ongoing/Next tag */
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-photo {
+  flex: 0 0 auto !important;
+  width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  margin: 0 auto !important;
+  border-radius: 50% !important;
+  overflow: hidden !important;
+  transition: transform .3s cubic-bezier(.4, 0, .2, 1) !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-copy {
+  flex: 0 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  min-height: 0 !important;
+  text-align: center !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-name {
+  display: flex !important;           /* fixed 2-line name area: ID + time align on every card */
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  max-height: none !important;       /* old rule clipped the name at 31px */
+  overflow: visible !important;
+  -webkit-line-clamp: unset !important;
+  white-space: normal !important;
+  overflow-wrap: break-word !important;
+  text-align: center !important;
+  font-size: 16px !important;
+  line-height: 1.22 !important;
+  font-weight: 750 !important;
+  margin: 0 !important;
+  transition: font-size .25s ease !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-uhid {
+  display: block !important;
+  font-size: 13px !important;
+  line-height: 1.2 !important;
+  margin: 0 !important;
+  transition: font-size .25s ease !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-time {
+  font-size: 14px !important;           /* smaller time */
+  line-height: 1.2 !important;
+  font-weight: 700 !important;
+  margin: 2px 0 0 !important;
+  position: static !important;
+  transition: font-size .25s ease !important;
+}
+
+/* ---- 2. Hover / keyboard focus: icon grows to its full (original) size ---- */
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-photo,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-photo {
+  width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  flex: 0 0 56px !important;
+  margin: 2px auto 6px !important;    /* same as resting: no jump */
+  border-radius: 50% !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  transform: scale(1) !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-name,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-name {
+  display: flex !important;
+  height: 44px !important;
+  min-height: 44px !important;
+  font-size: 18px !important;
+  line-height: 1.2 !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-uhid,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-uhid {
+  display: block !important;
+  font-size: 14px !important;
+}
+
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-time,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-time {
+  font-size: 16px !important;
+}
+
+/* ---- 3. Details panel: normal arrow cursor, text selectable ---- */
+.bl-patient-details,
+.bl-patient-details * {
+  cursor: default !important;
+  user-select: text !important;
+  -webkit-user-select: text !important;
+}
+
+.bl-patient-details button,
+.bl-patient-details button * {
+  cursor: pointer !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+/* Ongoing / Next cards have a thicker border: compensate so text lines up with the other cards */
+.bl-doctor-row .bl-patient-item .bl-patient-card.is-ongoing,
+.bl-doctor-row .bl-patient-item .bl-patient-card.is-next {
+  padding-top: 21px !important;
+}
+
+/* =====================================================================
+   DOCTOR CARD: slightly bigger avatar, larger text, rows lined up with
+   the patient cards (name row, ID row, time row, bottom tag row)
+   ===================================================================== */
+.bl-doctor-row .bl-doctor-card {
+  padding: 23px 12px 5px;
+}
+
+.bl-doctor-row .bl-doctor-card .bl-doctor-avatar {
+  width: 72px;
+  height: 72px;
+  flex: 0 0 72px;
+  font-size: 30px;
+  margin-bottom: 0;
+}
+
+.bl-doctor-row .bl-doctor-card .bl-doctor-name {
+  margin-top: 26px;               /* name sits closer to "Consultant" */
+  max-width: 100%;
+  font-size: 18px;
+  line-height: 21px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bl-doctor-row .bl-doctor-card .bl-doctor-role {
+  margin-top: 10px;               /* small gap under the name; row still lines up with the patient ID row */
+  font-size: 13px;
+  line-height: 16px;
+}
+
+.bl-doctor-row .bl-doctor-card .bl-doctor-dept {
+  margin-top: 8px;                /* lines up with the patient time row */
+  font-size: 13px;
+  line-height: 16px;
+  font-weight: 700;
+}
+
+.bl-doctor-row .bl-doctor-card .bl-doctor-spec {
+  margin-top: auto;               /* lines up with the Ongoing / Next tag row */
+  padding: 3px 12px;
+  font-size: 10.5px;
+  line-height: 13px;
+}
+
+@media (max-width: 700px) {
+  .bl-doctor-row .bl-doctor-card .bl-doctor-avatar {
+    width: 56px;
+    height: 56px;
+    flex-basis: 56px;
+    font-size: 24px;
+  }
+  .bl-doctor-row .bl-doctor-card .bl-doctor-name { font-size: 14px; margin-top: 12px; }
+  .bl-doctor-row .bl-doctor-card .bl-doctor-role { margin-top: 8px; font-size: 12px; }
+  .bl-doctor-row .bl-doctor-card .bl-doctor-dept { margin-top: 6px; font-size: 12px; }
+}
+
+/* ---- Time sits near the TOP EDGE of the patient card (like Next/Ongoing at the bottom).
+        Only moved visually: card layout, photo and name positions stay exactly the same.
+        14px from the top keeps it clear of the red "High" badge. ---- */
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-time {
+  position: relative !important;
+  top: -11px !important;
+}
+
+/* ---- Doctor card: only avatar + name, centred in the card ---- */
+.bl-doctor-row .bl-doctor-card {
+  justify-content: center;
+  padding: 12px 12px 12px;
+}
+.bl-doctor-row .bl-doctor-card .bl-doctor-name {
+  margin-top: 14px;
+}
+
+/* ---- Patient name: first line always starts at the same height on every card.
+        One-word-line names sit on the same line as the first line of two-line names;
+        the second line simply continues below. ID position does not change. ---- */
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-name,
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-name,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-name {
+  align-items: flex-start !important;
+}
+
+/* ---- Long patient names (e.g. "Mrs. Madhumitha Hari"): slightly smaller text so the
+        name stays within two lines and never runs into the UHID below it. ---- */
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-name.is-long-name {
+  font-size: 14px !important;
+  line-height: 1.2 !important;
+}
+.bl-doctor-row .bl-patient-item .bl-patient-card:hover .bl-patient-name.is-long-name,
+.bl-doctor-row .bl-patient-item .bl-patient-card:focus-visible .bl-patient-name.is-long-name {
+  font-size: 15px !important;
+  line-height: 1.2 !important;
+}
+.bl-doctor-row .bl-patient-item .bl-patient-card .bl-patient-uhid {
+  white-space: nowrap !important;
+  margin-top: 2px !important;
+}
+
+/* =====================================================================
+   SUMMARY ICONS (All Appointments / IP Patients / OP Patients)
+   Older rules left these as a 58px x 40px rectangle with square corners
+   (flex-basis 58px vs height 40px). They are now one even, rounded,
+   frosted-glass square with the icon centred - same look as the
+   department tiles. KEEP AT THE VERY END.
+   ===================================================================== */
+.bl-selector-page .bl-selector-category-card .bl-selector-category-icon {
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 46px !important;
+  width: 46px !important;
+  height: 46px !important;
+  min-width: 46px !important;
+  padding: 0 !important;
+  box-sizing: border-box !important;
+  border-radius: 15px !important;
+  line-height: 0 !important;
+}
+.bl-selector-page .bl-selector-category-card .bl-selector-category-icon svg {
+  display: block !important;
+  width: 25px !important;
+  height: 25px !important;
+  margin: 0 !important;
+  flex: none !important;
+}
+@media (max-width: 620px) {
+  .bl-selector-page .bl-selector-category-card .bl-selector-category-icon {
+    flex-basis: 36px !important;
+    width: 36px !important;
+    height: 36px !important;
+    min-width: 36px !important;
+    border-radius: 12px !important;
+  }
+  .bl-selector-page .bl-selector-category-card .bl-selector-category-icon svg {
+    width: 20px !important;
+    height: 20px !important;
+  }
+}
+
+/* ---- Completed card: neutral / black instead of blue (Dashboard + Appointments) ---- */
+.bl-patient-card.is-completed,
+.bl-patient-card.is-completed.is-selected,
+.bl-time-group .bl-patient-card.is-completed:hover,
+.bl-time-group .bl-patient-card.is-completed:focus-visible,
+.bl-doctor-row .bl-patient-item .bl-patient-card.is-completed:hover,
+.bl-doctor-row .bl-patient-item .bl-patient-card.is-completed:focus-visible {
+  border-color: #e1e7ef !important;
+  outline: none;
+}
+
+.bl-patient-card.is-completed:hover,
+.bl-patient-card.is-completed:focus-visible {
+  border-color: #d3dae4 !important;
+  box-shadow: 5px 5px 12px rgba(170, 181, 197, 0.15), -5px -5px 12px rgba(255, 255, 255, 0.95) !important;
+}
+
+.bl-patient-card.is-completed .bl-patient-condition,
+.bl-patient-card.is-completed .bl-patient-meta,
+.bl-patient-card.is-completed .bl-patient-name,
+.bl-patient-card.is-completed .bl-patient-time {
+  color: #1c2a3e !important;
+}
+
+.bl-patient-card.is-completed .bl-completed-label,
+.bl-time-group .bl-patient-card.is-completed .bl-completed-label {
+  color: #1c2a3e !important;
+  background: #e8ecf2 !important;
+}
