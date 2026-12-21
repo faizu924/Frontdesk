@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 .ipd-page,
 .ipd-page * {
   box-sizing: border-box;
@@ -1380,5 +1381,382 @@
   .ipd-field-row-two,
   .ipd-type-pills {
     grid-template-columns: 1fr;
+=======
+/* ==========================================================================
+   IPD page – built on the Dashboard theme (.bl-dashboard, .bl-toolbar,
+   .bl-filter, .bl-custom-dropdown, .bl-department-*, .bl-patient-details).
+   Only IPD-specific pieces are styled here.
+   ========================================================================== */
+
+.ipd-page {
+  --ipd-available: #22a879;
+  --ipd-available-soft: #ddf8ed;
+  --ipd-occupied: #dc7185;
+  --ipd-occupied-soft: #ffe7ec;
+}
+
+/* ---- Heading row -------------------------------------------------------- */
+.ipd-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 8px;
+}
+
+.ipd-head h2 {
+  margin: 0;
+  color: #24364d;
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.ipd-head .bl-live-clock {
+  margin: 0;
+}
+
+.ipd-head .bl-live-clock span strong {
+  color: #263449;
+  font-size: 11px;
+}
+
+/* ---- Toolbar: Ward + Date + summary ------------------------------------- */
+.ipd-page .bl-toolbar.ipd-toolbar {
+  grid-template-columns: minmax(170px, 0.8fr) minmax(300px, 1.3fr) auto;
+  align-items: end;
+}
+
+.ipd-date-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ipd-date-input {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.ipd-date-input input {
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.ipd-date-step,
+.ipd-today {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  height: 43px;
+  border: 1px solid #e0e7ef;
+  border-radius: 12px;
+  background: linear-gradient(145deg, #fff, #f1f5f9);
+  box-shadow: 4px 4px 9px rgba(170, 181, 197, 0.16), -3px -3px 8px rgba(255, 255, 255, 0.95);
+  color: #5b6f89;
+  transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.ipd-date-step {
+  width: 36px;
+  padding: 0;
+}
+
+.ipd-today {
+  padding: 0 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ipd-date-step:hover,
+.ipd-today:hover:not(:disabled) {
+  border-color: #b9d4ee;
+  color: #269bcf;
+  transform: translateY(-1px);
+}
+
+.ipd-date-step:focus-visible,
+.ipd-today:focus-visible {
+  outline: 2px solid #8fc2ea;
+  outline-offset: 2px;
+}
+
+.ipd-today:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+/* ---- Summary chips ------------------------------------------------------ */
+.ipd-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  height: 43px;
+}
+
+.ipd-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 13px;
+  border: 1px solid #e1e7ef;
+  border-radius: 99px;
+  background: linear-gradient(145deg, #fff, #f3f6fa);
+  box-shadow: 3px 3px 8px rgba(170, 181, 197, 0.14), -3px -3px 8px rgba(255, 255, 255, 0.95);
+  color: #5b6f89;
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.ipd-chip svg {
+  color: #7d8da2;
+}
+
+.ipd-chip strong {
+  color: #263449;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.ipd-chip.is-occupied {
+  background: var(--ipd-occupied-soft);
+  border-color: #f6cdd5;
+  color: var(--ipd-occupied);
+}
+
+.ipd-chip.is-occupied strong {
+  color: var(--ipd-occupied);
+}
+
+.ipd-chip.is-available {
+  background: var(--ipd-available-soft);
+  border-color: #bfeedd;
+  color: var(--ipd-available);
+}
+
+.ipd-chip.is-available strong {
+  color: var(--ipd-available);
+}
+
+/* ---- Layout: wards + right side panel ----------------------------------- */
+.ipd-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+  padding: 6px 18px 8px;
+  border: 1px solid #e1e7ef;
+  border-radius: 16px;
+  background: linear-gradient(145deg, #fdfefe, #f3f6fa);
+  box-shadow: 6px 7px 17px rgba(158, 173, 193, 0.12), -5px -5px 13px rgba(255, 255, 255, 0.9);
+}
+
+.ipd-layout.has-panel {
+  grid-template-columns: minmax(0, 1fr) 300px;
+}
+
+.ipd-wards {
+  min-width: 0;
+}
+
+.ipd-side {
+  position: sticky;
+  top: 16px;
+  min-width: 0;
+  padding-top: 18px;
+}
+
+/* ---- Bed cards ---------------------------------------------------------- */
+.ipd-bed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 14px;
+}
+
+.ipd-bed {
+  --bed-color: var(--ipd-available);
+  --bed-soft: var(--ipd-available-soft);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 10px;
+  width: 100%;
+  height: 118px;
+  min-width: 0;
+  padding: 12px;
+  border: 1px solid #e1e7ef;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #fff 0%, #f7f9fc 100%);
+  box-shadow: 5px 5px 12px rgba(170, 181, 197, 0.15), -5px -5px 12px rgba(255, 255, 255, 0.95),
+    inset 1px 1px 3px rgba(255, 255, 255, 0.9);
+  color: #1c2a3e;
+  font: inherit;
+  text-align: left;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.ipd-bed::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 0;
+  height: 3px;
+  border-radius: 0 0 4px 4px;
+  background: var(--bed-color);
+  opacity: 0.85;
+}
+
+.ipd-bed.is-available {
+  cursor: default;
+}
+
+.ipd-bed.is-occupied {
+  --bed-color: var(--ipd-occupied);
+  --bed-soft: var(--ipd-occupied-soft);
+  cursor: pointer;
+}
+
+.ipd-bed.is-occupied:hover,
+.ipd-bed.is-occupied:focus-visible {
+  transform: translateY(-3px);
+  border-color: #f0b9c4;
+  box-shadow: 7px 9px 16px rgba(170, 181, 197, 0.22), -5px -5px 12px rgba(255, 255, 255, 0.95);
+  outline: none;
+}
+
+.ipd-bed.is-occupied.is-selected {
+  border-color: var(--ipd-occupied);
+  box-shadow: 0 0 0 2px rgba(220, 113, 133, 0.22), 7px 9px 16px rgba(170, 181, 197, 0.2);
+}
+
+.ipd-bed-top {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.ipd-bed-icon {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bed-soft);
+  color: var(--bed-color);
+}
+
+.ipd-bed-id {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ipd-bed-id strong {
+  color: #24364d;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.ipd-bed-status {
+  align-self: flex-start;
+  padding: 2px 8px;
+  border-radius: 99px;
+  background: var(--bed-soft);
+  color: var(--bed-color);
+  font-size: 9px;
+  font-style: normal;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+.ipd-bed-patient {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.ipd-bed-patient b {
+  overflow: hidden;
+  color: #172235;
+  font-size: 12px;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ipd-bed-patient small {
+  overflow: hidden;
+  color: #7d8da2;
+  font-size: 10px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ipd-bed-patient.is-empty small {
+  color: #9aa7b8;
+  font-weight: 500;
+}
+
+/* ---- Responsive --------------------------------------------------------- */
+@media (max-width: 1250px) {
+  .ipd-page .bl-toolbar.ipd-toolbar {
+    grid-template-columns: minmax(170px, 0.8fr) minmax(300px, 1.3fr);
+  }
+
+  .ipd-summary {
+    grid-column: 1 / -1;
+    height: auto;
+  }
+}
+
+@media (max-width: 850px) {
+  .ipd-layout.has-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ipd-side {
+    position: static;
+    padding-top: 0;
+    padding-bottom: 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  .ipd-page .bl-toolbar.ipd-toolbar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .ipd-layout {
+    padding: 4px 12px 8px;
+  }
+
+  .ipd-bed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .ipd-bed {
+    padding: 10px;
+  }
+
+  .ipd-bed-icon {
+    width: 32px;
+    height: 32px;
+>>>>>>> origin/main
   }
 }

@@ -16,10 +16,15 @@ const makeBeds = (prefix, count) =>
   }));
 
 export const WARDS = [
+<<<<<<< HEAD
   { id: "general-ward", name: "General Ward", floor: "1 Floor", beds: makeBeds("GW", 8) },
   { id: "icu", name: "ICU", floor: "2 Floor", beds: makeBeds("ICU", 4) },
   { id: "surgical-ward", name: "Surgical Ward", floor: "3 Floor", beds: makeBeds("SW", 6) },
   { id: "maternity-ward", name: "Maternity Ward", floor: "4 Floor", beds: makeBeds("MW", 4) },
+=======
+  { id: "general-ward", name: "General Ward", beds: makeBeds("GW", 8) },
+  { id: "icu", name: "ICU", beds: makeBeds("ICU", 4) },
+>>>>>>> origin/main
 ];
 
 /* ---- Admission records ----------------------------------------------------
@@ -33,8 +38,12 @@ export const WARDS = [
    and discharged today shows as occupied yesterday and available today).
 
    Offsets are used so the sample stays meaningful whatever day the app opens.
+<<<<<<< HEAD
    `patientId` values are ids of existing Dashboard patient records (IP Patient
    group and Appointments group). */
+=======
+   `patientId` values are the ids of the Dashboard's existing IP Patient group. */
+>>>>>>> origin/main
 const ADMISSION_SEED = [
   { patientId: 20001, wardId: "general-ward", bedId: "GW-02", admitOffset: -3, dischargeOffset: null },
   { patientId: 20002, wardId: "icu", bedId: "ICU-01", admitOffset: -2, dischargeOffset: null },
@@ -42,6 +51,7 @@ const ADMISSION_SEED = [
   { patientId: 20004, wardId: "general-ward", bedId: "GW-05", admitOffset: -1, dischargeOffset: 0 },
   { patientId: 20005, wardId: "general-ward", bedId: "GW-05", admitOffset: 0, dischargeOffset: null },
   { patientId: 20006, wardId: "icu", bedId: "ICU-03", admitOffset: 2, dischargeOffset: 5 },
+<<<<<<< HEAD
 
   /* Admissions of existing patients from other departments. These ids are the
      Dashboard's Appointments records (Trauma, Cardiology, General Medicine, ENT,
@@ -66,6 +76,8 @@ const ADMISSION_SEED = [
    bed in maintenance until the record is edited. Same offset idea as above. */
 const MAINTENANCE_SEED = [
   { bedId: "ICU-02", fromOffset: -1, toOffset: 2 },
+=======
+>>>>>>> origin/main
 ];
 
 /* ---- Date helpers (all dates are local "YYYY-MM-DD" strings) -------------- */
@@ -102,6 +114,7 @@ export const buildAdmissions = (baseDate = new Date()) => {
   }));
 };
 
+<<<<<<< HEAD
 /* ---- Maintenance windows with real dates --------------------------------- */
 export const buildMaintenance = (baseDate = new Date()) => {
   const today = toIsoDate(baseDate);
@@ -121,6 +134,8 @@ export const isBedUnderMaintenance = (maintenance, bedId, isoDate) =>
       (window.to === null || isoDate <= window.to)
   );
 
+=======
+>>>>>>> origin/main
 /* ---- Bed availability for a selected date ---------------------------------
    Returns the admission that holds the bed on `isoDate`, or null if the bed is
    available that day. ISO strings compare correctly as plain text. */

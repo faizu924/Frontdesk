@@ -1,5 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+<<<<<<< HEAD
 import AdmissionForm from "../components/AdmissionForm";
+=======
+>>>>>>> origin/main
 import {
   Search,
   ChevronDown,
@@ -18,14 +21,21 @@ import {
   ChevronLeft,
   ChevronRight,
   ArrowLeft,
+<<<<<<< HEAD
   LayoutDashboard,
+=======
+>>>>>>> origin/main
   Hospital,
   Activity,
   Cross,
   HeartPulse,
+<<<<<<< HEAD
   Smile,
   HandHeart,
   MonitorCheck,
+=======
+  HandHeart,
+>>>>>>> origin/main
   Ear,
   Pill,
   Baby,
@@ -38,6 +48,7 @@ import {
   MapPin,
   AlertTriangle,
   ClipboardList,
+<<<<<<< HEAD
   HeartHandshake,
   ShieldPlus,
   Droplets,
@@ -59,6 +70,10 @@ import {
   Headset,
 } from "lucide-react";
 import bloomLifeLogo from "/src/assets/logo.webp";
+=======
+} from "lucide-react";
+import bloomLifeLogo from "../assets/logo.webp";
+>>>>>>> origin/main
 import "./Dashboard.css";
 import "./selector-glass.css";
 
@@ -277,6 +292,7 @@ const familyNames = [
   "Manoj", "Bala", "Senthil", "Ashok", "Hari", "Naveen",
 ];
 
+<<<<<<< HEAD
 const conditions = [
   "Prenatal Checkup", "Blood Sugar Checkup", "Fever Checkup", "Pregnancy Checkup",
   "Medical Checkup", "General Consultation", "Heart Checkup", "Regular Health Checkup",
@@ -324,11 +340,36 @@ const patientVisitsByDepartment = {
   "Reproductive Medicine": ["Fertility Consultation", "Reproductive Follow-up"],
   "Integrated Sexual Health": ["Sexual Health Consultation", "Wellness Screening"],
   "General Medicine & Surgeries": [
+=======
+// The 12 departments supplied in the Patient Visits reference.
+const departments = [
+  "Accident and Trauma",
+  "Cardiology",
+  "Dental",
+  "Dermatology",
+  "Diabetology",
+  "ENT and Surgeries",
+  "General Medicine and Specialties",
+  "Obstetrics and Gynecology",
+  "Original Surgical Specialty",
+  "Original Treating Department",
+  "Paediatric and Surgeries",
+  "Radiology / Diagnostic Imaging",
+];
+
+
+// Patient visits exactly as listed in the supplied department reference.
+const patientVisitsByDepartment = {
+  "Obstetrics and Gynecology": ["Prenatal Checkup", "Pregnancy Checkup"],
+  "Diabetology": ["Blood Sugar Checkup"],
+  "General Medicine and Specialties": [
+>>>>>>> origin/main
     "Fever Checkup",
     "Medical Checkup",
     "General Consultation",
     "Regular Health Checkup",
   ],
+<<<<<<< HEAD
   "Anaesthesiology": ["Pre-Anesthesia Evaluation", "Pain Management Review"],
   "Urology & Surgeries": ["Urology Consultation", "Surgery Review"],
   "Nephrology": ["Kidney Function Checkup", "Renal Consultation"],
@@ -425,10 +466,41 @@ const specializationByDepartment = {
   "AYUSH Wellness": "AYUSH Practitioner",
   "HRM": "HR Coordinator",
   "CRM": "Patient Relations Lead",
+=======
+  "Cardiology": ["Heart Checkup"],
+  "Dental": ["Dental Consultation"],
+  "Accident and Trauma": ["Emergency Checkup"],
+  "Paediatric and Surgeries": ["Vaccination"],
+  "Radiology / Diagnostic Imaging": ["Body Scan"],
+  "Original Treating Department": ["Follow-up Consultation"],
+  "ENT and Surgeries": ["ENT Consultation"],
+  "Dermatology": ["Skin Checkup"],
+  "Original Surgical Specialty": ["Surgery Review"],
+};
+
+// The Department filter contains only these same 12 departments.
+const departmentFilterOptions = [...departments];
+
+// Demo doctor mapping by department
+const doctorsByDepartment = {
+  "Obstetrics and Gynecology": ["Dr. Meenakshi", "Dr. Vasanth"],
+  "Diabetology": ["Dr. John", "Dr. Divya"],
+  "General Medicine and Specialties": ["Dr. Anand", "Dr. Kavya"],
+  "Cardiology": ["Dr. Kumar", "Dr. Ravi"],
+  "Dental": ["Dr. Priya", "Dr. Swetha"],
+  "Accident and Trauma": ["Dr. Aravind", "Dr. Sanjay"],
+  "Paediatric and Surgeries": ["Dr. Priyanka", "Dr. Senthil"],
+  "Radiology / Diagnostic Imaging": ["Dr. Nirmala", "Dr. Shalini"],
+  "Original Treating Department": ["Dr. Meera", "Dr. Kavitha"],
+  "ENT and Surgeries": ["Dr. Karthik", "Dr. Lakshmi"],
+  "Dermatology": ["Dr. Swetha", "Dr. Anitha"],
+  "Original Surgical Specialty": ["Dr. Lakshmi", "Dr. Revathi"],
+>>>>>>> origin/main
 };
 
 const doctors = [...new Set(Object.values(doctorsByDepartment).flat())];
 
+<<<<<<< HEAD
 const departmentVisuals = [
   { name: "Gynaecology", subtitle: "OBG", Icon: PregnantWomanDepartmentIcon },
   { name: "Reproductive Medicine", subtitle: "OBG", Icon: HeartHandshake },
@@ -460,12 +532,30 @@ const departmentVisuals = [
   { name: "AYUSH Wellness", Icon: Leaf },
   { name: "HRM", subtitle: "Human Resource Management", Icon: Users },
   { name: "CRM", subtitle: "Customer Relationship Management", Icon: Headset },
+=======
+const publicAsset = (path) => `${import.meta.env.BASE_URL}${path}`;
+
+const departmentVisuals = [
+  { name: "Accident and Trauma", image: publicAsset("images/departments/accident-trauma.webp"), Icon: Cross },
+  { name: "Cardiology", image: publicAsset("images/departments/cardiology.webp"), Icon: HeartPulse },
+  { name: "Dental", image: publicAsset("images/departments/dental.webp"), Icon: ToothDepartmentIcon },
+  { name: "Dermatology", image: publicAsset("images/departments/dermatology.webp"), Icon: HandHeart },
+  { name: "Diabetology", image: publicAsset("images/departments/diabetology.webp"), Icon: GlucoseMeterDepartmentIcon },
+  { name: "ENT and Surgeries", image: publicAsset("images/departments/ent-surgeries.webp"), Icon: Ear },
+  { name: "General Medicine and Specialties", image: publicAsset("images/departments/general-medicine.webp"), Icon: Pill },
+  { name: "Obstetrics and Gynecology", image: publicAsset("images/departments/obstetrics-gynecology.webp"), Icon: PregnantWomanDepartmentIcon },
+  { name: "Original Surgical Specialty", image: publicAsset("images/departments/surgical-specialty.webp"), Icon: Syringe },
+  { name: "Original Treating Department", image: publicAsset("images/departments/general-Traeat.webp"), Icon: BriefcaseMedical },
+  { name: "Paediatric and Surgeries", image: publicAsset("images/departments/paediatric-surgeries.webp"), Icon: Baby },
+  { name: "Radiology / Diagnostic Imaging", image: publicAsset("images/departments/radiology-diagnostic.webp"), Icon: Activity },
+>>>>>>> origin/main
 ];
 
 // Patient card images are kept separate from the front-page department images.
 // Add one WEBP file per department in public/images/patient-avatars/.
 // The filename must match the department name, e.g. Cardiology.webp.
 const patientAvatarFileNameByDepartment = {
+<<<<<<< HEAD
   "Gynaecology": "Obstetrics and Gynecology.webp",
   "Reproductive Medicine": "Obstetrics and Gynecology.webp",
   "Integrated Sexual Health": "Obstetrics and Gynecology.webp",
@@ -476,12 +566,30 @@ const patientAvatarFileNameByDepartment = {
   "Paediatrics & Surgeries": "Paediatric and Surgeries.webp",
   "ENT & Surgeries": "ENT and Surgeries.webp",
   Dental: "Dental.webp",
+=======
+  "Accident and Trauma": "Accident and Trauma.webp",
+  Cardiology: "Cardiology.webp",
+  Dental: "Dental.webp",
+  Dermatology: "Dermatology.webp",
+  Diabetology: "Diabetology.webp",
+  "ENT and Surgeries": "ENT and Surgeries.webp",
+  "General Medicine and Specialties": "General Medicine and Specialties.webp",
+  "Obstetrics and Gynecology": "Obstetrics and Gynecology.webp",
+  "Original Surgical Specialty": "Original Surgical Specialty.webp",
+  "Original Treating Department": "Original Treating Department.webp",
+  "Paediatric and Surgeries": "Paediatric and Surgeries.webp",
+  "Radiology / Diagnostic Imaging": "Radiology - Diagnostic Imaging.webp",
+>>>>>>> origin/main
 };
 
 const patientAvatarByDepartment = Object.fromEntries(
   Object.entries(patientAvatarFileNameByDepartment).map(([department, fileName]) => [
     department,
+<<<<<<< HEAD
     `/images/patient-avatars/${encodeURIComponent(fileName).replace(/%20/g, " ")}`,
+=======
+    publicAsset(`images/patient-avatars/${encodeURIComponent(fileName)}`),
+>>>>>>> origin/main
   ])
 );
 
@@ -512,6 +620,7 @@ function clearDashboardView() {
   }
 }
 
+<<<<<<< HEAD
 // Category-specific icons shown on patient cards (one unique icon per department).
 const patientCardIconByDepartment = {
   "Gynaecology": "obstetrics-gynecology.svg",
@@ -544,6 +653,8 @@ const times = [
   "04:00 PM", "04:15 PM", "04:30 PM", "04:45 PM",
 ];
 
+=======
+>>>>>>> origin/main
 // Variable-length time windows: peak slots are shorter, quieter periods are longer.
 export const timeSlotDefinitions = [
   { id: "09-10", start: 9 * 60, end: 10 * 60, label: "Time: 09:00 AM – 10:00 AM" },
@@ -614,6 +725,7 @@ const createPatients = (category, categoryIndex) => {
       });
     });
   } else {
+<<<<<<< HEAD
     let selectedDoctorPairs = [];
     let patientsPerDoctor = 3;
 
@@ -621,6 +733,14 @@ const createPatients = (category, categoryIndex) => {
     else if (category.key === "ip") selectedDoctorPairs = allDoctorPairs.slice(4, 6);
     else if (category.key === "referral") selectedDoctorPairs = allDoctorPairs.slice(6, 11);
     else selectedDoctorPairs = allDoctorPairs.slice(11, 16);
+=======
+    const selectedDoctorPairs =
+      category.key === "opd" ? allDoctorPairs.slice(0, 4) :
+      category.key === "ip" ? allDoctorPairs.slice(4, 6) :
+      category.key === "referral" ? allDoctorPairs.slice(6, 11) :
+      allDoctorPairs.slice(11, 16);
+    const patientsPerDoctor = 3;
+>>>>>>> origin/main
 
     let recordIndex = 0;
     records = selectedDoctorPairs.flatMap(({ department, doctor }, doctorIndex) =>
@@ -636,7 +756,11 @@ const createPatients = (category, categoryIndex) => {
     );
   }
 
+<<<<<<< HEAD
   return records.map(({ department, doctor, patientIndex, index, appointmentMinutes, slotId }) => {
+=======
+  return records.map(({ department, doctor, index, appointmentMinutes, slotId }) => {
+>>>>>>> origin/main
     const id = categoryIndex * 10000 + index + 1;
     const nameIndex = (index + categoryIndex * 9) % patientNames.length;
     const name = patientNames[nameIndex];
@@ -770,6 +894,7 @@ function CustomDropdown({ id, label, value, placeholder, options, onChange }) {
   );
 }
 
+<<<<<<< HEAD
 const getHourFromTime = (time) => {
   const match = String(time || "").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   if (!match) return 0;
@@ -788,6 +913,8 @@ const formatHour = (hour) => {
   return `${String(displayHour).padStart(2, "0")}:00 ${period}`;
 };
 
+=======
+>>>>>>> origin/main
 export function getMinutesFromTime(time) {
   const match = String(time || "").match(/^(\d{1,2}):(\d{2})\s*(AM|PM)$/i);
   if (!match) return -1;
@@ -1137,7 +1264,11 @@ export const AppointmentCard = React.memo(function AppointmentCard({
           </span>
         ) : (
           <img
+<<<<<<< HEAD
             src={getPatientCardIcon(patient.department)}
+=======
+            src={patient.image}
+>>>>>>> origin/main
             alt={`${patient.department} patient card`}
             loading="lazy"
             onError={(event) => {
@@ -1173,6 +1304,7 @@ function AnimatedCount({ value, duration = 1300 }) {
 
   useEffect(() => {
     const target = Math.max(0, Number(value) || 0);
+<<<<<<< HEAD
     setDisplayValue(0);
 
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
@@ -1181,6 +1313,16 @@ function AnimatedCount({ value, duration = 1300 }) {
     }
 
     let frameId;
+=======
+    let resetFrameId;
+    let frameId;
+
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+      frameId = window.requestAnimationFrame(() => setDisplayValue(target));
+      return () => window.cancelAnimationFrame(frameId);
+    }
+
+>>>>>>> origin/main
     let startTime = null;
     const animate = (timestamp) => {
       if (startTime === null) startTime = timestamp;
@@ -1190,8 +1332,17 @@ function AnimatedCount({ value, duration = 1300 }) {
       if (progress < 1) frameId = window.requestAnimationFrame(animate);
     };
 
+<<<<<<< HEAD
     frameId = window.requestAnimationFrame(animate);
     return () => {
+=======
+    resetFrameId = window.requestAnimationFrame(() => {
+      setDisplayValue(0);
+      frameId = window.requestAnimationFrame(animate);
+    });
+    return () => {
+      window.cancelAnimationFrame(resetFrameId);
+>>>>>>> origin/main
       if (frameId) window.cancelAnimationFrame(frameId);
     };
   }, [value, duration]);
@@ -1206,7 +1357,12 @@ function Dashboard({ onRegistration, onCreateBill }) {
   const [uhid, setUhid] = useState("");
   const [categoryFilter, setCategoryFilter] = useState(() => readSavedDashboardView()?.categoryFilter || "");
   const [doctorFilter, setDoctorFilter] = useState("");
+<<<<<<< HEAD
   const [now, setNow] = useState(() => new Date());
+=======
+  const [nowMs, setNowMs] = useState(() => Date.now());
+  const now = new Date(nowMs);
+>>>>>>> origin/main
   // If the person comes back (e.g. from Patient Management), reopen the view they left.
   const [entryScreen, setEntryScreen] = useState(() => (readSavedDashboardView() ? "dashboard" : "loading"));
   // Shared with the Appointments page (see "Shared appointment state" above).
@@ -1283,9 +1439,13 @@ function Dashboard({ onRegistration, onCreateBill }) {
 
   // Live date and time
   useEffect(() => {
+<<<<<<< HEAD
     const timer = window.setInterval(() => {
       setNow(new Date());
     }, 1000);
+=======
+    const timer = window.setInterval(() => setNowMs(Date.now()), 1000);
+>>>>>>> origin/main
 
     return () => window.clearInterval(timer);
   }, []);
@@ -1366,6 +1526,10 @@ function Dashboard({ onRegistration, onCreateBill }) {
 
   // Automatically select the slot containing the live clock.
   const liveTimeIndex = useMemo(() => {
+<<<<<<< HEAD
+=======
+    const now = new Date(nowMs);
+>>>>>>> origin/main
     const currentMinutes = now.getHours() * 60 + now.getMinutes();
     const exactIndex = groupedPatients.findIndex(
       (slot) => currentMinutes >= slot.start && currentMinutes < slot.end
@@ -1373,7 +1537,11 @@ function Dashboard({ onRegistration, onCreateBill }) {
     if (exactIndex >= 0) return exactIndex;
     if (currentMinutes < timeSlotDefinitions[0].start) return 0;
     return groupedPatients.length - 1;
+<<<<<<< HEAD
   }, [groupedPatients, now]);
+=======
+  }, [groupedPatients, nowMs]);
+>>>>>>> origin/main
 
   const displayedTimeIndex = Math.min(
     activeTimeIndex === null ? liveTimeIndex : activeTimeIndex,
@@ -1423,8 +1591,11 @@ function Dashboard({ onRegistration, onCreateBill }) {
   );
 
   // Re-evaluated every second together with the live clock (`now`).
+<<<<<<< HEAD
   const nowMs = now.getTime();
 
+=======
+>>>>>>> origin/main
   const getLiveAppointmentStatus = (patientId) =>
     getLiveStatusFromWindow(appointmentWindows.get(patientId), nowMs);
 
@@ -1741,10 +1912,14 @@ function Dashboard({ onRegistration, onCreateBill }) {
               <button type="button" className="bl-department-choice-card" key={department.name}
                 onClick={() => openDashboardForDepartment(department.name)}>
                 <span className="bl-department-choice-icon"><DepartmentIcon size={48} strokeWidth={1.75} /></span>
+<<<<<<< HEAD
                 <span className="bl-department-choice-text">
                   <strong>{department.name}</strong>
                   {department.subtitle && <span className="bl-department-choice-sub">{department.subtitle}</span>}
                 </span>
+=======
+                <strong>{department.name}</strong>
+>>>>>>> origin/main
               </button>
             );
           })}
@@ -1754,10 +1929,13 @@ function Dashboard({ onRegistration, onCreateBill }) {
     );
   }
 
+<<<<<<< HEAD
   if (entryScreen === "admission") {
     return <AdmissionForm onBack={() => setEntryScreen("dashboard")} />;
   }
 
+=======
+>>>>>>> origin/main
   if (entryScreen === "registration") {
     const doctorsForForm = doctorsByDepartment[registrationForm.department] || [];
     const field = (name, value, label, type = "text", required = false, extra = {}) => (
@@ -2085,6 +2263,7 @@ function Dashboard({ onRegistration, onCreateBill }) {
           <ArrowLeft size={15} /> All Departments
         </button>
         {categoryFilter && <span className="bl-current-department-label">{categoryFilter}</span>}
+<<<<<<< HEAD
         <button
           type="button"
           className="bl-action bl-admission-form"
@@ -2093,6 +2272,8 @@ function Dashboard({ onRegistration, onCreateBill }) {
           <ClipboardList size={15} />
           <span>Admission Form</span>
         </button>
+=======
+>>>>>>> origin/main
       </div>
 
       {/* Live date and time */}

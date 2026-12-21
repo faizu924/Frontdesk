@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 import React, { useState } from "react";
+=======
+import { useState } from "react";
+>>>>>>> origin/main
 import { Search, ChevronDown, UserPlus, ReceiptText } from "lucide-react";
 import "./PatientToolbar.css";
 

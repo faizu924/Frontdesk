@@ -1,5 +1,8 @@
 
+<<<<<<< HEAD
 import React from "react";
+=======
+>>>>>>> origin/main
 import Navbar from "./components/Navbar";
 import AppRoutes from "./AppRoutes";
 

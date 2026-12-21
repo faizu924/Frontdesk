@@ -18,4 +18,13 @@ export default defineConfig([
       parserOptions: { ecmaFeatures: { jsx: true } },
     },
   },
+<<<<<<< HEAD
+=======
+  {
+    files: ['src/pages/Dashboard.jsx'],
+    rules: {
+      'react-refresh/only-export-components': 'off',
+    },
+  },
+>>>>>>> origin/main
 ])

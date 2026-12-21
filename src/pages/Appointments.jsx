@@ -1,5 +1,9 @@
 import { X } from "lucide-react";
+<<<<<<< HEAD
 import React, {
+=======
+import {
+>>>>>>> origin/main
   useCallback,
   useEffect,
   useMemo,
@@ -105,6 +109,7 @@ const toKey = (y, m, d) => {
 };
 
 /* ------------------------------------------------------------------ */
+<<<<<<< HEAD
 /*  AVATAR  (professional illustrated portrait, real photo optional)   */
 /* ------------------------------------------------------------------ */
 
@@ -236,6 +241,8 @@ function Avatar({ name, src, gender }) {
 }
 
 /* ------------------------------------------------------------------ */
+=======
+>>>>>>> origin/main
 /*  SEARCH PANEL                                                       */
 /* ------------------------------------------------------------------ */
 
