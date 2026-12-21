@@ -1,20 +1,10 @@
-<<<<<<< HEAD
-import React, { useEffect, useState } from "react";
+﻿import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
-=======
-import { useEffect, useState } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import bloomLifeLogo from "../assets/logo.webp";
->>>>>>> origin/main
 
 import {
   LayoutDashboard,
   UserRound,
   CalendarDays,
-<<<<<<< HEAD
-=======
-  CalendarCheck,
->>>>>>> origin/main
   UserRoundCheck,
   BedDouble,
   FileText,
@@ -33,10 +23,6 @@ const navItems = [
   { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
   { name: "Patient Management", path: "/patient-management", icon: UserRound },
   { name: "Appointments", path: "/appointments", icon: CalendarDays },
-<<<<<<< HEAD
-=======
-  { name: "Follow-ups", path: "/follow-ups", icon: CalendarCheck },
->>>>>>> origin/main
   { name: "OPD", path: "/opd", icon: UserRoundCheck },
   { name: "IPD", path: "/ipd", icon: BedDouble },
   { name: "Billings", path: "/billings", icon: FileText },
@@ -81,11 +67,7 @@ export default function Navbar() {
       {/* LOGO */}
       <div className="bl-brand">
         <img
-<<<<<<< HEAD
           src="/src/assets/logo.webp"
-=======
-          src={bloomLifeLogo}
->>>>>>> origin/main
           alt="BloomLife Hospital"
           className="bl-logo"
         />

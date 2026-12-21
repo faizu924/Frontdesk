@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-import { useMemo, useRef, useState } from "react";
+﻿import { useMemo, useRef, useState } from "react";
 import {
   Calendar,
   CalendarDays,
@@ -899,21 +898,5 @@ export default function OPD() {
         </div>
       )}
     </main>
-=======
-import { FileText } from "lucide-react";
-import "./InnerPage.css";
-
-export default function OPD() {
-  return (
-    <section className="inner-page">
-      <div className="inner-page-icon"><FileText size={22} /></div>
-      <div>
-        <p className="eyebrow">BLOOM LIFE HOSPITAL / FRONT DESK</p>
-        <h1>OPD</h1>
-        <p>Manage outpatient visits, consultations and queue status.</p>
-        <div className="coming-soon">This section is ready for the next development phase.</div>
-      </div>
-    </section>
->>>>>>> origin/main
   );
 }

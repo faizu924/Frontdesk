@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-import React, { useEffect, useMemo, useRef, useState } from "react";
-=======
-import { useEffect, useMemo, useRef, useState } from "react";
->>>>>>> origin/main
+﻿import React, { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowLeft, Receipt, ChevronDown, FileDown, Mail, MessageCircle, Share2 } from "lucide-react";
 import bloomLifeLogo from "../assets/logo.webp";
 import "./PatientMedicalHistory.css";
@@ -537,28 +533,12 @@ const getBillNumber = (patient, index) => {
 
 export default function PatientMedicalHistory({ patient, reportIndex = 0, onBack }) {
   const visits = useMemo(() => getPatientCheckups(patient), [patient]);
-<<<<<<< HEAD
   const [selectedKey, setSelectedKey] = useState("general");
   const [billIndex, setBillIndex] = useState(Number.isInteger(reportIndex) ? reportIndex : null);
-=======
-  const initialReportIndex = Number.isInteger(reportIndex) && reportIndex >= 0
-    ? reportIndex
-    : null;
-  const initialReport = initialReportIndex === null
-    ? null
-    : patient?.reports?.[initialReportIndex];
-  const [selectedKey, setSelectedKey] = useState(() =>
-    initialReport ? detectKind(initialReport) : "general"
-  );
-  const [billIndex, setBillIndex] = useState(() =>
-    initialReport ? initialReportIndex : null
-  );
->>>>>>> origin/main
   const billRef = useRef(null);
   const listRef = useRef(null);
 
   useEffect(() => {
-<<<<<<< HEAD
     const reports = Array.isArray(patient?.reports) ? patient.reports : [];
     const selectedReport = reports[reportIndex];
     const kind = selectedReport ? detectKind(selectedReport) : null;
@@ -566,10 +546,6 @@ export default function PatientMedicalHistory({ patient, reportIndex = 0, onBack
     setBillIndex(selectedReport ? reportIndex : null);
     if (listRef.current) listRef.current.scrollTop = 0;
   }, [patient?.id, patient?.uhid, reportIndex]);
-=======
-    if (listRef.current) listRef.current.scrollTop = 0;
-  }, []);
->>>>>>> origin/main
 
   // Clicking a visit shows the bill report of that visit and scrolls down to it.
   const openVisitBill = (visit) => {

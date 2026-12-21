@@ -1,5 +1,4 @@
-<<<<<<< HEAD
-import React, { useMemo, useRef, useState } from "react";
+﻿import React, { useMemo, useRef, useState } from "react";
 import {
   Search, CalendarDays, ChevronDown, Eye, FileText, UserRound,
   Phone, Mail, MapPin, Clock3, Activity, X, ArrowLeft
@@ -13,24 +12,6 @@ const COMMON_REPORT_IMAGES = {
   blood: "src/assets/reports/blood-checkup.webp",
   pregnancy: "src/assets/reports/pregnancy-checkup.webp",
   knee: "src/assets/reports/knee-xray.webp"
-=======
-import { useMemo, useRef, useState } from "react";
-import {
-  Search, CalendarDays, ChevronDown, Eye, FileText, UserRound, X
-} from "lucide-react";
-import "./PatientManagement.css";
-import PatientMedicalHistory from "../components/PatientMedicalHistory";
-import generalCheckupImage from "../assets/reports/general-checkup.webp";
-import bloodCheckupImage from "../assets/reports/blood-checkup.webp";
-import pregnancyCheckupImage from "../assets/reports/pregnancy-checkup.webp";
-import kneeXrayImage from "../assets/reports/knee-xray.webp";
-
-const COMMON_REPORT_IMAGES = {
-  general: generalCheckupImage,
-  blood: bloodCheckupImage,
-  pregnancy: pregnancyCheckupImage,
-  knee: kneeXrayImage
->>>>>>> origin/main
 };
 
 const patientsData = [
@@ -209,15 +190,12 @@ const tabs = [
 ];
 
 export default function PatientManagement() {
-<<<<<<< HEAD
   const navigate = useNavigate();
   // Back goes to the previous page (e.g. All Appointments); falls back to the dashboard.
   const goBack = () => {
     if (window.history.state && window.history.state.idx > 0) navigate(-1);
     else navigate("/dashboard");
   };
-=======
->>>>>>> origin/main
   // All patients use the same four shared report images.
   const [patients] = useState(() => patientsData.map((patient) => ({
     ...patient,
@@ -275,10 +253,6 @@ export default function PatientManagement() {
 
       {activeReport !== null ? (
         <PatientMedicalHistory
-<<<<<<< HEAD
-=======
-          key={`${selectedPatient.id}-${activeReport}`}
->>>>>>> origin/main
           patient={selectedPatient}
           reportIndex={activeReport}
           onBack={() => setActiveReport(null)}

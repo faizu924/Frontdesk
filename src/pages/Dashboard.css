@@ -1,4 +1,4 @@
-/* BLOOM LIFE DASHBOARD - CLEAN CLAYMORPHISM */
+﻿/* BLOOM LIFE DASHBOARD - CLEAN CLAYMORPHISM */
 
 .bl-dashboard,
 
@@ -206,7 +206,6 @@
 
 .bl-create-bill { background: linear-gradient(135deg,#f1aa98,#e58d7b); }
 
-<<<<<<< HEAD
 .bl-admission-form {
   margin-left: auto !important;
   margin-right: 0 !important;
@@ -248,8 +247,6 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.92);
 }
 
-=======
->>>>>>> origin/main
 .bl-category-tabs {
 
   display: grid;
@@ -2704,15 +2701,9 @@
 
 .bl-completed-label {
 
-<<<<<<< HEAD
   color: #1c2a3e;
 
   background: #e8ecf2;
-=======
-  color: #236fbd;
-
-  background: #e2f0ff;
->>>>>>> origin/main
 
 }
 
@@ -2726,15 +2717,9 @@
 
 .bl-time-group .bl-patient-card.is-completed {
 
-<<<<<<< HEAD
   border: 1px solid #e1e7ef !important;
 
   background: linear-gradient(145deg, #ffffff 0%, #f7f9fc 100%) !important;
-=======
-  border: 2px solid #3987d8 !important;
-
-  background: linear-gradient(145deg, #ffffff 0%, #f0f7ff 100%) !important;
->>>>>>> origin/main
 
 }
 
@@ -4204,16 +4189,11 @@
   text-align: center;
 }
 .bl-dashboard-back-row {
-<<<<<<< HEAD
   width: 100%;
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-=======
-  display: flex;
-  align-items: center;
->>>>>>> origin/main
   gap: 12px;
   margin: 0 0 12px;
 }
@@ -5556,7 +5536,6 @@ body,
   box-shadow: none !important;
 }
 
-<<<<<<< HEAD
 .bl-department-choice-card .bl-department-choice-text {
   grid-column: 2 !important;
   display: flex;
@@ -5582,13 +5561,6 @@ body,
   color: #3e5a73;
   line-height: 1.25;
   opacity: 0.9;
-=======
-.bl-department-choice-card strong {
-  grid-column: 2 !important;
-  width: 100% !important;
-  text-align: left !important;
-  justify-self: center !important;
->>>>>>> origin/main
 }
 
 /* =========================================
@@ -6793,7 +6765,6 @@ body,
     height: 20px !important;
   }
 }
-<<<<<<< HEAD
 
 /* ---- Completed card: neutral / black instead of blue (Dashboard + Appointments) ---- */
 .bl-patient-card.is-completed,
@@ -6824,5 +6795,3 @@ body,
   color: #1c2a3e !important;
   background: #e8ecf2 !important;
 }
-=======
->>>>>>> origin/main

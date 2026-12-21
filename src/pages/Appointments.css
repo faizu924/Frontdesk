@@ -1,4 +1,4 @@
-/* =====================================================================
+﻿/* =====================================================================
    Appointments page
    ===================================================================== */
 
@@ -1319,22 +1319,14 @@
   letter-spacing: 0.3px;
   color: #6b7385;
 }
-<<<<<<< HEAD
 /* Date + Time are kept together in one group (no outer outline) */
-=======
-/* Date + Time are kept together in one bordered group */
->>>>>>> origin/main
 .ap-rs-datetime {
   grid-column: 1 / -1;
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 10px 18px;
   padding: 10px;
-<<<<<<< HEAD
   border: 0;
-=======
-  border: 1px dashed #cfd2d8;
->>>>>>> origin/main
   border-radius: 10px;
 }
 .ap-rs-slots {
