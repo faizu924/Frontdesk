@@ -1,5 +1,6 @@
-﻿import React, { useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { NavLink, useLocation } from "react-router-dom";
+import bloomLifeLogo from "../assets/logo.webp";
 
 import {
   LayoutDashboard,
@@ -67,7 +68,7 @@ export default function Navbar() {
       {/* LOGO */}
       <div className="bl-brand">
         <img
-          src="/src/assets/logo.webp"
+          src={bloomLifeLogo}
           alt="BloomLife Hospital"
           className="bl-logo"
         />
