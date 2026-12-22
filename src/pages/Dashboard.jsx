@@ -1,4 +1,4 @@
-﻿import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
+import React, { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import AdmissionForm from "../components/AdmissionForm";
 import {
   Search,
@@ -1726,7 +1726,28 @@ function Dashboard({ onRegistration, onCreateBill }) {
               );
             })}
           </section>
-          <div className="bl-selector-header-mark"><UserRound size={23} strokeWidth={2} /><span>Front Desk</span></div>
+          <div className="bl-selector-header-right">
+            <div className="bl-selector-clock" aria-live="off">
+              <Clock size={13} aria-hidden="true" />
+              <span>
+                {now.toLocaleDateString("en-IN", {
+                  weekday: "short",
+                  day: "2-digit",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </span>
+              <strong>
+                {now.toLocaleTimeString("en-IN", {
+                  hour: "2-digit",
+                  minute: "2-digit",
+                  second: "2-digit",
+                  hour12: true,
+                })}
+              </strong>
+            </div>
+            <div className="bl-selector-header-mark"><UserRound size={23} strokeWidth={2} /><span>Front Desk</span></div>
+          </div>
         </header>
 
         <div className="bl-selector-section-title">

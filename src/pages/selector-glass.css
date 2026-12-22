@@ -14,12 +14,8 @@
   overflow-x: hidden !important;
   overflow-y: auto !important;
   color: #14304a !important;
-  background:
-    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 244, 214, .75), transparent 70%),
-    linear-gradient(180deg, #8fc0e6 0%, #b9d9ee 38%, #dcebf4 72%, #eef3f6 100%) !important;
-  background-image:
-    radial-gradient(ellipse 60% 40% at 15% 0%, rgba(255, 244, 214, .75), transparent 70%),
-    linear-gradient(180deg, #8fc0e6 0%, #b9d9ee 38%, #dcebf4 72%, #eef3f6 100%) !important;
+  background: #ffffff !important;
+  background-image: none !important;
 }
 
 /* remove all older pseudo-element clouds / smoke */
@@ -37,11 +33,7 @@
 
 /* ---------- 2. Cloud layers ---------- */
 .bl-selector-page > .bl-sky {
-  position: fixed !important;
-  inset: 0 !important;
-  z-index: 0 !important;
-  overflow: hidden !important;
-  pointer-events: none !important;
+  display: none !important;
 }
 
 .bl-sky-svg {
