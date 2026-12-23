@@ -614,13 +614,8 @@ const createPatients = (category, categoryIndex) => {
       });
     });
   } else {
-    let selectedDoctorPairs = [];
-    let patientsPerDoctor = 3;
-
-    if (category.key === "opd") selectedDoctorPairs = allDoctorPairs.slice(0, 4);
-    else if (category.key === "ip") selectedDoctorPairs = allDoctorPairs.slice(4, 6);
-    else if (category.key === "referral") selectedDoctorPairs = allDoctorPairs.slice(6, 11);
-    else selectedDoctorPairs = allDoctorPairs.slice(11, 16);
+    let selectedDoctorPairs = allDoctorPairs;
+    let patientsPerDoctor = 2;
 
     let recordIndex = 0;
     records = selectedDoctorPairs.flatMap(({ department, doctor }, doctorIndex) =>
@@ -676,7 +671,7 @@ const createPatients = (category, categoryIndex) => {
       payment: isPending ? "Pending" : "Paid",
       amount: isPending ? 1200 + ((index * 350 + categoryIndex * 200) % 4800) : 0,
       status: category.key === "pending" ? "Payment Pending" : "Scheduled",
-      priority: category.key === "appointments" && index === 0 ? "Emergency" : "Normal",
+      priority: ["High", "Medium", "Low"][index % 3],
     };
   });
 };
@@ -1119,9 +1114,18 @@ export const AppointmentCard = React.memo(function AppointmentCard({
       onClick={() => onSelect(patient.id)}
       aria-expanded={isSelected}
     >
-      {patient.priority === "Emergency" && (
-        <span className="bl-priority-badge">High</span>
-      )}
+      {(() => {
+        const rawPriority = String(patient.priority || "").trim().toLowerCase();
+        const badge =
+          rawPriority === "emergency" || rawPriority === "high"
+            ? { label: "High", cls: "is-high" }
+            : rawPriority === "medium"
+            ? { label: "Medium", cls: "is-medium" }
+            : rawPriority === "low" || rawPriority === "normal"
+            ? { label: "Low", cls: "is-low" }
+            : { label: "Not Assessed", cls: "is-unassessed" };
+        return <span className={`bl-priority-badge ${badge.cls}`}>{badge.label}</span>;
+      })()}
 
       <span className="bl-patient-time">
         {patient.time}
@@ -1457,9 +1461,8 @@ function Dashboard({ onRegistration, onCreateBill }) {
     setActiveTimeIndex(null);
     setSelectedPatientId(null);
     setUhid("");
-    setCategoryFilter("");
     setDoctorFilter("");
-    setActiveTimeIndex(null);
+    saveDashboardView({ activeTab: key, categoryFilter });
   };
 
   const updateStatus = (patientId, status) => {
@@ -2225,8 +2228,23 @@ function Dashboard({ onRegistration, onCreateBill }) {
 
       {/* Existing dashboard category tabs */}
       <section className="bl-category-tabs" aria-label="Patient categories">
-        {patientGroups.map(({ key, label, count: baseCount, Icon, tone }) => {
-          const count = baseCount + registeredPatients.filter((patient) => (patient.groupKeys || [patient.groupKey]).includes(key)).length;
+        {patientGroups.map(({ key, label, patients: basePatients, Icon, tone }) => {
+          const extraPatients = registeredPatients.filter(
+            (patient) =>
+              (patient.groupKeys || [patient.groupKey]).includes(key) &&
+              (!categoryFilter || patient.department === categoryFilter)
+          );
+          const filteredBase = categoryFilter
+            ? basePatients.filter((patient) => patient.department === categoryFilter)
+            : basePatients;
+          const count = filteredBase.length + extraPatients.length;
+          const pendingTotal =
+            key === "pending"
+              ? [...filteredBase, ...extraPatients].reduce(
+                  (sum, p) => sum + (Number(p.pendingAmount || p.billAmount || 830) || 0),
+                  0
+                )
+              : 0;
           return (
           <button
             type="button"
@@ -2241,7 +2259,7 @@ function Dashboard({ onRegistration, onCreateBill }) {
             <span>{label}</span>
             <strong>{count}</strong>
 
-            {key === "pending" && <em>₹12,450</em>}
+            {key === "pending" && <em>₹{pendingTotal.toLocaleString("en-IN")}</em>}
           </button>
           );
         })}
