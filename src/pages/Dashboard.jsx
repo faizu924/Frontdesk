@@ -490,7 +490,7 @@ const getPatientAvatarImage = (department) =>
 
 // Remember which dashboard view was open so "Back" from other pages returns to it.
 const DASHBOARD_VIEW_KEY = "bloomlife-dashboard-view";
-function readSavedDashboardView() {
+export function readSavedDashboardView() {
   try {
     return JSON.parse(window.sessionStorage.getItem(DASHBOARD_VIEW_KEY) || "null");
   } catch {
@@ -671,7 +671,13 @@ const createPatients = (category, categoryIndex) => {
       payment: isPending ? "Pending" : "Paid",
       amount: isPending ? 1200 + ((index * 350 + categoryIndex * 200) % 4800) : 0,
       status: category.key === "pending" ? "Payment Pending" : "Scheduled",
-      priority: ["High", "Medium", "Low"][index % 3],
+      priority:
+        index % 10 === 0
+          ? "High"
+          : index % 10 === 2 || index % 10 === 5 || index % 10 === 8
+          ? "Medium"
+          : "Low",
+      hidePriorityBadge: category.key === "appointments" && (index === 1 || index === 6),
     };
   });
 };
@@ -1114,7 +1120,7 @@ export const AppointmentCard = React.memo(function AppointmentCard({
       onClick={() => onSelect(patient.id)}
       aria-expanded={isSelected}
     >
-      {(() => {
+      {!patient.hidePriorityBadge && (() => {
         const rawPriority = String(patient.priority || "").trim().toLowerCase();
         const badge =
           rawPriority === "emergency" || rawPriority === "high"

@@ -1,4 +1,4 @@
-﻿import { X } from "lucide-react";
+import { X } from "lucide-react";
 import React, {
   useCallback,
   useEffect,
@@ -11,6 +11,7 @@ import {
   getAppointmentBoard,
   getMinutesFromTime,
   getPatientDisplayName,
+  readSavedDashboardView,
   rescheduleSharedAppointments,
   setSharedPatientStatus,
   timeSlotDefinitions,
@@ -1125,7 +1126,9 @@ export default function Appointments() {
   const [selectedPatient, setSelectedPatient] = useState(null);
   const [toast, setToast] = useState("");
   /* list filters shown beside the tabs */
-  const [deptFilter, setDeptFilter] = useState("");
+  const [deptFilter, setDeptFilter] = useState(
+    () => readSavedDashboardView()?.categoryFilter || ""
+  );
   const [slotFilter, setSlotFilter] = useState("");
 
   const [cal, setCal] = useState(INITIAL_CAL);
